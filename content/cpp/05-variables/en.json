@@ -47,7 +47,7 @@
   "play": {
     "title": "Box It",
     "body": "Put each variable into the memory box that fits its size.",
-    "href": "/play/box-it",
+    "href": "/play/box-it/",
     "xp": 50
   }
 }

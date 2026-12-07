@@ -24,6 +24,20 @@ This is the first version of the CodePulse website: the homepage with
 
 You need **Node.js 18.18 or newer** (check with `node -v`).
 
+## Build for hosting (Azure Static Web Apps)
+
+The site is a **static export**: `npm run build` writes plain HTML, CSS and JS into the
+`out/` folder (every page is a folder with an `index.html`). There is no Node server.
+
+```bash
+npm run build      # creates out/
+npx serve out      # preview the built site at http://localhost:3000
+```
+
+`npm start` does not work with a static export; use `npx serve out` instead.
+Azure settings: app location `/`, output location `out`.
+`public/staticwebapp.config.json` tells Azure to add trailing slashes and use our 404 page.
+
 ## Where things are
 
 | File | What it does |

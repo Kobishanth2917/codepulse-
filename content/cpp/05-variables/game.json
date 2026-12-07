@@ -3,7 +3,7 @@
   "type": "memory-builder",
   "lessonSlug": "variables",
   "lessonNumber": 5,
-  "lessonHref": "/learn/cpp/variables",
+  "lessonHref": "/learn/cpp/variables/",
   "xp": 50,
   "lives": 3,
   "baseAddress": 4096,

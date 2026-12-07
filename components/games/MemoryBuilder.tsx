@@ -215,7 +215,7 @@ function WinScreen({ game, xpEarned, onReplay }: { game: MemoryBuilderGame; xpEa
       </ul>
       <div className={styles.endButtons}>
         <button type="button" className="btn btn-lg" onClick={onReplay}>↺ {t.playAgain}</button>
-        <a href="/dashboard" className="btn btn-primary btn-lg">{t.continue} →</a>
+        <a href="/dashboard/" className="btn btn-primary btn-lg">{t.continue} →</a>
       </div>
     </section>
   );
