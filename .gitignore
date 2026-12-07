@@ -1,0 +1,18 @@
+# Dependencies (re-created by `npm install`)
+node_modules
+
+# Next.js build output
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: never commit any .env file (Supabase / Judge0 keys will go here later).
+# A safe template with no real values may be committed as .env.example.
+.env
+.env*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

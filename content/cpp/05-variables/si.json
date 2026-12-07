@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "Variables",
+  "what": "Variable එකක් කියන්නේ value එකක් ගබඩා කරන, නමක් තියෙන memory පෙට්ටියක්.",
+  "whatMore": "ඔබ පෙට්ටියට type එකක් (එය කොතරම් විශාලද, කුමන ආකාරයේ value එකක් තබාගන්නේද), නමක් සහ value එකක් දෙනවා.",
+  "codeNotes": [
+    { "line": "int score = 10;", "note": "int පූර්ණ සංඛ්‍යා තබාගනී." },
+    { "line": "double price = 99.5;", "note": "double දශම තිතක් සහිත සංඛ්‍යා තබාගනී." },
+    { "line": "char grade = 'A';", "note": "char එක් අකුරක් පමණක්, single quotes තුළ තබාගනී." }
+  ],
+  "behind": {
+    "intro": "මෙම පේළිය ධාවනය වන විට සිදුවන්නේ කුමක්දැයි බැලීමට Next ඔබන්න.",
+    "steps": [
+      "Compiler එක int එකක් සඳහා 0x7ffe5a address එකේ RAM bytes 4ක් වෙන් කරනවා.",
+      "10 binary වලින් 00001010 ලෙස ගබඩා වෙනවා.",
+      "score කියන නම ඔබට පමණයි; machine code භාවිතා කරන්නේ address එක."
+    ],
+    "reserved": "වෙන් කළා",
+    "free": "හිස්"
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "ඔබේ score සහ lives variables; ඔබ වදින හෝ වරදින සෑම වාරයකම ඒවා වෙනස් වෙනවා." },
+    { "icon": "bank", "title": "බැංකු apps", "body": "ඔබේ ගිණුමේ ශේෂය (balance) variable එකක්; සෑම ගෙවීමකින් පසුවම යාවත්කාලීන වෙනවා." },
+    { "icon": "heart", "title": "සමාජ මාධ්‍ය", "body": "Post එකක් යට ඇති like ගණන variable එකක්; සෑම tap එකකටම වැඩි වෙනවා." }
+  ],
+  "tryIt": {
+    "intro": "score හි value එක වෙනස් කර Run ඔබන්න."
+  },
+  "play": {
+    "title": "Box It",
+    "body": "සෑම variable එකක්ම එහි ප්‍රමාණයට ගැළපෙන memory පෙට්ටියට දමන්න."
+  }
+}

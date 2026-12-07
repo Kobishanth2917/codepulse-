@@ -1,0 +1,30 @@
+{
+  "slug": "pointers-3d",
+  "level": 6,
+  "title": "Pointers in 3D",
+  "intro": "A pointer is a variable that stores an address. Step through the code and watch the RAM chips.",
+  "code": [
+    "int score = 10;",
+    "int bonus = 5;",
+    "int* p = &score;",
+    "*p = 25;",
+    "cout << score;"
+  ],
+  "output": "25",
+  "chips": [
+    { "address": "0x1000", "bytes": 4 },
+    { "address": "0x1004", "bytes": 4 },
+    { "address": "0x1008", "bytes": 8 },
+    { "address": "0x1010", "bytes": 4 },
+    { "address": "0x1014", "bytes": 4 },
+    { "address": "0x1018", "bytes": 4 }
+  ],
+  "steps": [
+    "This is a stick of RAM with 6 memory chips. Each chip has an address. Press Next to run the first line.",
+    "int score = 10; reserves 4 bytes at 0x1000 and stores 10. The chip rises and glows teal because it holds a value.",
+    "int bonus = 5; stores 5 in the next 4 bytes, at 0x1004.",
+    "int* p = &score; makes a pointer. &score means \"the address of score\", so p stores 0x1000. A pointer takes 8 bytes. The pink arrow shows where p points.",
+    "*p = 25; follows the arrow to the address stored in p and writes 25 there. score changes, even though this line never says score!",
+    "cout << score; prints 25, because score's memory was changed through the pointer."
+  ]
+}

@@ -1,0 +1,18 @@
+.stage { height: 250px; perspective: 900px; display: flex; align-items: center; justify-content: center; }
+.stack { position: relative; width: 230px; height: 124px; transform-style: preserve-3d; animation: cpFloat 5s ease-in-out infinite alternate; }
+.slot {
+  position: absolute; inset: 0; border-radius: 12px; padding: 10px 14px;
+  font: 13px var(--font-mono), monospace; display: flex; flex-direction: column;
+}
+.free { border: 1px solid #3d4475; background: rgba(61, 68, 117, 0.6); color: #c5c9ea; }
+.active {
+  transform-style: preserve-3d; border: 2px solid #4fbfce; background: rgba(79, 191, 206, 0.28); color: #eef0ff;
+  box-shadow: 0 0 26px rgba(79, 191, 206, 0.45); animation: cpSlide 3.5s ease-in-out infinite alternate;
+}
+.active b { color: #7fd9e3; }
+.value { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.bits { color: #f09bc2; }
+
+@keyframes cpFloat { from { transform: rotateX(58deg) rotateZ(-42deg); } to { transform: rotateX(58deg) rotateZ(-24deg); } }
+@keyframes cpSlide { 0%, 35% { transform: translate3d(0, 0, 44px); } 65%, 100% { transform: translate3d(28px, -28px, 44px); } }
+@media (prefers-reduced-motion: reduce) { .stack, .active { animation: none; } .active { transform: translate3d(28px, -28px, 44px); } }

@@ -1,0 +1,13 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "3D තුළ Pointers",
+  "intro": "Pointer එකක් යනු address එකක් ගබඩා කරන variable එකකි. Code එක පියවරෙන් පියවර ධාවනය කර RAM chips බලන්න.",
+  "steps": [
+    "මෙය memory chips 6ක් ඇති RAM stick එකකි. සෑම chip එකකටම address එකක් ඇත. පළමු පේළිය ධාවනය කිරීමට Next ඔබන්න.",
+    "int score = 10; 0x1000 හි bytes 4ක් වෙන් කර 10 ගබඩා කරයි. Value එකක් තබාගන්නා නිසා chip එක ඉහළට එසවී teal පැහැයෙන් දිලිසෙයි.",
+    "int bonus = 5; ඊළඟ bytes 4 තුළ, 0x1004 හි 5 ගබඩා කරයි.",
+    "int* p = &score; pointer එකක් සාදයි. &score යනු \"score හි address එක\", එබැවින් p, 0x1000 ගබඩා කරයි. Pointer එකක් bytes 8ක් ගනී. p point කරන්නේ කොතැනටදැයි pink ඊතලය පෙන්වයි.",
+    "*p = 25; ඊතලය ඔස්සේ p තුළ ඇති address එකට ගොස් එහි 25 ලියයි. මෙම පේළියේ score කියා නැතත් score වෙනස් වෙයි!",
+    "cout << score; 25 මුද්‍රණය කරයි, මන්ද score හි memory එක pointer එක හරහා වෙනස් කළ නිසා."
+  ]
+}

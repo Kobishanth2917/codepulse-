@@ -1,0 +1,83 @@
+/* Memory Builder game. Teal = value, pink = address, yellow = XP. */
+
+.wrap { padding-top: 28px; padding-bottom: 80px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.title { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; }
+.intro { margin: 8px 0 0; color: var(--muted); max-width: 640px; }
+.hearts { display: flex; gap: 6px; }
+.heart { color: var(--bad); }
+.heartLost { color: var(--border); }
+.heartPop { animation: heartLoss 0.5s ease-out; }
+
+.board { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.panel { padding: 20px; }
+.panel:hover { transform: none; }
+.label { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Variable cards */
+.vars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (max-width: 860px) { .vars { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+.varBtn { width: 100%; justify-content: space-between; padding: 10px 14px; min-height: 52px; font-family: var(--font-mono), monospace; font-size: 15px; text-align: left; }
+.varBtn[aria-pressed='true'] { border-color: var(--primary); background: var(--lav-bg); color: var(--lav-text); box-shadow: 0 4px 0 var(--primary-deep); }
+.varBtn[data-placed='true'] { background: var(--teal-bg); border-color: var(--teal); color: var(--teal-text); cursor: default; }
+.varBtn[data-placed='true']:active { transform: none; box-shadow: 0 4px 0 var(--edge); }
+
+/* Memory grid: one column per byte. 16 columns on wide screens,
+   8 columns (two lines) on phones. Positions come from CSS variables
+   set on each element (--c16/--r16 and --c8/--r8). */
+.memory {
+  display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 4px; row-gap: 6px;
+}
+.memory > * { grid-column: var(--c16) / span var(--span, 1); grid-row: var(--r16); }
+@media (max-width: 640px) {
+  .memory { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .memory > * { grid-column: var(--c8) / span var(--span, 1); grid-row: var(--r8); }
+}
+
+.box {
+  min-height: 112px; padding: 6px 2px; border-radius: 12px; border: 2px dashed var(--muted);
+  background: var(--surface); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: 0 4px 0 var(--edge); transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+}
+.box:active { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
+.boxReady { border-style: solid; border-color: var(--primary); }
+.boxFilled { border-style: solid; border-color: var(--teal); background: var(--teal-bg); cursor: default; animation: glow 1s ease-out; }
+.boxFilled:active { transform: none; box-shadow: 0 4px 0 var(--edge); }
+.boxWrong { border-color: var(--bad); background: var(--bad-bg); animation: shake 0.4s; }
+.boxSize { font-size: 12px; color: var(--muted); font-weight: 600; text-align: center; line-height: 1.2; }
+@media (max-width: 640px) { .box { padding: 6px 0; } .boxSize { font-size: 11px; } }
+.boxValue { font-family: var(--font-mono), monospace; font-size: 22px; font-weight: 600; color: var(--teal-text); line-height: 1.1; animation: popIn 0.35s ease-out both; }
+.boxName { font-family: var(--font-mono), monospace; font-size: 12px; color: var(--teal-text); overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.address {
+  justify-self: start; font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 600;
+  padding: 1px 6px; border-radius: 6px; background: var(--pink-bg); color: var(--pink-text); white-space: nowrap;
+}
+.tick { height: 14px; border-radius: 3px; background: var(--lav-bg); border: 1px solid var(--lav); }
+.tickUsed { background: var(--teal); border-color: var(--teal); }
+.tickNote { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+.status {
+  margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; min-height: 56px;
+  background: var(--surface-2); border-left: 5px solid var(--primary);
+}
+.statusOk { border-left-color: var(--ok); background: var(--ok-bg); color: var(--ok-text); }
+.statusBad { border-left-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); }
+.count { margin: 10px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+/* End screens */
+.end { max-width: 620px; margin: 0 auto; padding: 36px 28px; text-align: center; animation: popIn 0.4s ease-out both; }
+.end:hover { transform: none; }
+.endIcon { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 24px; display: grid; place-items: center; background: var(--yellow); color: var(--yellow-text); }
+.endIconLose { background: var(--bad-bg); color: var(--bad-text); }
+.endTitle { font-size: 32px; margin-bottom: 8px; }
+.endLine { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin: 0 0 20px; font-weight: 600; }
+.summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 28px; padding: 0; list-style: none; }
+.summary li { font-family: var(--font-mono), monospace; padding: 6px 12px; border-radius: 10px; background: var(--teal-bg); color: var(--teal-text); font-weight: 600; }
+.endButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes glow { from { box-shadow: 0 0 24px rgba(79, 191, 206, 0.8); } to { box-shadow: 0 4px 0 var(--edge); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes heartLoss { 0% { transform: scale(1.4); } 100% { transform: none; } }

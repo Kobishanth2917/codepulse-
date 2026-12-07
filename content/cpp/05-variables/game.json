@@ -1,0 +1,37 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "memory-builder",
+  "lessonSlug": "variables",
+  "lessonNumber": 5,
+  "lessonHref": "/learn/cpp/variables",
+  "xp": 50,
+  "lives": 3,
+  "baseAddress": 4096,
+  "memoryBytes": 16,
+  "variables": [
+    { "id": "score", "code": "int score = 10;", "type": "int", "name": "score", "value": "10", "size": 4 },
+    { "id": "grade", "code": "char grade = 'A';", "type": "char", "name": "grade", "value": "'A'", "size": 1 },
+    { "id": "price", "code": "double price = 99.5;", "type": "double", "name": "price", "value": "99.5", "size": 8 },
+    { "id": "level", "code": "short level = 3;", "type": "short", "name": "level", "value": "3", "size": 2 }
+  ],
+  "boxes": [
+    { "offset": 0, "size": 1 },
+    { "offset": 2, "size": 2 },
+    { "offset": 4, "size": 4 },
+    { "offset": 8, "size": 8 }
+  ],
+  "text": {
+    "en": {
+      "title": "Box It",
+      "intro": "Each type needs a different number of bytes. Pick a variable, then pick the memory box that is exactly its size."
+    },
+    "ta": {
+      "title": "Box It",
+      "intro": "ஒவ்வொரு type-க்கும் வெவ்வேறு எண்ணிக்கையிலான bytes தேவை. ஒரு variable-ஐத் தேர்ந்தெடுத்து, அதே அளவுள்ள memory பெட்டியைத் தேர்ந்தெடுங்கள்."
+    },
+    "si": {
+      "title": "Box It",
+      "intro": "සෑම type එකකටම වෙනස් bytes ගණනක් අවශ්‍යයි. Variable එකක් තෝරා, එහි ප්‍රමාණයටම ගැළපෙන memory පෙට්ටිය තෝරන්න."
+    }
+  }
+}

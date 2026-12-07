@@ -1,0 +1,56 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "int-size",
+      "question": {
+        "en": "How many bytes does int usually take?",
+        "ta": "int பொதுவாக எத்தனை bytes எடுக்கும்?",
+        "si": "int සාමාන්‍යයෙන් bytes කීයක් ගන්නවාද?"
+      },
+      "options": ["1", "2", "4", "8"],
+      "answer": 2,
+      "explain": {
+        "en": "On almost every modern computer an int takes 4 bytes (32 bits).",
+        "ta": "இன்றைய பெரும்பாலான கணினிகளில் ஒரு int 4 bytes (32 bits) எடுக்கும்.",
+        "si": "වර්තමාන පරිගණක සියල්ලකම පාහේ int එකක් bytes 4ක් (bits 32) ගනී."
+      }
+    },
+    {
+      "id": "decimal-type",
+      "question": {
+        "en": "Which line stores a number with a decimal point?",
+        "ta": "எந்த வரி தசம புள்ளியுள்ள எண்ணைச் சேமிக்கிறது?",
+        "si": "දශම තිතක් සහිත සංඛ්‍යාවක් ගබඩා කරන්නේ කුමන පේළියද?"
+      },
+      "options": ["int score = 10;", "double price = 99.5;", "char grade = 'A';"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "double is the type for numbers like 99.5. An int would drop the .5.",
+        "ta": "99.5 போன்ற எண்களுக்கான type double. int என்றால் .5 போய்விடும்.",
+        "si": "99.5 වැනි සංඛ්‍යා සඳහා type එක double. int එකක නම් .5 නැති වෙනවා."
+      }
+    },
+    {
+      "id": "name-or-address",
+      "question": {
+        "en": "When the program runs, how does the machine code find score?",
+        "ta": "Program இயங்கும்போது machine code score-ஐ எப்படிக் கண்டுபிடிக்கிறது?",
+        "si": "Program එක ධාවනය වන විට machine code එක score සොයාගන්නේ කෙසේද?"
+      },
+      "options": ["By its name", "By its address", "By its value"],
+      "optionsText": {
+        "ta": ["அதன் பெயரால்", "அதன் address-ஆல்", "அதன் value-ஆல்"],
+        "si": ["එහි නමින්", "එහි address එකෙන්", "එහි value එකෙන්"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": "Names are only for people. The compiled program uses the address, like 0x7ffe5a.",
+        "ta": "பெயர்கள் மனிதர்களுக்கு மட்டுமே. Compile செய்யப்பட்ட program 0x7ffe5a போன்ற address-ஐப் பயன்படுத்துகிறது.",
+        "si": "නම් මිනිසුන්ට පමණයි. Compile කළ program එක 0x7ffe5a වැනි address එක භාවිතා කරයි."
+      }
+    }
+  ]
+}

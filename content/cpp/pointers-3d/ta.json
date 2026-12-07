@@ -1,0 +1,13 @@
+{
+  "_review": "TODO: native speaker review (all Tamil text in this file)",
+  "title": "3D-இல் Pointers",
+  "intro": "Pointer என்பது ஒரு address-ஐச் சேமிக்கும் variable. Code-ஐ படிப்படியாக இயக்கி RAM chips-ஐப் பாருங்கள்.",
+  "steps": [
+    "இது 6 memory chips உள்ள ஒரு RAM stick. ஒவ்வொரு chip-க்கும் ஒரு address உண்டு. முதல் வரியை இயக்க Next-ஐ அழுத்துங்கள்.",
+    "int score = 10; 0x1000-இல் 4 bytes ஒதுக்கி 10-ஐச் சேமிக்கிறது. ஒரு value-ஐ வைத்திருப்பதால் chip மேலே எழுந்து teal நிறத்தில் ஒளிர்கிறது.",
+    "int bonus = 5; அடுத்த 4 bytes-இல், 0x1004-இல் 5-ஐச் சேமிக்கிறது.",
+    "int* p = &score; ஒரு pointer-ஐ உருவாக்குகிறது. &score என்றால் \"score-இன் address\", எனவே p, 0x1000-ஐச் சேமிக்கிறது. ஒரு pointer 8 bytes எடுக்கும். p எங்கே point செய்கிறது என்பதை pink அம்பு காட்டுகிறது.",
+    "*p = 25; அம்பைப் பின்தொடர்ந்து p-இல் உள்ள address-க்குச் சென்று அங்கே 25-ஐ எழுதுகிறது. இந்த வரியில் score என்று இல்லாவிட்டாலும் score மாறுகிறது!",
+    "cout << score; 25-ஐ அச்சிடுகிறது, ஏனெனில் score-இன் memory pointer மூலம் மாற்றப்பட்டது."
+  ]
+}

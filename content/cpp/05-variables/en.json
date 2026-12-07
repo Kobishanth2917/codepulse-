@@ -1,0 +1,53 @@
+{
+  "slug": "variables",
+  "level": 1,
+  "number": 5,
+  "title": "Variables",
+  "what": "A variable is a named box in memory that stores a value.",
+  "whatMore": "You give the box a type (how big it is and what kind of value it holds), a name, and a value.",
+  "code": "int score = 10;\ndouble price = 99.5;\nchar grade = 'A';",
+  "codeNotes": [
+    { "line": "int score = 10;", "note": "int holds whole numbers." },
+    { "line": "double price = 99.5;", "note": "double holds numbers with a decimal point." },
+    { "line": "char grade = 'A';", "note": "char holds one character, in single quotes." }
+  ],
+  "behindVisual": {
+    "line": "int score = 10;",
+    "boxes": ["0x7ffe56", "0x7ffe5a", "0x7ffe5e", "0x7ffe62"],
+    "target": 1,
+    "name": "score",
+    "value": "10",
+    "binary": "00001010",
+    "bytes": 4,
+    "steps": [
+      { "show": "reserved", "highlight": "int" },
+      { "show": "value", "highlight": "10" },
+      { "show": "name", "highlight": "score" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to watch what happens when this line runs.",
+    "steps": [
+      "The compiler reserves 4 bytes of RAM for an int at address 0x7ffe5a.",
+      "10 is stored as binary 00001010.",
+      "The name score is only for you; machine code uses the address."
+    ],
+    "reserved": "reserved",
+    "free": "free"
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "Your score and lives are variables that change every time you hit or miss." },
+    { "icon": "bank", "title": "Banking apps", "body": "Your account balance is a variable, updated after every payment." },
+    { "icon": "heart", "title": "Social media", "body": "The like count under a post is a variable that goes up with each tap." }
+  ],
+  "tryIt": {
+    "intro": "Change the value of score, then press Run.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 10;\n    cout << \"Score: \" << score << endl;\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Box It",
+    "body": "Put each variable into the memory box that fits its size.",
+    "href": "/play/box-it",
+    "xp": 50
+  }
+}

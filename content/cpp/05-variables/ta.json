@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Tamil text in this file)",
+  "title": "Variables",
+  "what": "Variable என்பது ஒரு value-ஐ சேமிக்கும், பெயருள்ள ஒரு memory பெட்டி.",
+  "whatMore": "பெட்டிக்கு ஒரு type (அது எவ்வளவு பெரியது, எந்த வகை value வைத்திருக்கும்), ஒரு பெயர், ஒரு value ஆகியவற்றைக் கொடுக்கிறீர்கள்.",
+  "codeNotes": [
+    { "line": "int score = 10;", "note": "int முழு எண்களை வைத்திருக்கும்." },
+    { "line": "double price = 99.5;", "note": "double தசம புள்ளியுள்ள எண்களை வைத்திருக்கும்." },
+    { "line": "char grade = 'A';", "note": "char ஒரே ஒரு எழுத்தை, single quotes-இல் வைத்திருக்கும்." }
+  ],
+  "behind": {
+    "intro": "இந்த வரி இயங்கும்போது என்ன நடக்கிறது என்று பார்க்க Next-ஐ அழுத்துங்கள்.",
+    "steps": [
+      "Compiler ஒரு int-க்காக 0x7ffe5a என்ற address-இல் 4 bytes RAM-ஐ ஒதுக்குகிறது.",
+      "10 என்பது binary-யில் 00001010 ஆகச் சேமிக்கப்படுகிறது.",
+      "score என்ற பெயர் உங்களுக்காக மட்டுமே; machine code address-ஐப் பயன்படுத்துகிறது."
+    ],
+    "reserved": "ஒதுக்கப்பட்டது",
+    "free": "காலி"
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "உங்கள் score, lives ஆகியவை variables; ஒவ்வொரு முறை அடிக்கும்போதும் தவறும்போதும் மாறுகின்றன." },
+    { "icon": "bank", "title": "வங்கி apps", "body": "உங்கள் கணக்கு இருப்பு (balance) ஒரு variable; ஒவ்வொரு பணம் செலுத்துதலுக்குப் பிறகும் மாறும்." },
+    { "icon": "heart", "title": "சமூக ஊடகங்கள்", "body": "ஒரு post-இன் கீழ் உள்ள like எண்ணிக்கை ஒரு variable; ஒவ்வொரு tap-க்கும் கூடுகிறது." }
+  ],
+  "tryIt": {
+    "intro": "score-இன் value-ஐ மாற்றி, Run-ஐ அழுத்துங்கள்."
+  },
+  "play": {
+    "title": "Box It",
+    "body": "ஒவ்வொரு variable-ஐயும் அதன் அளவுக்குப் பொருந்தும் memory பெட்டியில் வையுங்கள்."
+  }
+}
