@@ -193,6 +193,27 @@ details[open] > .sidebarSummary .chevron { transform: rotate(180deg); }
 .outputEmpty { color: #a9aed6; }
 .outputError { color: #ffb4b4; }
 .note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.inputBox { margin-top: 14px; }
+.inputArea {
+  display: block; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 12px; resize: vertical;
+  border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+  font-family: var(--font-mono), monospace; font-size: 15px;
+}
+.inputArea:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+
+/* Sizes picture: one row per type, bytes drawn as blocks. */
+.sizes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sizeRow { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 2px solid var(--border); }
+.sizeRowNew { border-color: var(--teal); animation: popIn 0.4s ease-out both; }
+.sizeHidden { visibility: hidden; }
+.sizeCode { font-family: var(--font-mono), monospace; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.sizeBytes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.sizeByte { height: 22px; border-radius: 5px; background: var(--teal); animation: popIn 0.3s ease-out both; }
+.sizeLabel { font-size: 13px; font-weight: 700; color: var(--teal-text); white-space: nowrap; }
+@media (max-width: 560px) {
+  .sizeRow { grid-template-columns: minmax(0, 1fr) auto; }
+  .sizeBytes { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* ---------- Quiz ---------- */
 .questions { display: grid; gap: 24px; }

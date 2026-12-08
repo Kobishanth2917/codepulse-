@@ -1,0 +1,34 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "Data types",
+  "what": "සෑම value එකකටම type එකක් ඇත. භාවිතා කළ යුතු bytes ගණන සහ ඒවා කියවිය යුතු ආකාරය type එක පරිගණකයට කියයි.",
+  "whatMore": "char එක අකුරක්, bool true හෝ false, int පූර්ණ සංඛ්‍යා, double දශම තිතක් සහිත සංඛ්‍යා දරයි.",
+  "codeNotes": [
+    { "line": "char grade = 'A';", "note": "එක අකුරක්, single quotes තුළ." },
+    { "line": "bool passed = true;", "note": "true හෝ false පමණි. cout ඒවා 1 සහ 0 ලෙස මුද්‍රණය කරයි." },
+    { "line": "int marks = 87;", "note": "පූර්ණ සංඛ්‍යාවක්, දශම තිතක් නැත." },
+    { "line": "double average = 86.5;", "note": "දශම තිතක් සහිත සංඛ්‍යාවක්." },
+    { "line": "sizeof(int)", "note": "Type එකක් bytes කීයක් භාවිතා කරනවාද කියා අසයි." }
+  ],
+  "behind": {
+    "intro": "සෑම type එකක්ම memory කොපමණ ගන්නවාද බලන්න Next ඔබන්න.",
+    "steps": [
+      "char ට byte 1ක්: 'A' වැනි එක අකුරකට, ඉලක්කමකට හෝ සංකේතයකට ප්‍රමාණවත්.",
+      "bool ටත් byte 1ක්, එයට මතක තබා ගත යුත්තේ true හෝ false පමණක් වුවත්.",
+      "int ට bytes 4ක් (bits 32): දළ වශයෙන් බිලියන -2 සිට +2 දක්වා පූර්ණ සංඛ්‍යා.",
+      "double ට bytes 8ක්, ඒ නිසා 86.5 වැනි දශම ඉතා නිවැරදිව දරයි.",
+      "විශාල types වැඩිපුර දරයි, නමුත් memory වැඩිපුර ගනී. sizeof(int) ප්‍රමාණය කියයි: 4."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "චරිතයක පිහිටීම double (12.75), එහි lives int එකක්, \"ජීවතුන් අතරද?\" යන්න bool එකක්." },
+    { "icon": "bank", "title": "බැංකු", "body": "බොහෝ බැංකු මුදල් සම්පූර්ණ ශත ලෙස integer types වල ගබඩා කරයි, ඒ නිසා කුඩා දශම දෝෂ ඇති නොවේ." },
+    { "icon": "chip", "title": "කුඩා උපාංග", "body": "RAM 2 KB පමණක් ඇති chip එකක, int වෙනුවට char භාවිතයෙන් සෑම value එකකටම bytes 3ක් ඉතිරි වේ." }
+  ],
+  "tryIt": {
+    "intro": "char, bool සහ double වල sizeof ද මුද්‍රණය කර Run ඔබන්න."
+  },
+  "play": {
+    "body": "සෑම value එකක්ම නිවැරදි type එකට දමන්න: int, double, char හෝ bool."
+  }
+}

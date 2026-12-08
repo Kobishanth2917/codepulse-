@@ -13,7 +13,7 @@ export type Lesson = {
   whatMore: string;
   code: string;
   codeNotes: { line: string; note: string }[];
-  behindVisual: MemoryVisual | FlowVisual;
+  behindVisual: MemoryVisual | FlowVisual | SizesVisual;
   behind: {
     intro: string;
     steps: string[];
@@ -24,7 +24,8 @@ export type Lesson = {
     stageLabels?: string[];
   };
   realWorld: { icon: string; title: string; body: string }[];
-  tryIt: { intro: string; starter: string };
+  /** input: what the learner types on the keyboard (for cin). Shows an input box when set. */
+  tryIt: { intro: string; starter: string; input?: string };
   play: { title: string; body: string; href: string; xp: number };
 };
 
@@ -49,6 +50,14 @@ export type FlowVisual = {
   code?: string;
   stages: string[];
   steps: { stage: number; chip: string }[];
+};
+
+/** Behind the Scenes: types side by side, each with its bytes drawn as blocks.
+ *  Step n shows rows 0..steps[n].show. */
+export type SizesVisual = {
+  kind: 'sizes';
+  rows: { type: string; code: string; bytes: number }[];
+  steps: { show: number }[];
 };
 
 /** Text for one language. Missing fields fall back to English. */

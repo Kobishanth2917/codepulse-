@@ -22,6 +22,22 @@ import variablesEn from '@/content/cpp/05-variables/en.json';
 import variablesTa from '@/content/cpp/05-variables/ta.json';
 import variablesSi from '@/content/cpp/05-variables/si.json';
 import variablesQuiz from '@/content/cpp/05-variables/quiz.json';
+import dataTypesEn from '@/content/cpp/06-data-types/en.json';
+import dataTypesTa from '@/content/cpp/06-data-types/ta.json';
+import dataTypesSi from '@/content/cpp/06-data-types/si.json';
+import dataTypesQuiz from '@/content/cpp/06-data-types/quiz.json';
+import constantsEn from '@/content/cpp/07-constants/en.json';
+import constantsTa from '@/content/cpp/07-constants/ta.json';
+import constantsSi from '@/content/cpp/07-constants/si.json';
+import constantsQuiz from '@/content/cpp/07-constants/quiz.json';
+import inputCinEn from '@/content/cpp/08-input-cin/en.json';
+import inputCinTa from '@/content/cpp/08-input-cin/ta.json';
+import inputCinSi from '@/content/cpp/08-input-cin/si.json';
+import inputCinQuiz from '@/content/cpp/08-input-cin/quiz.json';
+import typeCastingEn from '@/content/cpp/09-type-casting/en.json';
+import typeCastingTa from '@/content/cpp/09-type-casting/ta.json';
+import typeCastingSi from '@/content/cpp/09-type-casting/si.json';
+import typeCastingQuiz from '@/content/cpp/09-type-casting/quiz.json';
 
 export type LessonBundle = {
   content: { en: Lesson; ta: LessonText; si: LessonText };
@@ -48,5 +64,21 @@ export const lessonContent: Partial<Record<string, LessonBundle>> = {
   variables: {
     content: { en: variablesEn as Lesson, ta: variablesTa as LessonText, si: variablesSi as LessonText },
     quiz: variablesQuiz as Quiz,
+  },
+  'data-types': {
+    content: { en: dataTypesEn as Lesson, ta: dataTypesTa as LessonText, si: dataTypesSi as LessonText },
+    quiz: dataTypesQuiz as Quiz,
+  },
+  'constants': {
+    content: { en: constantsEn as Lesson, ta: constantsTa as LessonText, si: constantsSi as LessonText },
+    quiz: constantsQuiz as Quiz,
+  },
+  'input-cin': {
+    content: { en: inputCinEn as Lesson, ta: inputCinTa as LessonText, si: inputCinSi as LessonText },
+    quiz: inputCinQuiz as Quiz,
+  },
+  'type-casting': {
+    content: { en: typeCastingEn as Lesson, ta: typeCastingTa as LessonText, si: typeCastingSi as LessonText },
+    quiz: typeCastingQuiz as Quiz,
   },
 };

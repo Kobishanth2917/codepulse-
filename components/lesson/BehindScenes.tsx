@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import { useT } from '@/components/Providers';
-import type { FlowVisual, Lesson, MemoryVisual } from '@/lib/content';
+import type { FlowVisual, Lesson, MemoryVisual, SizesVisual } from '@/lib/content';
 import styles from './Lesson.module.css';
 
 type Props = { visual: Lesson['behindVisual']; text: Lesson['behind'] };
@@ -19,8 +19,8 @@ export default function BehindScenes({ visual, text }: Props) {
     <div className={styles.stage}>
       <p className={styles.muted} style={{ marginBottom: 12 }}>{text.intro}</p>
 
-      {visual.kind === 'flow'
-        ? <FlowPicture visual={visual} labels={text.stageLabels} step={step} />
+      {visual.kind === 'flow' ? <FlowPicture visual={visual} labels={text.stageLabels} step={step} />
+        : visual.kind === 'sizes' ? <SizesPicture visual={visual} step={step} />
         : <MemoryPicture visual={visual} text={text} step={step} />}
 
       <p className={styles.stepText} aria-live="polite">
@@ -74,6 +74,30 @@ function FlowPicture({ visual, labels, step }: { visual: FlowVisual; labels?: st
           );
         })}
       </ol>
+    </>
+  );
+}
+
+function SizesPicture({ visual, step }: { visual: SizesVisual; step: number }) {
+  const t = useT().lesson;
+  const shown = visual.steps[step].show;
+  const before = step > 0 ? visual.steps[step - 1].show : -1;
+  return (
+    <>
+      <p className={styles.memLabel}>{t.memoryLabel}</p>
+      <ul className={styles.sizes}>
+        {visual.rows.map((r, i) => (
+          // Hidden rows keep their space so the picture does not jump.
+          <li key={r.type} className={`${styles.sizeRow} ${i > shown ? styles.sizeHidden : i > before ? styles.sizeRowNew : ''}`}
+            aria-hidden={i > shown || undefined}>
+            <code className={styles.sizeCode}>{r.code}</code>
+            <span className={styles.sizeBytes} aria-hidden="true">
+              {Array.from({ length: r.bytes }, (_, b) => <span key={b} className={styles.sizeByte} style={{ animationDelay: `${b * 0.06}s` }} />)}
+            </span>
+            <span className={styles.sizeLabel}>{t.bytes(r.bytes)}</span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

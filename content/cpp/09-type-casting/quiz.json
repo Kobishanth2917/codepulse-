@@ -1,0 +1,40 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "cast-999",
+      "question": { "en": "What is (int)9.99?", "ta": "(int)9.99 என்ன?", "si": "(int)9.99 යනු කුමක්ද?" },
+      "options": ["10", "9", "9.99"],
+      "answer": 1,
+      "explain": {
+        "en": "Casting to int cuts the decimals off. It never rounds.",
+        "ta": "int-க்கு cast செய்தால் தசமங்கள் வெட்டப்படுகின்றன. அது ஒருபோதும் முழுமையாக்காது.",
+        "si": "int වෙත cast කළ විට දශම කපා හරියි. එය කිසිදා වටයන්නේ නැත."
+      }
+    },
+    {
+      "id": "int-div",
+      "question": { "en": "What does 7 / 2 give in C++?", "ta": "C++-இல் 7 / 2 என்ன தரும்?", "si": "C++ හි 7 / 2 ලබා දෙන්නේ කුමක්ද?" },
+      "options": ["3.5", "3", "4"],
+      "answer": 1,
+      "explain": {
+        "en": "Both sides are int, so the answer is an int: 3.",
+        "ta": "இரண்டு பக்கமும் int; அதனால் பதிலும் int: 3.",
+        "si": "පැති දෙකම int, ඒ නිසා පිළිතුරද int: 3."
+      }
+    },
+    {
+      "id": "which-25",
+      "question": { "en": "Which one gives 2.5?", "ta": "எது 2.5 தரும்?", "si": "2.5 ලබා දෙන්නේ කුමක්ද?" },
+      "options": ["5 / 2", "5.0 / 2", "(int)5.0 / 2"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "5.0 is a double, so 2 is promoted and the answer is 2.5. (int)5.0 / 2 is back to int division: 2.",
+        "ta": "5.0 ஒரு double; அதனால் 2 உயர்த்தப்பட்டு பதில் 2.5. (int)5.0 / 2 மீண்டும் int வகுத்தல்: 2.",
+        "si": "5.0 double එකකි, ඒ නිසා 2 උසස් කර පිළිතුර 2.5 වේ. (int)5.0 / 2 නැවත int බෙදීමකි: 2."
+      }
+    }
+  ]
+}

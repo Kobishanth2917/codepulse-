@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Tamil text in this file)",
+  "title": "cin மூலம் input",
+  "what": "பயனர் தட்டச்சு செய்வதை cin படிக்கிறது. cin >> age; input-க்காகக் காத்திருந்து அதை age-இல் சேமிக்கிறது.",
+  "whatMore": "விசை அழுத்தங்கள் முதலில் keyboard buffer-க்குச் செல்கின்றன. cin >> ஒரு நேரத்தில் ஒரு சொல் அல்லது எண்ணை எடுத்து, மீதியை, Enter விசை உட்பட, buffer-இல் காத்திருக்க விடுகிறது.",
+  "codeNotes": [
+    { "line": "#include <string>", "note": "Text-ஐ வைத்திருக்கும் string type-க்குத் தேவை." },
+    { "line": "int age;", "note": "இன்னும் value இல்லை: cin அதை நிரப்பும்." },
+    { "line": "cin >> age >> name;", "note": "அம்புகள் cin-இலிருந்து variables-க்குள் சுட்டுகின்றன. Spaces, Enter ஆகியவை துண்டுகளைப் பிரிக்கின்றன." }
+  ],
+  "behind": {
+    "intro": "Keyboard-இலிருந்து உங்கள் variables வரை விசை அழுத்தங்களைப் பின்தொடர Next-ஐ அழுத்துங்கள்.",
+    "steps": [
+      "பயனர் 25, ஒரு space, Nila என்று தட்டச்சு செய்து Enter அழுத்துகிறார்.",
+      "ஒவ்வொரு விசையும் keyboard buffer என்ற memory-யிலுள்ள காத்திருப்புப் பகுதிக்குச் செல்கிறது. Enter அழுத்தும் வரை cin எதுவும் செய்யாது.",
+      "cin >> age spaces-ஐத் தவிர்த்து, ஒரு space வரும் வரை இலக்கங்களைப் படிக்கிறது: 25.",
+      "25, age-இல் சேமிக்கப்படுகிறது. Space, Nila, Enter ஆகியவை இன்னும் buffer-இல் காத்திருக்கின்றன.",
+      ">> name space-ஐத் தவிர்த்து Nila-வைப் படிக்கிறது. Enter (⏎) மட்டுமே மீதம் உள்ளது.",
+      "மீதமுள்ள அந்த Enter அடுத்த >>-ஐப் பாதிக்காது, ஆனால் getline அதை ஒரு காலி வரியாகப் படிக்கும். இந்தப் பாடத்தின் game-இல் உள்ள பொறி அதுதான்!"
+    ]
+  },
+  "realWorld": [
+    { "icon": "terminal", "title": "Command-line கருவிகள்", "body": "ஒரு எளிய calculator போன்ற terminal programs, cin போலவே எண்களைப் படிக்கின்றன." },
+    { "icon": "check", "title": "Coding போட்டிகள்", "body": "ஒவ்வொரு போட்டிக் கேள்வியும் test data-வை input ஆகத் தருகிறது; உங்கள் program அதை cin மூலம் படிக்கிறது." },
+    { "icon": "app", "title": "Kiosks, ATMs", "body": "Self-service இயந்திரங்கள், program படிப்பதற்கு முன் விசை அழுத்தங்களை ஒரு input buffer-இல் சேகரிக்கின்றன." }
+  ],
+  "tryIt": {
+    "intro": "Keyboard input-ஐ மாற்றி Run-ஐ அழுத்துங்கள். இரண்டு சொற்கள் உள்ள பெயரை முயற்சியுங்கள். இரண்டாவது சொல்லுக்கு என்ன ஆகிறது?"
+  },
+  "play": {
+    "body": "Programs-ஐ வரி வரியாக இயக்கி, cin buffer-இலிருந்து எதை எடுக்கிறது, எதை விட்டுச் செல்கிறது என்று கணியுங்கள்."
+  }
+}

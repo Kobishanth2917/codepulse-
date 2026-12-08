@@ -1,0 +1,54 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "bug-hunt",
+  "lessonSlug": "constants",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["const int X = 7;", "read-only"],
+  "rounds": [
+    {
+      "file": "game.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    const int MAX_LIVES = 3;", "    MAX_LIVES = 5;", "    cout << MAX_LIVES;", "    return 0;", "}"],
+      "bug": 5,
+      "error": "game.cpp:6:15: error: assignment of read-only variable 'MAX_LIVES'",
+      "fixes": ["    int lives = MAX_LIVES + 2;", "    MAX_LIVES += 2;", "    const MAX_LIVES = 5;"],
+      "fix": 0,
+      "explain": {
+        "en": "A const can never change, not even with +=. If you need a value that changes, make a normal variable from it.",
+        "ta": "ஒரு const ஒருபோதும் மாறாது, += மூலமும் கூட. மாறும் value தேவையென்றால், அதிலிருந்து ஒரு சாதாரண variable-ஐ உருவாக்குங்கள்.",
+        "si": "const එකක් කිසිදා වෙනස් නොවේ, += මගින් පවා. වෙනස් වන value එකක් අවශ්‍ය නම්, එයින් සාමාන්‍ය variable එකක් සාදන්න."
+      }
+    },
+    {
+      "file": "circle.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    const double PI;", "    cout << PI * 2;", "    return 0;", "}"],
+      "bug": 4,
+      "error": "circle.cpp:5:18: error: uninitialized 'const PI'",
+      "fixes": ["    const double PI = 3.14159;", "    double const PI;", "    const PI = 3.14159;"],
+      "fix": 0,
+      "explain": {
+        "en": "A const must get its value on the same line. It can never be set later, so an empty const is useless.",
+        "ta": "ஒரு const அதே வரியில் value பெற வேண்டும். பின்னர் அதை அமைக்க முடியாது; அதனால் காலியான const பயனற்றது.",
+        "si": "const එකකට එම පේළියේම value එක ලැබිය යුතුය. පසුව එය සැකසිය නොහැක, ඒ නිසා හිස් const එකක් නිෂ්ඵලයි."
+      }
+    },
+    {
+      "file": "week.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    const int DAYS = 7;", "    DAYS++;", "    cout << DAYS << \" days\";", "    return 0;", "}"],
+      "bug": 5,
+      "error": "week.cpp:6:5: error: increment of read-only variable 'DAYS'",
+      "fixes": ["    DAYS = DAYS + 1;", "    int nextWeek = DAYS + 7;", "    const DAYS++;"],
+      "fix": 1,
+      "explain": {
+        "en": "++ is also a write, so it is refused. Reading DAYS to make a new value is fine.",
+        "ta": "++ கூட ஒரு எழுதுதல்தான்; அதனால் மறுக்கப்படுகிறது. புதிய value-ஐ உருவாக்க DAYS-ஐப் படிப்பது சரி.",
+        "si": "++ ද ලිවීමකි, ඒ නිසා එය ප්‍රතික්ෂේප වේ. නව value එකක් සෑදීමට DAYS කියවීම හරි."
+      }
+    }
+  ],
+  "text": {
+    "en": { "title": "Locked Value", "intro": "Someone tried to change a constant. Read the error, tap the bad line, then pick the fix.", "win": "Vault secured!", "lose": "Remember: a const gets its value once, on its own line, and is never written again." },
+    "ta": { "title": "Locked Value", "intro": "யாரோ ஒரு constant-ஐ மாற்ற முயன்றார்கள். Error-ஐப் படித்து, தவறான வரியைத் தட்டி, திருத்தத்தைத் தேர்ந்தெடுங்கள்.", "win": "பெட்டகம் பாதுகாப்பாக உள்ளது!", "lose": "நினைவில் கொள்ளுங்கள்: const தன் வரியிலேயே ஒருமுறை value பெறுகிறது, மீண்டும் ஒருபோதும் எழுதப்படாது." },
+    "si": { "title": "Locked Value", "intro": "කවුරුහරි constant එකක් වෙනස් කිරීමට උත්සාහ කළා. Error එක කියවා, වැරදි පේළිය තට්ටු කර, නිවැරදි කිරීම තෝරන්න.", "win": "සුරක්ෂිතයි!", "lose": "මතක තබා ගන්න: const එකකට value එක ලැබෙන්නේ එක් වරක්, එහිම පේළියේ, නැවත කිසිදා ලියන්නේ නැත." }
+  }
+}

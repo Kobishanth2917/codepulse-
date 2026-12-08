@@ -1,0 +1,57 @@
+/* Step Tracer game: run a program one line at a time and predict each change. */
+
+.prompt { margin: 0 0 16px; font-size: 18px; font-weight: 600; }
+.board { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .board { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Program */
+.code { list-style: none; margin: 0; padding: 8px 0; border-radius: 14px; background: var(--code-bg); }
+.line {
+  display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 2px 12px 2px 0;
+  border-left: 4px solid transparent; color: #eef0ff; font-family: var(--font-mono), monospace; font-size: 15px;
+}
+.lineNow { background: rgba(147, 181, 236, 0.2); border-left-color: #93b5ec; }
+.lineDone { color: #b9bde0; }
+.arrow { flex: none; width: 18px; text-align: center; color: #93b5ec; }
+.num { flex: none; width: 22px; text-align: right; color: #9aa0cc; user-select: none; }
+.src { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+
+/* State */
+.subLabel { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.subLabel:first-of-type { margin-top: 0; }
+.buffer { display: flex; flex-wrap: wrap; gap: 4px; min-height: 40px; padding: 6px; border-radius: 10px; background: var(--surface-2); border: 2px solid var(--border); }
+.char {
+  min-width: 26px; height: 30px; padding: 0 4px; border-radius: 6px; display: grid; place-items: center;
+  font-family: var(--font-mono), monospace; font-size: 15px; font-weight: 600;
+  background: var(--lav-bg); color: var(--lav-text); animation: popIn 0.25s ease-out both;
+}
+.charSpecial { background: var(--surface); border: 2px dashed var(--lav); color: var(--lav-text); }
+.bufferEmpty { align-self: center; padding: 0 6px; font-size: 14px; color: var(--muted); }
+
+.vars { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.vars li { display: flex; align-items: center; gap: 6px; }
+.varName { font-family: var(--font-mono), monospace; font-weight: 700; font-size: 14px; }
+.varValue {
+  font-family: var(--font-mono), monospace; font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+  background: var(--teal-bg); color: var(--teal-text); border: 2px solid var(--teal); animation: popIn 0.35s ease-out both;
+}
+.varUnset { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+.screen {
+  margin: 0; min-height: 44px; padding: 10px 12px; border-radius: 10px; background: var(--code-bg); color: #eef0ff;
+  font-family: var(--font-mono), monospace; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cursor { color: #7fd9e3; opacity: 0.7; }
+
+/* Question */
+.question { margin-top: 24px; }
+@media (max-width: 860px) { .question { margin-top: 16px; } }
+.qText { margin: 0 0 14px; font-size: 18px; line-height: 1.4; }
+.qLine { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 8px; font-size: 13px; background: var(--lav-bg); color: var(--lav-text); vertical-align: 2px; }
+.options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.option { width: 100%; min-height: 52px; white-space: pre-wrap; font-family: var(--font-mono), monospace; font-size: 15px; }
+.option[data-state='wrong'] { border-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); text-decoration: line-through; cursor: default; }
+.option[data-state='right'] { border-color: var(--teal); background: var(--teal-bg); color: var(--teal-text); }
+.option[aria-disabled='true']:active { transform: none; box-shadow: 0 4px 0 var(--edge); }
+
+@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.9); } to { opacity: 1; transform: none; } }

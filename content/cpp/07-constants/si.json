@@ -1,0 +1,32 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "Constants",
+  "what": "Constant එකක් යනු කිසිදා වෙනස් නොවන variable එකකි. ඊට ඉදිරියෙන් const දමා, වහාම value එකක් දෙන්න.",
+  "whatMore": "Compiler එක එය ආරක්ෂා කරයි: const එකක් වෙනස් කිරීමට තැත් කරන ඕනෑම පේළියක් error එකකි, ඒ නිසා program එක build වෙන්නේවත් නැත.",
+  "codeNotes": [
+    { "line": "const int MAX_LIVES = 3;", "note": "මුළු program එකටම 3 ලෙස අගුළු දමා ඇත. CAPITAL නම් constants සඳහා පොදු විලාසයකි." },
+    { "line": "int lives = MAX_LIVES;", "note": "සාමාන්‍ය variable එකකට constant එකකින් පටන් ගෙන පසුව වෙනස් විය හැක." },
+    { "line": "lives = lives - 1;", "note": "හරි: lives const නොවේ." }
+  ],
+  "behind": {
+    "intro": "Code එකක් constant එකක් වෙනස් කිරීමට තැත් කළ විට සිදු වන්නේ කුමක්දැයි බලන්න Next ඔබන්න.",
+    "steps": [
+      "const int MAX_LIVES = 3; මගින් 3 ගබඩා කර, එම නම read-only ලෙස සලකුණු කරයි.",
+      "පසුව පේළියක් එය වෙනස් කිරීමට තැත් කරයි: MAX_LIVES = 5;",
+      "Compiler එක සෑම පේළියක්ම පරීක්ෂා කරයි. Read-only variable එකකට ලිවීමක් දැක නතර වේ: error: assignment of read-only variable 'MAX_LIVES'.",
+      "Program එකක් සෑදෙන්නේ නැත, ඒ නිසා එම වැරැද්ද කිසිදා ධාවනය විය නොහැක. Compile කරන විටම අල්ලා ගන්නා bugs හදන්න පහසුම ඒවායි.",
+      "නිවැරදි කිරීම: එම ලිවීම ඉවත් කරන්න, නැතහොත් value එක සැබවින්ම වෙනස් විය යුතු නම් සාමාන්‍ය int එකක් භාවිතා කරන්න."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "MAX_LIVES හෝ GRAVITY වැනි නීති constants වේ, ඒ නිසා කිසිදු code එකකට ඒවා අහම්බෙන් වෙනස් කළ නොහැක." },
+    { "icon": "bank", "title": "සාප්පු සහ බැංකු", "body": "බදු අනුපාතයක් එක constant එකක් ලෙස තබයි: එක පේළියක් වෙනස් කළ විට සියලු මිල ගණන් යාවත්කාලීන වේ." },
+    { "icon": "chip", "title": "Arduino", "body": "Pin අංක const වේ, ඒ නිසා program එක කිසිදා වැරදි pin එක ක්‍රියාත්මක නොකරයි." }
+  ],
+  "tryIt": {
+    "intro": "MAX_LIVES සෑදූ පසු MAX_LIVES = 5; පේළිය එක් කර, Run ඔබා compiler එක ඔබව නවත්වන අයුරු බලන්න."
+  },
+  "play": {
+    "body": "සෑම program එකක්ම constant එකක් වෙනස් කිරීමට තැත් කරයි. එම පේළිය සොයා නිවැරදි කිරීම තෝරන්න."
+  }
+}

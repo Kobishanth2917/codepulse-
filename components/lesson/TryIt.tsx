@@ -16,10 +16,11 @@ const defineThemes: BeforeMount = monaco => {
   monaco.editor.defineTheme('cp-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#0E1128' } });
 };
 
-export default function TryIt({ intro, starter }: { intro: string; starter: string }) {
+export default function TryIt({ intro, starter, input: startInput }: { intro: string; starter: string; input?: string }) {
   const t = useT().lesson;
   const { theme } = useApp();
   const [code, setCode] = useState(starter);
+  const [input, setInput] = useState(startInput ?? '');
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
   const [editorFailed, setEditorFailed] = useState(false);
@@ -35,7 +36,7 @@ export default function TryIt({ intro, starter }: { intro: string; starter: stri
   async function run() {
     setRunning(true);
     try {
-      setResult(await runCode(code));
+      setResult(await runCode(code, input));
     } finally {
       setRunning(false);
     }
@@ -76,12 +77,21 @@ export default function TryIt({ intro, starter }: { intro: string; starter: stri
         )}
       </div>
 
+      {startInput !== undefined && (
+        <div className={styles.inputBox}>
+          <label htmlFor="tryit-input" className={styles.outputLabel}>{t.inputLabel}</label>
+          <textarea id="tryit-input" className={styles.inputArea} value={input} rows={2}
+            onChange={e => setInput(e.target.value)} spellCheck={false} aria-describedby="tryit-input-hint" />
+          <p id="tryit-input-hint" className={styles.note}>{t.inputHint}</p>
+        </div>
+      )}
+
       <div className={styles.runRow}>
         <button type="button" className="btn btn-primary" onClick={run} disabled={running}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
           {running ? t.running : t.run}
         </button>
-        <button type="button" className="btn" onClick={() => { setCode(starter); setResult(null); }}>
+        <button type="button" className="btn" onClick={() => { setCode(starter); setInput(startInput ?? ''); setResult(null); }}>
           {t.reset}
         </button>
       </div>

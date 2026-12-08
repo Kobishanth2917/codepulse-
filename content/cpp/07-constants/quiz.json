@@ -1,0 +1,48 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "change-const",
+      "question": { "en": "const int X = 5; X = 6;   What happens?", "ta": "const int X = 5; X = 6;   என்ன நடக்கும்?", "si": "const int X = 5; X = 6;   සිදු වන්නේ කුමක්ද?" },
+      "options": ["X becomes 6", "Compile error", "X quietly stays 5"],
+      "optionsText": {
+        "ta": ["X, 6 ஆகிறது", "Compile error", "X அமைதியாக 5 ஆகவே இருக்கும்"],
+        "si": ["X, 6 බවට පත් වේ", "Compile error", "X නිහඬව 5 ලෙසම පවතී"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": "The compiler refuses to build: assignment of read-only variable 'X'.",
+        "ta": "Compiler build செய்ய மறுக்கிறது: assignment of read-only variable 'X'.",
+        "si": "Compiler එක build කිරීම ප්‍රතික්ෂේප කරයි: assignment of read-only variable 'X'."
+      }
+    },
+    {
+      "id": "correct-const",
+      "question": { "en": "Which line is correct?", "ta": "எந்த வரி சரியானது?", "si": "නිවැරදි පේළිය කුමක්ද?" },
+      "options": ["const int DAYS;", "const int DAYS = 7;", "int const = 7;"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "A const must get its value in the same line, because it can never be set later.",
+        "ta": "ஒரு const அதே வரியில் value பெற வேண்டும்; ஏனெனில் பின்னர் அதை அமைக்க முடியாது.",
+        "si": "const එකකට එම පේළියේම value එක ලැබිය යුතුය, මන්ද පසුව එය සැකසිය නොහැකි බැවිනි."
+      }
+    },
+    {
+      "id": "who-guards",
+      "question": { "en": "Who stops you from changing a const?", "ta": "ஒரு const-ஐ மாற்றுவதிலிருந்து உங்களைத் தடுப்பது யார்?", "si": "const එකක් වෙනස් කිරීමෙන් ඔබව නවත්වන්නේ කවුද?" },
+      "options": ["The compiler", "The OS", "The CPU while running"],
+      "optionsText": {
+        "ta": ["Compiler", "OS", "இயங்கும்போது CPU"],
+        "si": ["Compiler එක", "OS එක", "ධාවනය වන විට CPU එක"]
+      },
+      "answer": 0,
+      "explain": {
+        "en": "It is caught while compiling, before the program can ever run.",
+        "ta": "Program இயங்குவதற்கு முன்பே, compile செய்யும்போதே அது பிடிபடுகிறது.",
+        "si": "Program එක ධාවනය වීමට පෙර, compile කරන විටම එය අල්ලා ගනී."
+      }
+    }
+  ]
+}

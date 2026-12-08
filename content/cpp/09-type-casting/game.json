@@ -1,0 +1,51 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "predict-output",
+  "lessonSlug": "type-casting",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["(int)3.9 → 3", "7 / 2 → 3", "7.0 / 2 → 3.5"],
+  "rounds": [
+    {
+      "code": "cout << 7 / 2;",
+      "options": ["3.5", "3", "4"],
+      "answer": 1,
+      "explain": { "en": "int / int stays int: the .5 is thrown away.", "ta": "int / int, int ஆகவே இருக்கும்: .5 தூக்கி எறியப்படுகிறது.", "si": "int / int, int ලෙසම පවතී: .5 ඉවත දමයි." }
+    },
+    {
+      "code": "cout << 7.0 / 2;",
+      "options": ["3", "3.5", "3.0"],
+      "answer": 1,
+      "explain": { "en": "7.0 is a double, so 2 is promoted to 2.0 and the answer is 3.5.", "ta": "7.0 ஒரு double; அதனால் 2, 2.0 ஆக உயர்த்தப்பட்டு பதில் 3.5.", "si": "7.0 double එකකි, ඒ නිසා 2, 2.0 බවට උසස් වී පිළිතුර 3.5 වේ." }
+    },
+    {
+      "code": "cout << (int)3.9;",
+      "options": ["4", "3", "3.9"],
+      "answer": 1,
+      "explain": { "en": "Casting cuts, it does not round. 3.9 becomes 3.", "ta": "Cast வெட்டுகிறது, முழுமையாக்குவதில்லை. 3.9, 3 ஆகிறது.", "si": "Cast කපයි, වටයන්නේ නැත. 3.9, 3 වේ." }
+    },
+    {
+      "code": "int x = 9.99;\ncout << x;",
+      "options": ["10", "9.99", "9"],
+      "answer": 2,
+      "explain": { "en": "Putting a double into an int box cuts it too, with no cast needed.", "ta": "ஒரு double-ஐ int பெட்டியில் வைத்தாலும் அது வெட்டப்படுகிறது, cast தேவையில்லாமலே.", "si": "double එකක් int පෙට්ටියකට දැමීමද එය කපයි, cast එකක් නැතිවම." }
+    },
+    {
+      "code": "cout << (double)5 / 2;",
+      "options": ["2", "2.5", "2.0"],
+      "answer": 1,
+      "explain": { "en": "The cast happens first: 5.0 / 2 = 2.5.", "ta": "Cast முதலில் நடக்கிறது: 5.0 / 2 = 2.5.", "si": "Cast එක මුලින්ම සිදු වේ: 5.0 / 2 = 2.5." }
+    },
+    {
+      "code": "cout << 10 / 4 * 2.0;",
+      "options": ["5", "4", "4.5"],
+      "answer": 1,
+      "explain": { "en": "Left to right: 10 / 4 is int division = 2, then 2 * 2.0 = 4.0, and cout prints it as 4.", "ta": "இடமிருந்து வலம்: 10 / 4 int வகுத்தல் = 2, பிறகு 2 * 2.0 = 4.0; cout அதை 4 என்று அச்சிடுகிறது.", "si": "වමේ සිට දකුණට: 10 / 4 int බෙදීම = 2, පසුව 2 * 2.0 = 4.0, cout එය 4 ලෙස මුද්‍රණය කරයි." }
+    }
+  ],
+  "text": {
+    "en": { "title": "Cut the Decimal", "intro": "ints and doubles meet. Predict what each line prints.", "win": "Sharp as a cast!", "lose": "Ask two questions each time: are both sides int? And is there a cast?" },
+    "ta": { "title": "Cut the Decimal", "intro": "ints-உம் doubles-உம் சந்திக்கின்றன. ஒவ்வொரு வரியும் என்ன அச்சிடும் என்று கணியுங்கள்.", "win": "மிகக் கூர்மை!", "lose": "ஒவ்வொரு முறையும் இரண்டு கேள்விகள் கேளுங்கள்: இரண்டு பக்கமும் int-ஆ? Cast உள்ளதா?" },
+    "si": { "title": "Cut the Decimal", "intro": "ints සහ doubles හමු වේ. සෑම පේළියක්ම මුද්‍රණය කරන්නේ කුමක්දැයි අනුමාන කරන්න.", "win": "හරිම තියුණුයි!", "lose": "සෑම වරම ප්‍රශ්න දෙකක් අසන්න: පැති දෙකම int ද? Cast එකක් තිබේද?" }
+  }
+}

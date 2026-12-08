@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "cin සමඟ input",
+  "what": "පරිශීලකයා type කරන දේ cin කියවයි. cin >> age; input එකක් සඳහා රැඳී සිට එය age තුළ ගබඩා කරයි.",
+  "whatMore": "යතුරු එබීම් මුලින්ම keyboard buffer එකට යයි. cin >> එක වරකට එක වචනයක් හෝ සංඛ්‍යාවක් ගෙන, ඉතිරිය, Enter යතුර පවා, buffer එකේ රැඳී සිටීමට ඉඩ හරියි.",
+  "codeNotes": [
+    { "line": "#include <string>", "note": "Text දරන string type එක සඳහා අවශ්‍යයි." },
+    { "line": "int age;", "note": "තවම value එකක් නැත: cin එය පුරවයි." },
+    { "line": "cin >> age >> name;", "note": "ඊතල cin සිට variables වෙතට යොමු වේ. Spaces සහ Enter කොටස් වෙන් කරයි." }
+  ],
+  "behind": {
+    "intro": "Keyboard එකේ සිට ඔබේ variables දක්වා යතුරු එබීම් අනුගමනය කිරීමට Next ඔබන්න.",
+    "steps": [
+      "පරිශීලකයා 25, space එකක්, Nila type කර Enter ඔබයි.",
+      "සෑම යතුරක්ම keyboard buffer එකට, එනම් memory හි රැඳී සිටින ප්‍රදේශයකට යයි. Enter ඔබන තුරු cin කිසිවක් නොකරයි.",
+      "cin >> age spaces මඟ හැර, space එකක් හමු වන තුරු ඉලක්කම් කියවයි: 25.",
+      "25, age තුළ ගබඩා වේ. Space එක, Nila සහ Enter තවමත් buffer එකේ රැඳී ඇත.",
+      ">> name space එක මඟ හැර Nila කියවයි. ඉතිරි වන්නේ Enter (⏎) පමණි.",
+      "ඉතිරි වූ එම Enter ඊළඟ >> ට බාධාවක් නොවේ, නමුත් getline එය හිස් පේළියක් ලෙස කියවයි. මෙම පාඩමේ game එකේ උගුල එයයි!"
+    ]
+  },
+  "realWorld": [
+    { "icon": "terminal", "title": "Command-line මෙවලම්", "body": "සරල calculator එකක් වැනි terminal programs, cin මෙන්ම සංඛ්‍යා කියවයි." },
+    { "icon": "check", "title": "Coding තරග", "body": "සෑම තරග ගැටලුවක්ම test data input ලෙස දෙයි; ඔබේ program එක එය cin මගින් කියවයි." },
+    { "icon": "app", "title": "Kiosks සහ ATMs", "body": "Self-service යන්ත්‍ර, program එක කියවීමට පෙර යතුරු එබීම් input buffer එකක එකතු කරයි." }
+  ],
+  "tryIt": {
+    "intro": "Keyboard input එක වෙනස් කර Run ඔබන්න. වචන දෙකක නමක් උත්සාහ කරන්න. දෙවන වචනයට කුමක් වේද?"
+  },
+  "play": {
+    "body": "Programs පේළියෙන් පේළිය ධාවනය කර, cin buffer එකෙන් ගන්නේ කුමක්ද, ඉතිරි කරන්නේ කුමක්ද කියා අනුමාන කරන්න."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "sort-match",
+  "lessonSlug": "data-types",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["char 1", "bool 1", "int 4", "double 8"],
+  "rounds": [
+    {
+      "prompt": {
+        "en": "Which type fits this value?",
+        "ta": "இந்த value-க்கு எந்த type பொருந்தும்?",
+        "si": "මෙම value එකට ගැළපෙන type එක කුමක්ද?"
+      },
+      "code": true,
+      "buckets": [
+        { "id": "int", "label": "int" },
+        { "id": "double", "label": "double" },
+        { "id": "char", "label": "char" },
+        { "id": "bool", "label": "bool" }
+      ],
+      "items": [
+        { "text": "42", "bucket": "int", "why": { "en": "A whole number.", "ta": "ஒரு முழு எண்.", "si": "පූර්ණ සංඛ්‍යාවක්." } },
+        { "text": "3.14", "bucket": "double", "why": { "en": "It has a decimal point.", "ta": "அதில் தசம புள்ளி உள்ளது.", "si": "එහි දශම තිතක් ඇත." } },
+        { "text": "'A'", "bucket": "char", "why": { "en": "One character in single quotes.", "ta": "Single quotes-இல் ஒரு எழுத்து.", "si": "Single quotes තුළ එක අකුරක්." } },
+        { "text": "true", "bucket": "bool", "why": { "en": "true and false are the only bool values.", "ta": "true, false மட்டுமே bool values.", "si": "bool values වන්නේ true සහ false පමණි." } },
+        { "text": "-7", "bucket": "int", "why": { "en": "Whole numbers can be negative too.", "ta": "முழு எண்கள் எதிர்மறையாகவும் இருக்கலாம்.", "si": "පූර්ණ සංඛ්‍යා සෘණද විය හැක." } },
+        { "text": "0.5", "bucket": "double", "why": { "en": "A decimal number, so double.", "ta": "தசம எண்; அதனால் double.", "si": "දශම සංඛ්‍යාවක්, ඒ නිසා double." } }
+      ]
+    },
+    {
+      "prompt": {
+        "en": "Tricky ones! Look at the quotes and dots.",
+        "ta": "தந்திரமானவை! Quotes, புள்ளிகளைக் கவனியுங்கள்.",
+        "si": "උපක්‍රමශීලී ඒවා! Quotes සහ තිත් බලන්න."
+      },
+      "code": true,
+      "buckets": [
+        { "id": "int", "label": "int" },
+        { "id": "double", "label": "double" },
+        { "id": "char", "label": "char" },
+        { "id": "bool", "label": "bool" }
+      ],
+      "items": [
+        { "text": "'7'", "bucket": "char", "why": { "en": "In single quotes it is the character 7, not the number.", "ta": "Single quotes-இல் அது 7 என்ற எழுத்து, எண் அல்ல.", "si": "Single quotes තුළ එය 7 අකුරයි, සංඛ්‍යාව නොවේ." } },
+        { "text": "7.0", "bucket": "double", "why": { "en": "The .0 makes it a double, even though it looks whole.", "ta": "முழு எண் போலத் தெரிந்தாலும் .0 அதை double ஆக்குகிறது.", "si": "පූර්ණ ලෙස පෙනුණත් .0 නිසා එය double වේ." } },
+        { "text": "0", "bucket": "int", "why": { "en": "Zero with no decimal point is an int.", "ta": "தசம புள்ளி இல்லாத பூஜ்யம் ஒரு int.", "si": "දශම තිතක් නැති බිංදුව int එකකි." } },
+        { "text": "false", "bucket": "bool", "why": { "en": "The other bool value.", "ta": "மற்றொரு bool value.", "si": "අනෙක් bool value එක." } },
+        { "text": "-2.5", "bucket": "double", "why": { "en": "Negative with decimals: double.", "ta": "தசமங்களுடன் எதிர்மறை: double.", "si": "දශම සහිත සෘණ: double." } },
+        { "text": "'?'", "bucket": "char", "why": { "en": "Symbols are characters too.", "ta": "குறியீடுகளும் எழுத்துகளே.", "si": "සංකේතද අකුරු වේ." } }
+      ]
+    }
+  ],
+  "text": {
+    "en": { "title": "Type Sorter", "intro": "Each value has one right type. Tap the box it belongs in.", "win": "Perfectly typed!", "lose": "Check the clues: a dot means double, single quotes mean char, true/false mean bool." },
+    "ta": { "title": "Type Sorter", "intro": "ஒவ்வொரு value-க்கும் ஒரே ஒரு சரியான type உண்டு. அது சேர வேண்டிய பெட்டியைத் தட்டுங்கள்.", "win": "மிகச் சரியான types!", "lose": "குறிப்புகளைப் பாருங்கள்: புள்ளி என்றால் double, single quotes என்றால் char, true/false என்றால் bool." },
+    "si": { "title": "Type Sorter", "intro": "සෑම value එකකටම එක නිවැරදි type එකක් ඇත. එය අයත් පෙට්ටිය තට්ටු කරන්න.", "win": "නියමයි, සියල්ල හරි!", "lose": "ඉඟි බලන්න: තිතක් නම් double, single quotes නම් char, true/false නම් bool." }
+  }
+}

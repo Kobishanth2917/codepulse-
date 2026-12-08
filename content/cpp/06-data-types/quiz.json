@@ -1,0 +1,41 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "type-for-pi",
+      "question": { "en": "Which type would you use for 3.14?", "ta": "3.14-க்கு எந்த type-ஐப் பயன்படுத்துவீர்கள்?", "si": "3.14 සඳහා ඔබ භාවිතා කරන්නේ කුමන type එකද?" },
+      "options": ["int", "double", "char", "bool"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "3.14 has a decimal point, so it needs a double. An int would keep only 3.",
+        "ta": "3.14-இல் தசம புள்ளி உள்ளது; அதற்கு double தேவை. int என்றால் 3 மட்டுமே இருக்கும்.",
+        "si": "3.14 හි දශම තිතක් ඇත, ඒ නිසා double එකක් අවශ්‍යයි. int එකක් 3 පමණක් තබා ගනී."
+      }
+    },
+    {
+      "id": "double-size",
+      "question": { "en": "How many bytes does a double use?", "ta": "ஒரு double எத்தனை bytes பயன்படுத்துகிறது?", "si": "double එකක් bytes කීයක් භාවිතා කරයිද?" },
+      "options": ["1", "4", "8"],
+      "answer": 2,
+      "explain": {
+        "en": "double uses 8 bytes, twice as many as an int.",
+        "ta": "double 8 bytes பயன்படுத்துகிறது, int-ஐ விட இரண்டு மடங்கு.",
+        "si": "double bytes 8ක් භාවිතා කරයි, int එකකට වඩා දෙගුණයක්."
+      }
+    },
+    {
+      "id": "which-char",
+      "question": { "en": "Which value is a char?", "ta": "எந்த value ஒரு char?", "si": "char එකක් වන්නේ කුමන value එකද?" },
+      "options": ["'7'", "7", "7.0", "\"7\""],
+      "code": true,
+      "answer": 0,
+      "explain": {
+        "en": "Single quotes around one character make a char. 7 is an int, 7.0 a double, \"7\" a string.",
+        "ta": "ஒரு எழுத்தைச் சுற்றி single quotes இருந்தால் அது char. 7 ஒரு int, 7.0 ஒரு double, \"7\" ஒரு string.",
+        "si": "එක අකුරක් වටා single quotes ඇත්නම් එය char එකකි. 7 int එකක්, 7.0 double එකක්, \"7\" string එකක්."
+      }
+    }
+  ]
+}

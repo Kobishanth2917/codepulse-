@@ -59,7 +59,7 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
         ))}
       </div>
     ),
-    try: <TryIt intro={lesson.tryIt.intro} starter={lesson.tryIt.starter} />,
+    try: <TryIt intro={lesson.tryIt.intro} starter={lesson.tryIt.starter} input={lesson.tryIt.input} />,
     quiz: <Quiz quiz={quiz} lessonSlug={lesson.slug} />,
     play: (
       <div className={styles.playCard}>

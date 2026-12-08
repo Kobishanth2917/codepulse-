@@ -1,0 +1,34 @@
+{
+  "_review": "TODO: native speaker review (all Tamil text in this file)",
+  "title": "Data types",
+  "what": "ஒவ்வொரு value-க்கும் ஒரு type உண்டு. எத்தனை bytes பயன்படுத்த வேண்டும், அவற்றை எப்படிப் படிக்க வேண்டும் என்பதை type கணினிக்குச் சொல்கிறது.",
+  "whatMore": "char ஒரு எழுத்தை, bool true அல்லது false-ஐ, int முழு எண்களை, double தசம புள்ளியுள்ள எண்களை வைத்திருக்கும்.",
+  "codeNotes": [
+    { "line": "char grade = 'A';", "note": "ஒரு எழுத்து, single quotes-இல்." },
+    { "line": "bool passed = true;", "note": "true அல்லது false மட்டும். cout அவற்றை 1, 0 என்று அச்சிடும்." },
+    { "line": "int marks = 87;", "note": "முழு எண், தசம புள்ளி இல்லை." },
+    { "line": "double average = 86.5;", "note": "தசம புள்ளியுள்ள எண்." },
+    { "line": "sizeof(int)", "note": "ஒரு type எத்தனை bytes பயன்படுத்துகிறது என்று கேட்கிறது." }
+  ],
+  "behind": {
+    "intro": "ஒவ்வொரு type-உம் எவ்வளவு memory எடுக்கிறது என்று பார்க்க Next-ஐ அழுத்துங்கள்.",
+    "steps": [
+      "char-க்கு 1 byte: 'A' போன்ற ஒரு எழுத்து, இலக்கம் அல்லது குறியீட்டுக்குப் போதுமானது.",
+      "bool-க்கும் 1 byte, அது true அல்லது false-ஐ மட்டும் நினைவில் வைத்தாலும் கூட.",
+      "int-க்கு 4 bytes (32 bits): சுமார் -200 கோடி முதல் +200 கோடி வரையிலான முழு எண்கள்.",
+      "double-க்கு 8 bytes; அதனால் 86.5 போன்ற தசம எண்களை மிகத் துல்லியமாக வைத்திருக்கும்.",
+      "பெரிய types அதிகம் வைத்திருக்கும், ஆனால் அதிக memory எடுக்கும். sizeof(int) அளவைச் சொல்கிறது: 4."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "ஒரு பாத்திரத்தின் இருப்பிடம் double (12.75), அதன் lives ஒரு int, \"உயிருடன் இருக்கிறதா?\" என்பது ஒரு bool." },
+    { "icon": "bank", "title": "வங்கி", "body": "பல வங்கிகள் பணத்தை முழு சதங்களாக integer types-இல் சேமிக்கின்றன; அதனால் சிறிய தசமப் பிழைகள் வருவதில்லை." },
+    { "icon": "chip", "title": "சிறிய சாதனங்கள்", "body": "2 KB RAM மட்டும் உள்ள chip-இல், int-க்குப் பதிலாக char பயன்படுத்தினால் ஒவ்வொரு value-க்கும் 3 bytes மிச்சம்." }
+  ],
+  "tryIt": {
+    "intro": "char, bool, double ஆகியவற்றின் sizeof-ஐயும் அச்சிட்டு, Run-ஐ அழுத்துங்கள்."
+  },
+  "play": {
+    "body": "ஒவ்வொரு value-ஐயும் சரியான type-இல் போடுங்கள்: int, double, char அல்லது bool."
+  }
+}

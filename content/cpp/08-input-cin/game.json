@@ -1,0 +1,128 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "step-tracer",
+  "lessonSlug": "input-cin",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["cin >>", "⏎", "cin.ignore()", "getline"],
+  "rounds": [
+    {
+      "prompt": {
+        "en": "The user typed: 25 Nila ⏎. Follow the buffer as the program runs.",
+        "ta": "பயனர் தட்டச்சு செய்தது: 25 Nila ⏎. Program இயங்கும்போது buffer-ஐப் பின்தொடருங்கள்.",
+        "si": "පරිශීලකයා type කළේ: 25 Nila ⏎. Program එක ධාවනය වන විට buffer එක අනුගමනය කරන්න."
+      },
+      "code": ["int age;", "string name;", "cin >> age;", "cin >> name;", "cout << name << \" is \" << age;"],
+      "start": { "vars": { "age": "?", "name": "?" }, "buffer": "25 Nila\n", "output": "" },
+      "steps": [
+        {
+          "line": 2,
+          "question": { "en": "What does cin >> age put into age?", "ta": "cin >> age, age-இல் எதை வைக்கிறது?", "si": "cin >> age මගින් age තුළට දමන්නේ කුමක්ද?" },
+          "options": ["25", "25 Nila", "2"],
+          "answer": 0,
+          "explain": { "en": ">> reads digits until the space: 25. The rest waits in the buffer.", "ta": ">> space வரும் வரை இலக்கங்களைப் படிக்கிறது: 25. மீதி buffer-இல் காத்திருக்கிறது.", "si": ">> space එක දක්වා ඉලක්කම් කියවයි: 25. ඉතිරිය buffer එකේ රැඳේ." },
+          "after": { "vars": { "age": "25" }, "buffer": " Nila\n" }
+        },
+        {
+          "line": 3,
+          "question": { "en": "After cin >> name, what is left in the buffer?", "ta": "cin >> name-க்குப் பிறகு buffer-இல் என்ன மீதம் உள்ளது?", "si": "cin >> name න් පසු buffer එකේ ඉතිරි වන්නේ කුමක්ද?" },
+          "options": ["Nila⏎", "⏎", { "en": "(empty)", "ta": "(காலி)", "si": "(හිස්)" }],
+          "answer": 1,
+          "explain": { "en": ">> skips the space, reads Nila, and stops at the Enter. The Enter stays behind.", "ta": ">> space-ஐத் தவிர்த்து, Nila-வைப் படித்து, Enter-இல் நிற்கிறது. Enter மீதம் இருக்கிறது.", "si": ">> space එක මඟ හැර, Nila කියවා, Enter එකේදී නවතී. Enter ඉතිරි වේ." },
+          "after": { "vars": { "name": "Nila" }, "buffer": "\n" }
+        },
+        {
+          "line": 4,
+          "question": { "en": "What appears on the screen?", "ta": "திரையில் என்ன தோன்றும்?", "si": "තිරයේ දිස් වන්නේ කුමක්ද?" },
+          "options": ["Nila is 25", "25 is Nila", "Nila25"],
+          "answer": 0,
+          "explain": { "en": "name, then \" is \", then age.", "ta": "name, பிறகு \" is \", பிறகு age.", "si": "name, පසුව \" is \", පසුව age." },
+          "after": { "output": "Nila is 25" }
+        }
+      ]
+    },
+    {
+      "prompt": {
+        "en": "Now the user typed 25 ⏎ and then Nila Perera ⏎. This program uses getline. Watch out!",
+        "ta": "இப்போது பயனர் 25 ⏎, பிறகு Nila Perera ⏎ என்று தட்டச்சு செய்தார். இந்த program getline-ஐப் பயன்படுத்துகிறது. கவனம்!",
+        "si": "දැන් පරිශීලකයා 25 ⏎ සහ පසුව Nila Perera ⏎ type කළා. මෙම program එක getline භාවිතා කරයි. පරිස්සමෙන්!"
+      },
+      "code": ["int age;", "string name;", "cin >> age;", "getline(cin, name);", "cout << \"[\" << name << \"]\";"],
+      "start": { "vars": { "age": "?", "name": "?" }, "buffer": "25\nNila Perera\n", "output": "" },
+      "steps": [
+        {
+          "line": 2,
+          "question": { "en": "After cin >> age, what is at the FRONT of the buffer?", "ta": "cin >> age-க்குப் பிறகு buffer-இன் முன்னால் என்ன உள்ளது?", "si": "cin >> age න් පසු buffer එකේ ඉදිරියෙන්ම ඇත්තේ කුමක්ද?" },
+          "options": ["N", "⏎", "2"],
+          "answer": 1,
+          "explain": { "en": "25 went into age, but the Enter after it is still waiting at the front.", "ta": "25, age-க்குச் சென்றது; ஆனால் அதன் பின் உள்ள Enter இன்னும் முன்னால் காத்திருக்கிறது.", "si": "25, age තුළට ගියා, නමුත් ඊට පසු ඇති Enter තවමත් ඉදිරියෙන් රැඳී ඇත." },
+          "after": { "vars": { "age": "25" }, "buffer": "\nNila Perera\n" }
+        },
+        {
+          "line": 3,
+          "question": { "en": "getline reads up to the first Enter. What goes into name?", "ta": "getline முதல் Enter வரை படிக்கிறது. name-இல் என்ன செல்கிறது?", "si": "getline පළමු Enter එක දක්වා කියවයි. name තුළට යන්නේ කුමක්ද?" },
+          "options": ["Nila Perera", "\"\"", "Nila"],
+          "answer": 1,
+          "explain": { "en": "The first Enter is the leftover one! getline reads nothing before it, so name is empty.", "ta": "முதல் Enter மீதம் இருந்ததுதான்! அதற்கு முன் getline எதையும் படிக்கவில்லை; அதனால் name காலி.", "si": "පළමු Enter එක ඉතිරි වූ එකයි! getline ඊට පෙර කිසිවක් කියවන්නේ නැත, ඒ නිසා name හිස්ය." },
+          "after": { "vars": { "name": "" }, "buffer": "Nila Perera\n" }
+        },
+        {
+          "line": 4,
+          "question": { "en": "What appears on the screen?", "ta": "திரையில் என்ன தோன்றும்?", "si": "තිරයේ දිස් වන්නේ කුමක්ද?" },
+          "options": ["[Nila Perera]", "[]", "[Nila]"],
+          "answer": 1,
+          "explain": { "en": "name is empty, so only the brackets print. A classic bug!", "ta": "name காலியாக உள்ளது; அதனால் அடைப்புக்குறிகள் மட்டுமே அச்சாகின்றன. ஒரு பிரபலமான bug!", "si": "name හිස් නිසා වරහන් පමණක් මුද්‍රණය වේ. ප්‍රසිද්ධ bug එකක්!" },
+          "after": { "output": "[]" }
+        }
+      ]
+    },
+    {
+      "prompt": {
+        "en": "Same input: 25 ⏎ Nila Perera ⏎. This time the program has a fix.",
+        "ta": "அதே input: 25 ⏎ Nila Perera ⏎. இந்த முறை program-இல் ஒரு திருத்தம் உள்ளது.",
+        "si": "එකම input: 25 ⏎ Nila Perera ⏎. මෙවර program එකේ නිවැරදි කිරීමක් ඇත."
+      },
+      "code": ["int age;", "string name;", "cin >> age;", "cin.ignore();", "getline(cin, name);", "cout << \"[\" << name << \"]\";"],
+      "start": { "vars": { "age": "?", "name": "?" }, "buffer": "25\nNila Perera\n", "output": "" },
+      "steps": [
+        {
+          "line": 2,
+          "question": { "en": "cin >> age runs. What is age now?", "ta": "cin >> age இயங்குகிறது. இப்போது age என்ன?", "si": "cin >> age ධාවනය වේ. දැන් age යනු කුමක්ද?" },
+          "options": ["25", "2", "?"],
+          "answer": 0,
+          "explain": { "en": "Same as before: 25 in age, Enter left at the front.", "ta": "முன்பு போலவே: age-இல் 25, Enter முன்னால் மீதம்.", "si": "පෙර මෙන්ම: age තුළ 25, Enter ඉදිරියෙන් ඉතිරියි." },
+          "after": { "vars": { "age": "25" }, "buffer": "\nNila Perera\n" }
+        },
+        {
+          "line": 3,
+          "question": { "en": "What does cin.ignore() remove?", "ta": "cin.ignore() எதை நீக்குகிறது?", "si": "cin.ignore() ඉවත් කරන්නේ කුමක්ද?" },
+          "options": [{ "en": "The leftover ⏎", "ta": "மீதமுள்ள ⏎", "si": "ඉතිරි වූ ⏎" }, { "en": "Everything", "ta": "அனைத்தையும்", "si": "සියල්ල" }, "Nila"],
+          "answer": 0,
+          "explain": { "en": "cin.ignore() throws away one character: the leftover Enter.", "ta": "cin.ignore() ஒரு எழுத்தைத் தூக்கி எறிகிறது: மீதமுள்ள Enter.", "si": "cin.ignore() එක් අකුරක් ඉවත දමයි: ඉතිරි වූ Enter." },
+          "after": { "buffer": "Nila Perera\n" }
+        },
+        {
+          "line": 4,
+          "question": { "en": "What goes into name now?", "ta": "இப்போது name-இல் என்ன செல்கிறது?", "si": "දැන් name තුළට යන්නේ කුමක්ද?" },
+          "options": ["Nila", "Nila Perera", "\"\""],
+          "answer": 1,
+          "explain": { "en": "getline reads the whole line, spaces included, up to the Enter.", "ta": "getline, spaces உட்பட, Enter வரை முழு வரியையும் படிக்கிறது.", "si": "getline, spaces ද ඇතුළුව, Enter එක දක්වා සම්පූර්ණ පේළියම කියවයි." },
+          "after": { "vars": { "name": "Nila Perera" }, "buffer": "" }
+        },
+        {
+          "line": 5,
+          "question": { "en": "What appears on the screen?", "ta": "திரையில் என்ன தோன்றும்?", "si": "තිරයේ දිස් වන්නේ කුමක්ද?" },
+          "options": ["[]", "[Nila]", "[Nila Perera]"],
+          "answer": 2,
+          "explain": { "en": "Fixed! The full name is printed.", "ta": "சரிசெய்யப்பட்டது! முழுப் பெயரும் அச்சாகிறது.", "si": "හදලා ඉවරයි! සම්පූර්ණ නම මුද්‍රණය වේ." },
+          "after": { "output": "[Nila Perera]" }
+        }
+      ]
+    }
+  ],
+  "text": {
+    "en": { "title": "Input Buffer", "intro": "Run each program one line at a time. Watch what cin takes from the keyboard buffer, and what it leaves behind.", "win": "Buffer master!", "lose": "Look at the boxes in the buffer: ␣ is a space and ⏎ is the Enter key. cin >> stops at both." },
+    "ta": { "title": "Input Buffer", "intro": "ஒவ்வொரு program-ஐயும் ஒரு நேரத்தில் ஒரு வரியாக இயக்குங்கள். cin keyboard buffer-இலிருந்து எதை எடுக்கிறது, எதை விட்டுச் செல்கிறது என்று பாருங்கள்.", "win": "Buffer நிபுணர்!", "lose": "Buffer-இல் உள்ள கட்டங்களைப் பாருங்கள்: ␣ என்பது space, ⏎ என்பது Enter விசை. cin >> இரண்டிலும் நிற்கும்." },
+    "si": { "title": "Input Buffer", "intro": "සෑම program එකක්ම වරකට එක පේළිය බැගින් ධාවනය කරන්න. cin keyboard buffer එකෙන් ගන්නේ කුමක්ද, ඉතිරි කරන්නේ කුමක්ද කියා බලන්න.", "win": "Buffer ප්‍රවීණයා!", "lose": "Buffer එකේ කොටු බලන්න: ␣ යනු space, ⏎ යනු Enter යතුර. cin >> දෙකේදීම නවතී." }
+  }
+}

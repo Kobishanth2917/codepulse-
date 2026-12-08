@@ -1,0 +1,50 @@
+{
+  "slug": "constants",
+  "level": 1,
+  "number": 7,
+  "title": "Constants",
+  "what": "A constant is a variable that can never change. Put const in front of it and give it a value straight away.",
+  "whatMore": "The compiler guards it: any line that tries to change a const is an error, so the program does not even build.",
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    const int MAX_LIVES = 3;\n    const double PI = 3.14159;\n    int lives = MAX_LIVES;\n    lives = lives - 1;\n    cout << lives << \" of \" << MAX_LIVES << endl;\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "const int MAX_LIVES = 3;", "note": "Locked at 3 for the whole program. CAPITAL names are a common style for constants." },
+    { "line": "int lives = MAX_LIVES;", "note": "A normal variable can start from a constant, and then change." },
+    { "line": "lives = lives - 1;", "note": "Fine: lives is not const." }
+  ],
+  "behindVisual": {
+    "kind": "flow",
+    "stages": ["const int MAX_LIVES = 3;", "MAX_LIVES = 5;", "Compiler check", "Build"],
+    "steps": [
+      { "stage": 0, "chip": "3 🔒" },
+      { "stage": 1, "chip": "write?" },
+      { "stage": 2, "chip": "read-only!" },
+      { "stage": 3, "chip": "no .exe" },
+      { "stage": 0, "chip": "still 3" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to see what happens when code tries to change a constant.",
+    "steps": [
+      "const int MAX_LIVES = 3; stores 3 and marks the name as read-only.",
+      "Later, a line tries to change it: MAX_LIVES = 5;",
+      "The compiler checks every line. It finds a write to a read-only variable and stops with: error: assignment of read-only variable 'MAX_LIVES'.",
+      "No program is made, so the mistake can never run. Bugs caught while compiling are the cheapest bugs to fix.",
+      "The fix: delete the write, or use a normal int when the value really has to change."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "Rules like MAX_LIVES or GRAVITY are constants, so no code can change them by accident." },
+    { "icon": "bank", "title": "Shops and banks", "body": "A tax rate kept as one constant: change one line and every price updates." },
+    { "icon": "chip", "title": "Arduino", "body": "Pin numbers are const, so the program never switches on the wrong pin." }
+  ],
+  "tryIt": {
+    "intro": "Add the line MAX_LIVES = 5; after it is made, then press Run to see the compiler stop you.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    const int MAX_LIVES = 3;\n    int lives = MAX_LIVES;\n    lives = lives - 1;\n    cout << lives << \" of \" << MAX_LIVES << endl;\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Locked Value",
+    "body": "Each program tries to change a constant. Find the line and pick the fix.",
+    "href": "/play/locked-value/",
+    "xp": 50
+  }
+}

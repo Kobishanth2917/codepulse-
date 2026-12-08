@@ -1,0 +1,51 @@
+{
+  "slug": "data-types",
+  "level": 1,
+  "number": 6,
+  "title": "Data types",
+  "what": "Every value has a type. The type tells the computer how many bytes to use and how to read those bytes.",
+  "whatMore": "char holds one character, bool holds true or false, int holds whole numbers, and double holds numbers with a decimal point.",
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'A';\n    bool passed = true;\n    int marks = 87;\n    double average = 86.5;\n    cout << sizeof(int) << \" bytes\" << endl;\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "char grade = 'A';", "note": "One character, in single quotes." },
+    { "line": "bool passed = true;", "note": "Only true or false. cout prints them as 1 and 0." },
+    { "line": "int marks = 87;", "note": "A whole number, no decimal point." },
+    { "line": "double average = 86.5;", "note": "A number with a decimal point." },
+    { "line": "sizeof(int)", "note": "Asks how many bytes a type uses." }
+  ],
+  "behindVisual": {
+    "kind": "sizes",
+    "rows": [
+      { "type": "char", "code": "char grade = 'A';", "bytes": 1 },
+      { "type": "bool", "code": "bool passed = true;", "bytes": 1 },
+      { "type": "int", "code": "int marks = 87;", "bytes": 4 },
+      { "type": "double", "code": "double average = 86.5;", "bytes": 8 }
+    ],
+    "steps": [{ "show": 0 }, { "show": 1 }, { "show": 2 }, { "show": 3 }, { "show": 3 }]
+  },
+  "behind": {
+    "intro": "Press Next to see how much memory each type takes.",
+    "steps": [
+      "char gets 1 byte: enough for one letter, digit or symbol, like 'A'.",
+      "bool also gets 1 byte, even though it only has to remember true or false.",
+      "int gets 4 bytes (32 bits): whole numbers from about -2 billion to +2 billion.",
+      "double gets 8 bytes, so it can hold decimals like 86.5 very precisely.",
+      "Bigger types hold more but use more memory. sizeof(int) tells you the size: 4."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "A character's position is a double (12.75), its lives are an int, and \"is it alive?\" is a bool." },
+    { "icon": "bank", "title": "Banking", "body": "Many banks store money as whole cents in integer types, so no tiny decimal errors creep in." },
+    { "icon": "chip", "title": "Small devices", "body": "On a chip with 2 KB of RAM, using char instead of int saves 3 bytes for every value." }
+  ],
+  "tryIt": {
+    "intro": "Print the sizeof char, bool and double as well, then press Run.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'A';\n    bool passed = true;\n    int marks = 87;\n    double average = 86.5;\n    cout << sizeof(int) << \" bytes\" << endl;\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Type Sorter",
+    "body": "Drop each value into the right type: int, double, char or bool.",
+    "href": "/play/type-sorter/",
+    "xp": 50
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "Type casting",
+  "what": "Type casting මගින් value එකක් වෙනත් type එකකට හරවයි. (int)3.9 මගින් int 3 ලැබේ: දශම කොටස කපා හරියි, වටයන්නේ නැත.",
+  "whatMore": "C++ තනිවමද හරවයි. int සමඟ int නම් int ලැබේ, ඒ නිසා 7 / 2 = 3. එක් පැත්තක double එකක් ඇත්නම්, int එක මුලින්ම double බවට උසස් කරයි (promotion), ඒ නිසා 7.0 / 2 = 3.5.",
+  "codeNotes": [
+    { "line": "int whole = (int)price;", "note": "(int) මගින් 3.9, 3 දක්වා කපයි." },
+    { "line": "7 / 2", "note": "int / int = int, ඒ නිසා පිළිතුර 3.5 නොව 3." },
+    { "line": "7.0 / 2", "note": "එක් පැත්තක double: 2, 2.0 බවට උසස් වේ, පිළිතුර 3.5." },
+    { "line": "(double)7 / 2", "note": "මුලින් cast, පසුව බෙදීම: 3.5." }
+  ],
+  "behind": {
+    "intro": "3.9, int පෙට්ටියකට තද කරන අයුරු බලන්න Next ඔබන්න.",
+    "steps": [
+      "Compiler එක int whole සඳහා bytes 4ක් වෙන් කරයි. int පෙට්ටියක දශම සඳහා ඉඩක් නැත.",
+      "(int)price මගින් 3.9 කියවා .9 කපා හරියි. 3, binary 00000011 ලෙස ගබඩා වේ. එය කිසිදා 4 දක්වා වටයන්නේ නැත!",
+      "whole යන නම දැන් එම පෙට්ටියයි. price වෙනස් වී නැත: එය තවමත් 3.9."
+    ],
+    "reserved": "වෙන් කළා",
+    "free": "හිස්"
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "තිරයේ pixels පූර්ණ සංඛ්‍යා වේ, ඒ නිසා ඇඳීමට පෙර game එක 120.7 වැනි පිහිටීමක් int 120 ලෙස cast කරයි." },
+    { "icon": "bank", "title": "Shopping apps", "body": "මිල ගණන්වල දශම ඇත, නමුත් භාණ්ඩ ගණන int වේ. නොසැලකිලිමත්ව මිශ්‍ර කළොත් ශත අහිමි විය හැක." },
+    { "icon": "app", "title": "Progress bars", "body": "63.8% ක download එකක්, bar එකේ කොටු 63ක් ඇඳීමට int ලෙස cast කරයි." }
+  ],
+  "tryIt": {
+    "intro": "සංඛ්‍යා සහ casts වෙනස් කරන්න. 7.0 ලියන්නේ නැතිව 7 / 2 මගින් 3.5 මුද්‍රණය කළ හැකිද?"
+  },
+  "play": {
+    "body": "ints සහ doubles හමු වන විට සෑම පේළියක්ම මුද්‍රණය කරන්නේ කුමක්දැයි අනුමාන කරන්න."
+  }
+}

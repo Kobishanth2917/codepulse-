@@ -1,0 +1,43 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "two-numbers",
+      "question": { "en": "The user types 7 3 and Enter. After cin >> a >> b; what is b?", "ta": "பயனர் 7 3 என்று தட்டச்சு செய்து Enter அழுத்துகிறார். cin >> a >> b; க்குப் பிறகு b என்ன?", "si": "පරිශීලකයා 7 3 type කර Enter ඔබයි. cin >> a >> b; න් පසු b යනු කුමක්ද?" },
+      "options": ["7", "3", "73"],
+      "answer": 1,
+      "explain": {
+        "en": "The space separates the two numbers: a gets 7, b gets 3.",
+        "ta": "Space இரண்டு எண்களையும் பிரிக்கிறது: a-க்கு 7, b-க்கு 3.",
+        "si": "Space එක සංඛ්‍යා දෙක වෙන් කරයි: a ට 7, b ට 3."
+      }
+    },
+    {
+      "id": "two-words",
+      "question": { "en": "The user types Kamal Perera. string name; cin >> name; What is name?", "ta": "பயனர் Kamal Perera என்று தட்டச்சு செய்கிறார். string name; cin >> name; name என்ன?", "si": "පරිශීලකයා Kamal Perera type කරයි. string name; cin >> name; name යනු කුමක්ද?" },
+      "options": ["Kamal Perera", "Kamal", "Perera"],
+      "answer": 1,
+      "explain": {
+        "en": ">> stops at the first space. Perera stays in the buffer. Use getline to read a whole line.",
+        "ta": ">> முதல் space-இல் நின்றுவிடுகிறது. Perera buffer-இல் இருக்கும். முழு வரியைப் படிக்க getline-ஐப் பயன்படுத்துங்கள்.",
+        "si": ">> පළමු space එකේදී නවතී. Perera buffer එකේ රැඳේ. සම්පූර්ණ පේළියක් කියවීමට getline භාවිතා කරන්න."
+      }
+    },
+    {
+      "id": "leftover",
+      "question": { "en": "The user types 25 and Enter. After cin >> age; what is left in the buffer?", "ta": "பயனர் 25 என்று தட்டச்சு செய்து Enter அழுத்துகிறார். cin >> age; க்குப் பிறகு buffer-இல் என்ன மீதம் உள்ளது?", "si": "පරිශීලකයා 25 type කර Enter ඔබයි. cin >> age; න් පසු buffer එකේ ඉතිරි වන්නේ කුමක්ද?" },
+      "options": ["Nothing", "The Enter (⏎)", "25"],
+      "optionsText": {
+        "ta": ["எதுவும் இல்லை", "Enter (⏎)", "25"],
+        "si": ["කිසිවක් නැත", "Enter (⏎)", "25"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": ">> reads 25 and stops at the Enter, which stays behind in the buffer.",
+        "ta": ">> 25-ஐப் படித்து Enter-இல் நிற்கிறது; அந்த Enter buffer-இல் மீதம் இருக்கிறது.",
+        "si": ">> 25 කියවා Enter එකේදී නවතී; එම Enter buffer එකේ ඉතිරි වේ."
+      }
+    }
+  ]
+}

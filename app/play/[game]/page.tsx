@@ -5,6 +5,7 @@ import CodeOrder from '@/components/games/CodeOrder';
 import MemoryBuilder from '@/components/games/MemoryBuilder';
 import PredictOutput from '@/components/games/PredictOutput';
 import SortMatch from '@/components/games/SortMatch';
+import StepTracer from '@/components/games/StepTracer';
 import { games, gameTypeNames, type AnyGame } from '@/lib/games';
 
 type Props = { params: Promise<{ game: string }> };
@@ -31,6 +32,7 @@ function GameBoard({ game }: { game: AnyGame }) {
     case 'bug-hunt': return <BugHunt game={game} />;
     case 'predict-output': return <PredictOutput game={game} />;
     case 'sort-match': return <SortMatch game={game} />;
+    case 'step-tracer': return <StepTracer game={game} />;
   }
 }
 

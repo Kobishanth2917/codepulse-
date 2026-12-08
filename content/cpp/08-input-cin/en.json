@@ -1,0 +1,53 @@
+{
+  "slug": "input-cin",
+  "level": 1,
+  "number": 8,
+  "title": "Input with cin",
+  "what": "cin reads what the user types. cin >> age; waits for input and stores it in age.",
+  "whatMore": "Key presses go into a keyboard buffer first. cin >> takes one word or number at a time and leaves the rest, even the Enter key, waiting in the buffer.",
+  "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int age;\n    string name;\n    cout << \"Age and name? \";\n    cin >> age >> name;\n    cout << name << \" is \" << age << endl;\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "#include <string>", "note": "Needed for the string type, which holds text." },
+    { "line": "int age;", "note": "No value yet: cin will fill it." },
+    { "line": "cin >> age >> name;", "note": "The arrows point from cin into the variables. Spaces and Enter separate the pieces." }
+  ],
+  "behindVisual": {
+    "kind": "flow",
+    "stages": ["Keyboard", "Buffer", "cin >>", "Variables"],
+    "steps": [
+      { "stage": 0, "chip": "25 Nila ⏎" },
+      { "stage": 1, "chip": "2 5 ␣ N i l a ⏎" },
+      { "stage": 2, "chip": "25" },
+      { "stage": 3, "chip": "age = 25" },
+      { "stage": 3, "chip": "name = Nila" },
+      { "stage": 1, "chip": "⏎" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to follow the key presses from the keyboard into your variables.",
+    "steps": [
+      "The user types 25, a space, Nila, and presses Enter.",
+      "Each key goes into the keyboard buffer, a waiting area in memory. cin does nothing until Enter is pressed.",
+      "cin >> age skips any spaces, then reads digits until it meets a space: 25.",
+      "25 is stored in age. The space, Nila and the Enter are still waiting in the buffer.",
+      ">> name skips the space and reads Nila. Only the Enter (⏎) is left behind.",
+      "That leftover Enter does not bother the next >>, but getline would read it as an empty line. That is the trap in this lesson's game!"
+    ]
+  },
+  "realWorld": [
+    { "icon": "terminal", "title": "Command-line tools", "body": "Terminal programs, like a simple calculator, read numbers the same way cin does." },
+    { "icon": "check", "title": "Coding contests", "body": "Every contest problem gives its test data as input that your program reads with cin." },
+    { "icon": "app", "title": "Kiosks and ATMs", "body": "Self-service machines collect key presses in an input buffer before the program reads them." }
+  ],
+  "tryIt": {
+    "intro": "Change the keyboard input, then press Run. Try a name with two words. What happens to the second word?",
+    "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int age;\n    string name;\n    cin >> age >> name;\n    cout << name << \" is \" << age << endl;\n    return 0;\n}\n",
+    "input": "25 Nila\n"
+  },
+  "play": {
+    "title": "Input Buffer",
+    "body": "Run programs line by line and predict what cin takes from the buffer, and what it leaves behind.",
+    "href": "/play/input-buffer/",
+    "xp": 50
+  }
+}
