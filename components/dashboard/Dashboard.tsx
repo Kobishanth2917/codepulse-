@@ -1,10 +1,10 @@
 'use client';
 
 import { useApp, useT } from '@/components/Providers';
-import { BOSS_HREF, bossStatus, COURSE_HREF, lessonHref, lessonStatuses, level1, nextUnfinished } from '@/lib/course';
+import { BOSS_HREF, COURSE_HREF, lessonHref, level1 } from '@/lib/course';
 import { levels } from '@/lib/i18n';
 import { badges, certificate, classmates, learner, missions } from '@/lib/mock';
-import { useProgress } from '@/lib/progress';
+import { bossStatus, lessonStatuses, nextUnfinished, useProgress } from '@/lib/progress';
 import styles from './Dashboard.module.css';
 
 // Mock learner (name, streak, badges, classmates) from lib/mock.ts.
@@ -12,12 +12,12 @@ import styles from './Dashboard.module.css';
 export default function Dashboard() {
   const t = useT().dash;
   const { lang } = useApp();
-  const { xp: browserXp, done } = useProgress();
+  const { xp: browserXp, done, unlockAll } = useProgress();
 
   const totalXp = browserXp;
   const lessonsDone = lessonStatuses(done).filter(s => s === 'done').length;
   const next = nextUnfinished(done); // undefined when all of Level 1 is done
-  const boss = bossStatus(done);
+  const boss = bossStatus(done, unlockAll);
   // Mock badges, plus the ones really earned in this browser (e.g. 'badge:level-1-boss').
   const myBadges = badges.map(b => ({ ...b, earned: b.earned || done.includes(`badge:${b.id}`) }));
   const levelTotal = levels.length;

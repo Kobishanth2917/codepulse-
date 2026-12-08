@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LessonComingSoon from '@/components/lesson/LessonComingSoon';
 import LessonView from '@/components/lesson/LessonView';
+import LockGate from '@/components/lesson/LockGate';
 import { findLesson, level1 } from '@/lib/course';
 import { lessonContent } from '@/lib/lessons';
 
@@ -27,6 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LessonPage({ params }: Props) {
   const { slug } = await params;
   const bundle = lessonContent[slug];
-  if (!bundle) return <LessonComingSoon slug={slug} />;
-  return <LessonView content={bundle.content} quiz={bundle.quiz} levelLessons={level1} />;
+  // Locked lessons (see lessonStatus in lib/progress.ts) show a locked screen instead.
+  return (
+    <LockGate slug={slug} kind="lesson" withNavbar>
+      {bundle
+        ? <LessonView content={bundle.content} quiz={bundle.quiz} levelLessons={level1} />
+        : <LessonComingSoon slug={slug} />}
+    </LockGate>
+  );
 }

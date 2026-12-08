@@ -2,20 +2,22 @@
 
 import { useEffect, useRef } from 'react';
 import { useApp, useT } from '@/components/Providers';
-import { lessonHref, lessonStatuses, type LessonInfo } from '@/lib/course';
-import { useProgress } from '@/lib/progress';
+import { lessonHref, type LessonInfo } from '@/lib/course';
+import { lessonStatuses, useProgress } from '@/lib/progress';
 import BossNote from './BossNote';
 import styles from './Lesson.module.css';
 
 type Props = { level: number; lessons: LessonInfo[]; currentSlug: string };
 
-// Done and open lessons are links. Locked lessons show a lock and are not links.
-// The lesson you are on is highlighted (whatever its status).
+// Done (✓) and open lessons are links; the next lesson to do is highlighted.
+// Locked lessons are plain items (aria-disabled, lock icon, "Finish lesson X to unlock").
+// The lesson you are on has aria-current="page" and never shows a lock.
 export default function LessonSidebar({ level, lessons, currentSlug }: Props) {
   const t = useT().lesson;
   const { lang } = useApp();
-  const { done: doneIds } = useProgress();
-  const statuses = lessonStatuses(doneIds);
+  const { done: doneIds, unlockAll } = useProgress();
+  const statuses = lessonStatuses(doneIds, unlockAll);
+  const nextIdx = statuses.indexOf('open'); // the next lesson to do (highlighted)
   const done = statuses.filter(s => s === 'done').length;
   const total = lessons.length;
   const ref = useRef<HTMLDetailsElement>(null);
@@ -42,24 +44,29 @@ export default function LessonSidebar({ level, lessons, currentSlug }: Props) {
           {lessons.map((l, i) => {
             const status = statuses[i];
             const current = l.slug === currentSlug;
-            const label = current ? t.current : status === 'done' ? t.done : status === 'open' ? t.open : t.locked;
+            // The page you are on is never shown as locked (LockGate already stopped locked pages).
+            const locked = status === 'locked' && !current;
+            const next = i === nextIdx;
+            const label = current ? t.current : status === 'done' ? t.done : next ? t.nextUp : locked ? t.locked : t.open;
+            const hint = t.unlockHint(l.number - 1);
             const inner = (
               <>
                 <span className={styles.lessonNum} aria-hidden="true">{status === 'done' ? '✓' : l.number}</span>
                 <span style={{ flex: 1 }}>
                   {l.title[lang]}
-                  <span className="sr-only">: {label}</span>
+                  <span className="sr-only">: {label}{locked ? `. ${hint}` : ''}</span>
                 </span>
-                {status === 'locked' && <LockIcon />}
+                {next && !current && <span className={styles.nextTag} aria-hidden="true">{t.nextUp}</span>}
+                {locked && <LockIcon />}
               </>
             );
             return (
               <li key={l.slug}>
-                {status === 'locked' && !current ? (
-                  <span className={styles.lessonItem} data-state="locked">{inner}</span>
+                {locked ? (
+                  <span className={styles.lessonItem} data-state="locked" aria-disabled="true" title={hint}>{inner}</span>
                 ) : (
                   <a href={lessonHref(l.slug)} className={styles.lessonItem}
-                    data-state={current ? 'current' : status} aria-current={current ? 'page' : undefined}>
+                    data-state={current ? 'current' : next ? 'next' : status} aria-current={current ? 'page' : undefined}>
                     {inner}
                   </a>
                 )}

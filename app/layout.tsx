@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import DevUnlock from '@/components/DevUnlock';
 import { Providers } from '@/components/Providers';
 import './globals.css';
 
@@ -27,7 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <DevUnlock />
+        </Providers>
       </body>
     </html>
   );

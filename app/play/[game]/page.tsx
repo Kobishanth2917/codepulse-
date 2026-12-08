@@ -6,6 +6,7 @@ import MemoryBuilder from '@/components/games/MemoryBuilder';
 import PredictOutput from '@/components/games/PredictOutput';
 import SortMatch from '@/components/games/SortMatch';
 import StepTracer from '@/components/games/StepTracer';
+import LockGate from '@/components/lesson/LockGate';
 import { games, gameTypeNames, type AnyGame } from '@/lib/games';
 
 type Props = { params: Promise<{ game: string }> };
@@ -41,9 +42,12 @@ export default async function PlayPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main>
-        <GameBoard game={game} />
-      </main>
+      {/* A game opens with its lesson: if the lesson is locked, so is the game. */}
+      <LockGate slug={game.lessonSlug} kind="game">
+        <main>
+          <GameBoard game={game} />
+        </main>
+      </LockGate>
     </>
   );
 }

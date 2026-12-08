@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useT } from '@/components/Providers';
-import { BOSS_BADGE_ID, BOSS_DONE_ID, bossStatus, COURSE_HREF, lessonHref, lessonStatuses, nextUnfinished } from '@/lib/course';
-import { rewardOnce, useProgress } from '@/lib/progress';
+import { BOSS_BADGE_ID, BOSS_DONE_ID, COURSE_HREF, lessonHref } from '@/lib/course';
+import { bossStatus, lessonStatuses, nextUnfinished, rewardOnce, useProgress } from '@/lib/progress';
 import { gameStyles as g, Hearts, StatusLine, useLocalized, type MaybeLocalized, type Status } from './GameParts';
 import styles from './BossBattle.module.css';
 
@@ -39,11 +39,8 @@ export default function BossBattle({ boss }: { boss: BossData }) {
   const t = useT().boss;
   const tg = useT().game;
   const L = useLocalized();
-  const { done } = useProgress();
-
-  // Progress lives in localStorage, so wait for the browser before deciding "locked".
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Progress lives in localStorage: `ready` waits for it before deciding "locked".
+  const { done, unlockAll, ready } = useProgress();
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [roundIdx, setRoundIdx] = useState(0);
@@ -75,9 +72,9 @@ export default function BossBattle({ boss }: { boss: BossData }) {
     return () => clearInterval(id);
   }, [phase, endAt]);
 
-  if (!mounted) return <div className={`container ${g.wrap}`} style={{ minHeight: 400 }} />;
+  if (!ready) return <div className={`container ${g.wrap}`} style={{ minHeight: 400 }} />;
 
-  const statusNow = bossStatus(done);
+  const statusNow = bossStatus(done, unlockAll);
   const round = boss.rounds[roundIdx];
   const lastRound = roundIdx === boss.rounds.length - 1;
 

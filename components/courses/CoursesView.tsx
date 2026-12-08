@@ -1,9 +1,9 @@
 'use client';
 
 import { useApp, useT } from '@/components/Providers';
-import { lessonHref, lessonStatuses, level1 } from '@/lib/course';
+import { lessonHref, level1 } from '@/lib/course';
 import { levels } from '@/lib/i18n';
-import { useProgress } from '@/lib/progress';
+import { lessonStatuses, useProgress } from '@/lib/progress';
 import BossNote from '@/components/lesson/BossNote';
 import styles from './Courses.module.css';
 
@@ -13,8 +13,9 @@ export default function CoursesView() {
   const t = useT();
   const c = t.courses;
   const { lang } = useApp();
-  const { done: doneIds } = useProgress();
-  const statuses = lessonStatuses(doneIds);
+  const { done: doneIds, unlockAll } = useProgress();
+  const statuses = lessonStatuses(doneIds, unlockAll);
+  const nextIdx = statuses.indexOf('open'); // the next lesson to do
   const doneCount = statuses.filter(s => s === 'done').length;
   const [level1Name] = levels[0];
 
@@ -53,8 +54,10 @@ export default function CoursesView() {
             return (
               <li key={l.slug}>
                 {status === 'locked'
-                  ? <span className={styles.lesson} data-state="locked">{inner}</span>
-                  : <a href={lessonHref(l.slug)} className={styles.lesson} data-state={status}>{inner}</a>}
+                  ? <span className={styles.lesson} data-state="locked" aria-disabled="true" title={t.lesson.unlockHint(l.number - 1)}>
+                      {inner}<span className="sr-only">. {t.lesson.unlockHint(l.number - 1)}</span>
+                    </span>
+                  : <a href={lessonHref(l.slug)} className={styles.lesson} data-state={i === nextIdx ? 'next' : status}>{inner}</a>}
               </li>
             );
           })}

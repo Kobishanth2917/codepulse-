@@ -82,6 +82,17 @@ const en = {
     bossOpen: 'Boss battle unlocked: fight now',
     bossBeaten: 'Boss beaten! Play again',
     bossNext: 'Level 1 Boss Battle',
+    // Lesson locking
+    nextUp: 'Next up',
+    unlockHint: (n: number) => `Finish lesson ${n} to unlock`,
+    lockedLessonTitle: 'This lesson is locked',
+    lockedGameTitle: 'This game is locked',
+    lockedFirst: (n: number, title: string) => `Finish Lesson ${n}: ${title} first.`,
+    lockedRule: "Lessons open one at a time. Win a lesson's game to unlock the next one.",
+    goToLesson: (n: number) => `Go to Lesson ${n}`,
+    toCourse: 'Back to the course',
+    devUnlockOn: 'Dev: all unlocked (tap to lock)',
+    devUnlockOff: 'Unlock all (dev)',
   },
   boss: {
     kicker: 'Level 1 · Getting Started',
@@ -336,6 +347,17 @@ const ta: Dict = {
     bossOpen: 'Boss battle திறந்துவிட்டது: இப்போதே போராடு',
     bossBeaten: 'Boss வெல்லப்பட்டது! மீண்டும் விளையாடு',
     bossNext: 'நிலை 1 Boss Battle',
+    // Lesson locking — TODO: native speaker review
+    nextUp: 'அடுத்தது',
+    unlockHint: (n: number) => `திறக்க பாடம் ${n}-ஐ முடியுங்கள்`,
+    lockedLessonTitle: 'இந்தப் பாடம் பூட்டப்பட்டுள்ளது',
+    lockedGameTitle: 'இந்த game பூட்டப்பட்டுள்ளது',
+    lockedFirst: (n: number, title: string) => `முதலில் பாடம் ${n}: ${title}-ஐ முடியுங்கள்.`,
+    lockedRule: 'பாடங்கள் ஒவ்வொன்றாகத் திறக்கும். அடுத்ததைத் திறக்க ஒரு பாடத்தின் game-ஐ வெல்லுங்கள்.',
+    goToLesson: (n: number) => `பாடம் ${n}-க்குச் செல்`,
+    toCourse: 'பாடநெறிக்குத் திரும்பு',
+    devUnlockOn: 'Dev: அனைத்தும் திறந்துள்ளன (பூட்ட தட்டவும்)',
+    devUnlockOff: 'அனைத்தையும் திற (dev)',
   },
   // TODO: native speaker review (Tamil boss battle text)
   boss: {
@@ -587,6 +609,17 @@ const si: Dict = {
     bossOpen: 'Boss battle විවෘතයි: දැන්ම සටන් කරන්න',
     bossBeaten: 'Boss පරාජයයි! නැවත සෙල්ලම් කරන්න',
     bossNext: 'මට්ටම 1 Boss Battle',
+    // Lesson locking — TODO: native speaker review
+    nextUp: 'ඊළඟට',
+    unlockHint: (n: number) => `විවෘත කිරීමට පාඩම ${n} අවසන් කරන්න`,
+    lockedLessonTitle: 'මෙම පාඩම අගුළු දමා ඇත',
+    lockedGameTitle: 'මෙම game එක අගුළු දමා ඇත',
+    lockedFirst: (n: number, title: string) => `පළමුව පාඩම ${n}: ${title} අවසන් කරන්න.`,
+    lockedRule: 'පාඩම් එකින් එක විවෘත වේ. ඊළඟ පාඩම විවෘත කිරීමට පාඩමක game එක දිනන්න.',
+    goToLesson: (n: number) => `පාඩම ${n} වෙත යන්න`,
+    toCourse: 'පාඨමාලාවට ආපසු',
+    devUnlockOn: 'Dev: සියල්ල විවෘතයි (අගුළු දැමීමට තට්ටු කරන්න)',
+    devUnlockOff: 'සියල්ල විවෘත කරන්න (dev)',
   },
   // TODO: native speaker review (Sinhala boss battle text)
   boss: {

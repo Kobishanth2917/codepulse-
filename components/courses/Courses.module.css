@@ -25,9 +25,11 @@ a.lesson:hover { border-color: var(--primary); }
   font-weight: 700; border: 2px solid var(--border); background: var(--surface);
 }
 .lesson[data-state='done'] .num { background: var(--teal-bg); border-color: var(--teal); color: var(--teal-text); }
-.lesson[data-state='open'] .num { background: var(--primary); border-color: var(--primary-deep); color: var(--on-primary); }
+.lesson[data-state='next'] { border-color: var(--primary); box-shadow: 0 0 0 3px var(--lav-bg); }
+.lesson[data-state='next'] .num { background: var(--primary); border-color: var(--primary-deep); color: var(--on-primary); }
 .lessonTitle { flex: 1; font-weight: 600; }
 .action { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.lesson[data-state='next'] .action,
 .lesson[data-state='open'] .action { color: var(--primary); }
 .lesson[data-state='done'] .action { color: var(--teal-text); }
 

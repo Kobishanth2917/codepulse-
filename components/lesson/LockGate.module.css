@@ -1,0 +1,4 @@
+/* Locked lesson / game screen (LockGate.tsx). Lock = levels colour (lavender), not XP yellow. */
+.icon { background: var(--lav-bg); color: var(--lav-text); }
+.kicker { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.first { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: var(--ink); }

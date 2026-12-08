@@ -1,16 +1,16 @@
 'use client';
 
 import { useT } from '@/components/Providers';
-import { BOSS_HREF, bossStatus } from '@/lib/course';
-import { useProgress } from '@/lib/progress';
+import { BOSS_HREF } from '@/lib/course';
+import { bossStatus, useProgress } from '@/lib/progress';
 import styles from './BossNote.module.css';
 
 // The boss battle line under the Level 1 lesson list (Courses page and lesson sidebar).
 // Locked until all 9 lessons are done; then a link to the battle.
 export default function BossNote({ className }: { className: string }) {
   const t = useT().lesson;
-  const { done } = useProgress();
-  const status = bossStatus(done);
+  const { done, unlockAll } = useProgress();
+  const status = bossStatus(done, unlockAll);
 
   if (status === 'locked') {
     return (

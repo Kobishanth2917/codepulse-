@@ -49,29 +49,4 @@ export function lessonDoneId(slug: string) {
   return `lesson:cpp:${slug}`;
 }
 
-export type LessonStatus = 'done' | 'open' | 'locked';
-
-/**
- * Status of every Level 1 lesson from the saved progress ids.
- * A lesson is open when it is the first one, or the lesson before it is done.
- */
-export function lessonStatuses(doneIds: string[]): LessonStatus[] {
-  return level1.map((l, i) => {
-    if (doneIds.includes(lessonDoneId(l.slug))) return 'done';
-    if (i === 0 || doneIds.includes(lessonDoneId(level1[i - 1].slug))) return 'open';
-    return 'locked';
-  });
-}
-
-/** The learner's next unfinished lesson (undefined when all 9 are done). */
-export function nextUnfinished(doneIds: string[]) {
-  return level1.find(l => !doneIds.includes(lessonDoneId(l.slug)));
-}
-
-export type BossStatus = 'locked' | 'open' | 'beaten';
-
-/** The boss is open once every Level 1 lesson is done. */
-export function bossStatus(doneIds: string[]): BossStatus {
-  if (doneIds.includes(BOSS_DONE_ID)) return 'beaten';
-  return lessonStatuses(doneIds).every(s => s === 'done') ? 'open' : 'locked';
-}
+// The unlock rules (lessonStatuses, bossStatus, nextUnfinished) live in lib/progress.ts.
