@@ -1,0 +1,32 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "Comments",
+  "what": "Comment එකක් යනු මිනිසුන් සඳහා සටහනකි. Compiler එක එය කිසිදා නොදකී: compile කිරීමට පෙර preprocessor එක සියලු comments ඉවත් කරයි.",
+  "whatMore": "// මගින් පේළියේ අවසානය දක්වා යන comment එකක් අරඹයි. /* ... */ මගින් පේළි රාශියක් ආවරණය කළ හැක.",
+  "codeNotes": [
+    { "line": "// Prints the player's score", "note": "එක් පේළියක comment එකක්: // න් පසු සියල්ල නොසලකා හරියි." },
+    { "line": "int score = 10;   // starting score", "note": "මුලින් code, පසුව සටහන. // සිට ඇති කොටස පමණක් ඉවත් කරයි." },
+    { "line": "/* ... */", "note": "Block comment එකක්. Code මකා නොදමා නවත්වා තැබීමට පහසුයි." }
+  ],
+  "behind": {
+    "intro": "Compiler එක ඔබේ file එක කියවීමට පෙර comments අතුරුදහන් වන අයුරු බලන්න Next ඔබන්න.",
+    "steps": [
+      "ඔබේ file එකේ code සහ comments මිශ්‍රව ඇත.",
+      "Preprocessor එක සෑම පේළියකම // සිට අවසානය දක්වා සියල්ල මකයි.",
+      "/* සහ */ අතර ඇති සියල්ලද, පේළි රාශියක් වුවත්, මකයි. සෑම comment එකක්ම එක space එකක් බවට පත් වේ.",
+      "Compiler එකට ලැබෙන්නේ code පමණයි. Comments කිසිදා machine code දක්වා නොයයි, ඒ නිසා program එක ධාවනය වන විට ඒවාට කිසිදු වියදමක් නැත.",
+      "Bonus පේළිය /* */ තුළ තිබූ නිසා එය කිසිදා ධාවනය නොවේ. Program එක 15 නොව 10 මුද්‍රණය කරයි."
+    ]
+  },
+  "realWorld": [
+    { "icon": "browser", "title": "විශාල projects", "body": "Chrome හි code පේළි මිලියන ගණනක් ඇත. Code කොටසක් ඇත්තේ ඇයිදැයි comments පැහැදිලි කරයි, ඊළඟ පුද්ගලයාට එය තේරුම් ගැනීමට." },
+    { "icon": "terminal", "title": "Bugs සෙවීම", "body": "පේළියක් bug එකකට හේතුදැයි පරීක්ෂා කිරීමට, programmers එය මකා නොදමා // මගින් නවත්වයි." },
+    { "icon": "doc", "title": "උදව් පිටු", "body": "Doxygen වැනි මෙවලම් විශේෂ /** ... */ comments කියවා ඒවා උදව් websites බවට පත් කරයි." }
+  ],
+  "tryIt": {
+    "intro": "Line 2 cout එකට ඉදිරියෙන් // දමා, Run ඔබා, එය අතුරුදහන් වන අයුරු බලන්න. ඉන්පසු Line 3 වටා ඇති /* */ ඉවත් කරන්න."
+  },
+  "play": {
+    "body": "Compiler එක දකින පේළි මොනවාද, preprocessor එක ඉවත් කරන ghost පේළි මොනවාද කියා තීරණය කරන්න."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "sort-match",
+  "lessonSlug": "comments",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["//", "/* */", "\"//\""],
+  "rounds": [
+    {
+      "prompt": {
+        "en": "Does the compiler see any code on this line, or is it all a ghost?",
+        "ta": "இந்த வரியில் compiler ஏதாவது code-ஐப் பார்க்கிறதா, அல்லது முழுவதும் ghost-ஆ?",
+        "si": "මෙම පේළියේ compiler එක කිසියම් code එකක් දකිනවාද, නැතහොත් සියල්ලම ghost එකක්ද?"
+      },
+      "code": true,
+      "buckets": [
+        { "id": "code", "label": { "en": "Compiler sees code", "ta": "Compiler code-ஐப் பார்க்கிறது", "si": "Compiler එක code දකියි" } },
+        { "id": "ghost", "label": { "en": "All ghost (removed)", "ta": "முழுவதும் ghost (நீக்கப்பட்டது)", "si": "සියල්ල ghost (ඉවත් කළා)" } }
+      ],
+      "items": [
+        { "text": "// score starts at 10", "bucket": "ghost", "why": { "en": "The whole line starts with //.", "ta": "முழு வரியும் // உடன் தொடங்குகிறது.", "si": "සම්පූර්ණ පේළියම // න් පටන් ගනී." } },
+        { "text": "int score = 10;", "bucket": "code", "why": { "en": "Plain code, no comment.", "ta": "வெறும் code, comment இல்லை.", "si": "සාමාන්‍ය code, comment නැත." } },
+        { "text": "cout << score; // show it", "bucket": "code", "why": { "en": "Only // show it is removed. cout << score; stays.", "ta": "// show it மட்டும் நீக்கப்படுகிறது. cout << score; இருக்கிறது.", "si": "ඉවත් වන්නේ // show it පමණි. cout << score; රැඳේ." } },
+        { "text": "/* lives = 0; */", "bucket": "ghost", "why": { "en": "Everything is between /* and */.", "ta": "அனைத்தும் /* மற்றும் */ க்கு இடையில் உள்ளது.", "si": "සියල්ල /* සහ */ අතර ඇත." } },
+        { "text": "cout << \"// not a comment\";", "bucket": "code", "why": { "en": "The // is inside quotes, so it is just text.", "ta": "// quotes-க்குள் உள்ளது; அதனால் அது வெறும் text.", "si": "// ඇත්තේ quotes තුළ, ඒ නිසා එය text පමණි." } },
+        { "text": "//cout << \"Hi\";", "bucket": "ghost", "why": { "en": "No space needed: // switches the whole line off.", "ta": "Space தேவையில்லை: // முழு வரியையும் நிறுத்துகிறது.", "si": "Space අවශ්‍ය නැත: // මුළු පේළියම නවත්වයි." } }
+      ]
+    },
+    {
+      "prompt": {
+        "en": "Trickier! Look closely at where each comment starts and ends.",
+        "ta": "இன்னும் கடினம்! ஒவ்வொரு comment-உம் எங்கே தொடங்கி எங்கே முடிகிறது என்று கவனமாகப் பாருங்கள்.",
+        "si": "තවත් අමාරුයි! සෑම comment එකක්ම පටන් ගන්නේ සහ අවසන් වන්නේ කොතැනද කියා හොඳින් බලන්න."
+      },
+      "code": true,
+      "buckets": [
+        { "id": "code", "label": { "en": "Compiler sees code", "ta": "Compiler code-ஐப் பார்க்கிறது", "si": "Compiler එක code දකියි" } },
+        { "id": "ghost", "label": { "en": "All ghost (removed)", "ta": "முழுவதும் ghost (நீக்கப்பட்டது)", "si": "සියල්ල ghost (ඉවත් කළා)" } }
+      ],
+      "items": [
+        { "text": "/* old */ lives = 5;", "bucket": "code", "why": { "en": "The comment ends at */. lives = 5; after it is real code.", "ta": "Comment */-இல் முடிகிறது. அதன் பின் உள்ள lives = 5; உண்மையான code.", "si": "Comment එක */ හි අවසන් වේ. ඊට පසු ඇති lives = 5; සැබෑ code එකකි." } },
+        { "text": "// int a = 1; int b = 2;", "bucket": "ghost", "why": { "en": "// removes everything to the end of the line, both statements too.", "ta": "// வரியின் இறுதி வரை அனைத்தையும் நீக்குகிறது, இரண்டு statements-ஐயும் சேர்த்து.", "si": "// පේළියේ අවසානය දක්වා සියල්ල ඉවත් කරයි, statements දෙකම ද." } },
+        { "text": "cout << \"/* hi */\";", "bucket": "code", "why": { "en": "/* */ inside quotes is text, so this prints /* hi */.", "ta": "Quotes-க்குள் உள்ள /* */ text; அதனால் இது /* hi */ என்று அச்சிடும்.", "si": "Quotes තුළ ඇති /* */ text එකකි, ඒ නිසා මෙය /* hi */ මුද්‍රණය කරයි." } },
+        { "text": "/* TODO: add a bonus */", "bucket": "ghost", "why": { "en": "A note to yourself, fully inside /* */.", "ta": "உங்களுக்கான ஒரு குறிப்பு, முழுவதும் /* */ க்குள்.", "si": "ඔබටම සටහනක්, සම්පූර්ණයෙන්ම /* */ තුළ." } },
+        { "text": "return 0; // done", "bucket": "code", "why": { "en": "return 0; comes before the //, so it stays.", "ta": "return 0; // க்கு முன் வருகிறது; அதனால் அது இருக்கிறது.", "si": "return 0; එන්නේ // ට පෙර, ඒ නිසා එය රැඳේ." } }
+      ]
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Ghost Lines",
+      "intro": "Comments are ghosts: the preprocessor removes them before the compiler looks. Sort each line.",
+      "win": "Ghost buster!",
+      "lose": "Check where each // or /* starts. Anything inside quotes is just text."
+    },
+    "ta": {
+      "title": "Ghost Lines",
+      "intro": "Comments என்பவை ghosts: compiler பார்ப்பதற்கு முன்பே preprocessor அவற்றை நீக்குகிறது. ஒவ்வொரு வரியையும் வரிசைப்படுத்துங்கள்.",
+      "win": "Ghost buster!",
+      "lose": "ஒவ்வொரு // அல்லது /* எங்கே தொடங்குகிறது என்று பாருங்கள். Quotes-க்குள் உள்ள எதுவும் வெறும் text."
+    },
+    "si": {
+      "title": "Ghost Lines",
+      "intro": "Comments යනු ghosts: compiler එක බැලීමට පෙර preprocessor එක ඒවා ඉවත් කරයි. සෑම පේළියක්ම වර්ග කරන්න.",
+      "win": "Ghost buster!",
+      "lose": "සෑම // හෝ /* එකක්ම පටන් ගන්නේ කොතැනදැයි බලන්න. Quotes තුළ ඇති ඕනෑම දෙයක් text පමණි."
+    }
+  }
+}

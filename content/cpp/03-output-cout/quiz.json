@@ -1,0 +1,57 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "no-space",
+      "question": {
+        "en": "What does cout << \"Hi\" << \"there\"; print?",
+        "ta": "cout << \"Hi\" << \"there\"; என்ன அச்சிடும்?",
+        "si": "cout << \"Hi\" << \"there\"; මුද්‍රණය කරන්නේ කුමක්ද?"
+      },
+      "options": ["Hi there", "Hithere", "Error"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "cout never adds spaces by itself. Put the space inside the quotes: \"Hi \".",
+        "ta": "cout தானாக spaces சேர்ப்பதில்லை. Space-ஐ quotes-க்குள் வையுங்கள்: \"Hi \".",
+        "si": "cout තනිවම spaces එක් නොකරයි. Space එක quotes තුළ දමන්න: \"Hi \"."
+      }
+    },
+    {
+      "id": "flush",
+      "question": {
+        "en": "Which one starts a new line AND flushes the buffer?",
+        "ta": "புதிய வரியைத் தொடங்கி buffer-ஐயும் flush செய்வது எது?",
+        "si": "නව පේළියක් අරඹා buffer එකද flush කරන්නේ කුමක්ද?"
+      },
+      "options": ["\"\\n\"", "endl", "<<"],
+      "code": true,
+      "answer": 1,
+      "explain": {
+        "en": "endl = new line + flush. \"\\n\" is only a new line.",
+        "ta": "endl = புதிய வரி + flush. \"\\n\" புதிய வரி மட்டுமே.",
+        "si": "endl = නව පේළිය + flush. \"\\n\" නව පේළිය පමණයි."
+      }
+    },
+    {
+      "id": "why-faster",
+      "question": {
+        "en": "Why can \"\\n\" be faster than endl?",
+        "ta": "\"\\n\" ஏன் endl-ஐ விட வேகமாக இருக்கலாம்?",
+        "si": "\"\\n\", endl ට වඩා වේගවත් විය හැක්කේ ඇයි?"
+      },
+      "options": ["It skips the flush, so text is sent in bigger chunks", "It prints fewer letters", "It turns the screen off"],
+      "optionsText": {
+        "ta": ["அது flush-ஐத் தவிர்க்கிறது; text பெரிய பகுதிகளாக அனுப்பப்படுகிறது", "அது குறைவான எழுத்துகளை அச்சிடுகிறது", "அது திரையை அணைக்கிறது"],
+        "si": ["එය flush මඟ හරියි, ඒ නිසා text විශාල කොටස් ලෙස යවයි", "එය අකුරු අඩුවෙන් මුද්‍රණය කරයි", "එය තිරය නිවා දමයි"]
+      },
+      "answer": 0,
+      "explain": {
+        "en": "Each flush is a trip to the screen. Fewer trips = faster program.",
+        "ta": "ஒவ்வொரு flush-உம் திரைக்கு ஒரு பயணம். குறைவான பயணங்கள் = வேகமான program.",
+        "si": "සෑම flush එකක්ම තිරයට ගමනකි. ගමන් අඩු = වේගවත් program."
+      }
+    }
+  ]
+}

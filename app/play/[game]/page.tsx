@@ -3,6 +3,8 @@ import Navbar from '@/components/home/Navbar';
 import BugHunt from '@/components/games/BugHunt';
 import CodeOrder from '@/components/games/CodeOrder';
 import MemoryBuilder from '@/components/games/MemoryBuilder';
+import PredictOutput from '@/components/games/PredictOutput';
+import SortMatch from '@/components/games/SortMatch';
 import { games, gameTypeNames, type AnyGame } from '@/lib/games';
 
 type Props = { params: Promise<{ game: string }> };
@@ -27,6 +29,8 @@ function GameBoard({ game }: { game: AnyGame }) {
     case 'memory-builder': return <MemoryBuilder game={game} />;
     case 'code-order': return <CodeOrder game={game} />;
     case 'bug-hunt': return <BugHunt game={game} />;
+    case 'predict-output': return <PredictOutput game={game} />;
+    case 'sort-match': return <SortMatch game={game} />;
   }
 }
 

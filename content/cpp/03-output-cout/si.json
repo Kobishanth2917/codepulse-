@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "cout සමඟ output",
+  "what": "cout මගින් text සහ values තිරයට යවයි. කොටස් << මගින් එකතු කරන අතර, endl හෝ \"\\n\" මගින් නව පේළියක් අරඹයි.",
+  "whatMore": "cout සෑම කොටසක්ම වහාම මුද්‍රණය නොකරයි. ඒවා buffer එකක එකතු කර, විශාල කොටස් ලෙස තිරයට යවයි, මන්ද එය වේගවත් බැවිනි.",
+  "codeNotes": [
+    { "line": "cout << \"Score: \" << score", "note": "සෑම << එකක්ම වමේ සිට දකුණට එක කොටසක් cout වෙත දෙයි. Text double quotes තුළ; variable එකක් එහි value එක මුද්‍රණය කරයි." },
+    { "line": "endl", "note": "නව පේළිය සහ flush: buffer එකේ ඇති සියල්ල දැන්ම තිරයට යවන්න." },
+    { "line": "\"\\n\"", "note": "නව පේළිය පමණයි. Buffer එක පසුව යවයි, එය වේගවත්." }
+  ],
+  "behind": {
+    "intro": "ඔබේ text තිරයට ළඟා වීමට පෙර රැඳී සිටින්නේ කොතැනද කියා බලන්න Next ඔබන්න.",
+    "steps": [
+      "cout << \"Score: \" මගින් text එක cout වෙත දෙයි.",
+      "එය තවම පෙනෙන්නේ නැත. එය output buffer එකේ, එනම් කුඩා memory කොටසක රැඳී සිටී.",
+      "<< score මගින් text එකට පසුව 10 value එක buffer එකට එක් කරයි.",
+      "endl නව පේළියක් එක් කර flush කරයි: සම්පූර්ණ buffer එකම දැන් තිරයට යයි.",
+      "\"\\n\" නව පේළියක් පමණක් එක් කරයි. Buffer එක පිරෙන තුරු හෝ program එක අවසන් වන තුරු Well done! buffer එකේම රැඳේ.",
+      "main අවසානයේ buffer එක අවසන් වරට flush කරයි. කුඩා යැවීම් රාශියකට වඩා එක විශාල යැවීමක් වේගවත්; ඒ නිසා බොහෝ දේ මුද්‍රණය කරන විට \"\\n\", endl ට වඩා වේගවත්."
+    ]
+  },
+  "realWorld": [
+    { "icon": "terminal", "title": "Command-line මෙවලම්", "body": "git සහ compilers වැනි මෙවලම් cout මෙන්ම output streams හරහා තම පණිවිඩ මුද්‍රණය කරයි." },
+    { "icon": "game", "title": "Game logs", "body": "ඔබ සෙල්ලම් කරන අතරතුර games log පේළි දහස් ගණනක් ලියයි. endl වෙනුවට \"\\n\" භාවිතය එය වේගවත් කරයි." },
+    { "icon": "check", "title": "Coding තරග", "body": "පිළිතුරක් පේළි මිලියනයක් මුද්‍රණය කරන විට, endl වෙනුවට \"\\n\" දැමීමෙන් \"ඉතා සෙමින්\" යන්න සමත් වීමක් බවට පත් විය හැක." }
+  ],
+  "tryIt": {
+    "intro": "ඔබේ නම සහ නගරය පේළි දෙකක මුද්‍රණය කර Run ඔබන්න."
+  },
+  "play": {
+    "body": "Code එක කියවා එය මුද්‍රණය කරන තිරය තෝරන්න. Spaces සහ නව පේළි වැදගත්!"
+  }
+}

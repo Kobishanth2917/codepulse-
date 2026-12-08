@@ -137,6 +137,18 @@ const en = {
     fixLabel: 'Pick the fix',
     fixWrong: 'That still would not compile. Try another fix.',
     fixed: 'Fixed!',
+    right: 'Right!',
+    // Predict the Output
+    predictPrompt: 'What will the screen show?',
+    predictStart: 'Run the code in your head, then tap the matching screen.',
+    predictWrong: 'Not this one. Go through the code one << at a time.',
+    screenOption: (n: number, output: string) => `Screen ${n}: ${output}`,
+    // Sort & Match
+    sortStart: 'Tap the box this one belongs in.',
+    sortCount: (n: number, total: number) => `${n} of ${total}`,
+    sortWrong: 'Not that box. Look again, carefully.',
+    sortDone: 'All sorted!',
+    sortInto: (box: string) => `Put it in: ${box}`,
   },
   dash: {
     welcome: (name: string) => `Welcome back, ${name}!`,
@@ -325,6 +337,16 @@ const ta: Dict = {
     fixLabel: 'திருத்தத்தைத் தேர்ந்தெடுங்கள்',
     fixWrong: 'அதுவும் compile ஆகாது. வேறொரு திருத்தத்தை முயற்சியுங்கள்.',
     fixed: 'சரிசெய்யப்பட்டது!',
+    right: 'சரி!',
+    predictPrompt: 'திரையில் என்ன தோன்றும்?',
+    predictStart: 'Code-ஐ மனதில் இயக்கிப் பார்த்து, பொருந்தும் திரையைத் தட்டுங்கள்.',
+    predictWrong: 'இது இல்லை. Code-ஐ ஒவ்வொரு << ஆகப் பின்தொடருங்கள்.',
+    screenOption: (n: number, output: string) => `திரை ${n}: ${output}`,
+    sortStart: 'இது எந்தப் பெட்டிக்குச் சொந்தம் என்று தட்டுங்கள்.',
+    sortCount: (n: number, total: number) => `${n} / ${total}`,
+    sortWrong: 'அந்தப் பெட்டி இல்லை. மீண்டும் கவனமாகப் பாருங்கள்.',
+    sortDone: 'எல்லாம் வரிசைப்படுத்தப்பட்டது!',
+    sortInto: (box: string) => `இதில் வை: ${box}`,
   },
   // TODO: native speaker review (Tamil dashboard text below)
   dash: {
@@ -513,6 +535,16 @@ const si: Dict = {
     fixLabel: 'නිවැරදි කිරීම තෝරන්න',
     fixWrong: 'එයත් compile වෙන්නේ නැහැ. වෙනත් නිවැරදි කිරීමක් උත්සාහ කරන්න.',
     fixed: 'හදලා ඉවරයි!',
+    right: 'හරි!',
+    predictPrompt: 'තිරයේ පෙන්වන්නේ කුමක්ද?',
+    predictStart: 'Code එක හිතින් ධාවනය කර, ගැළපෙන තිරය තට්ටු කරන්න.',
+    predictWrong: 'මේක නොවේ. Code එක << එකින් එක අනුගමනය කරන්න.',
+    screenOption: (n: number, output: string) => `තිරය ${n}: ${output}`,
+    sortStart: 'මෙය අයත් පෙට්ටිය තට්ටු කරන්න.',
+    sortCount: (n: number, total: number) => `${n} / ${total}`,
+    sortWrong: 'ඒ පෙට්ටිය නොවේ. නැවත හොඳින් බලන්න.',
+    sortDone: 'සියල්ල වර්ග කළා!',
+    sortInto: (box: string) => `මෙයට දමන්න: ${box}`,
   },
   // TODO: native speaker review (Sinhala dashboard text below)
   dash: {

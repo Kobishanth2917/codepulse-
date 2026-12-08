@@ -160,6 +160,8 @@ function UseIcon({ name }: { name: string }) {
     return <svg {...common}><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m6 9 3 3-3 3M12 15h5" /></svg>;
   if (name === 'check')
     return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>;
+  if (name === 'doc')
+    return <svg {...common}><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h8M9 17h6" /></svg>;
   if (name === 'app')
     return <svg {...common}><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>;
   return <svg {...common}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>;

@@ -1,0 +1,50 @@
+{
+  "slug": "comments",
+  "level": 1,
+  "number": 4,
+  "title": "Comments",
+  "what": "A comment is a note for people. The compiler never sees it: the preprocessor removes every comment before compiling.",
+  "whatMore": "// starts a comment that runs to the end of the line. /* ... */ can cover many lines.",
+  "code": "#include <iostream>\nusing namespace std;\n\n// Prints the player's score\nint main() {\n    int score = 10;   // starting score\n    /* Bonus, switched off for now:\n    score = score + 5; */\n    cout << score << endl;\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "// Prints the player's score", "note": "A one-line comment: everything after // is ignored." },
+    { "line": "int score = 10;   // starting score", "note": "Code first, note after. Only the part from // onwards is removed." },
+    { "line": "/* ... */", "note": "A block comment. Handy for switching code off without deleting it." }
+  ],
+  "behindVisual": {
+    "kind": "flow",
+    "stages": ["Your file", "Preprocessor", "Compiler"],
+    "steps": [
+      { "stage": 0, "chip": "code + notes" },
+      { "stage": 1, "chip": "// … gone" },
+      { "stage": 1, "chip": "/* … */ gone" },
+      { "stage": 2, "chip": "code only" },
+      { "stage": 2, "chip": "score = 10" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to watch the comments disappear before the compiler reads your file.",
+    "steps": [
+      "Your file has code and comments mixed together.",
+      "The preprocessor deletes everything from // to the end of each line.",
+      "It also deletes everything between /* and */, even across many lines. Each comment becomes a single space.",
+      "The compiler gets only the code. Comments never reach the machine code, so they cost nothing when the program runs.",
+      "The bonus line was inside /* */, so it never runs. The program prints 10, not 15."
+    ]
+  },
+  "realWorld": [
+    { "icon": "browser", "title": "Big projects", "body": "Chrome has millions of lines of code. Comments explain WHY a piece of code exists, so the next person understands it." },
+    { "icon": "terminal", "title": "Hunting bugs", "body": "Programmers switch a line off with // to test if it causes a bug, without deleting it." },
+    { "icon": "doc", "title": "Help pages", "body": "Tools like Doxygen read special /** ... */ comments and turn them into help websites." }
+  ],
+  "tryIt": {
+    "intro": "Put // in front of the Line 2 cout, press Run, and watch it disappear. Then remove the /* */ around Line 3.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Line 1\" << endl;\n    cout << \"Line 2\" << endl;\n    /* cout << \"Line 3\" << endl; */\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Ghost Lines",
+    "body": "Decide which lines the compiler sees and which are ghosts that the preprocessor removes.",
+    "href": "/play/ghost-lines/",
+    "xp": 50
+  }
+}

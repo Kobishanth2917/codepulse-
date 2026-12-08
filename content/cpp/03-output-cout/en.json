@@ -1,0 +1,52 @@
+{
+  "slug": "output-cout",
+  "level": 1,
+  "number": 3,
+  "title": "Output with cout",
+  "what": "cout sends text and values to the screen. You join the pieces with <<, and start a new line with endl or \"\n\".",
+  "whatMore": "cout does not print each piece straight away. It collects them in a buffer and sends them to the screen in bigger chunks, because that is faster.",
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 10;\n    cout << \"Score: \" << score << endl;\n    cout << \"Well done!\" << \"\n\";\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "cout << \"Score: \" << score", "note": "Each << hands one piece to cout, left to right. Text goes in double quotes; a variable prints its value." },
+    { "line": "endl", "note": "New line, and flush: send everything in the buffer to the screen now." },
+    { "line": "\"\n\"", "note": "New line only. The buffer is sent later, which is faster." }
+  ],
+  "behindVisual": {
+    "kind": "flow",
+    "stages": ["cout <<", "Buffer (RAM)", "Screen"],
+    "steps": [
+      { "stage": 0, "chip": "\"Score: \"" },
+      { "stage": 1, "chip": "Score: " },
+      { "stage": 1, "chip": "Score: 10" },
+      { "stage": 2, "chip": "Score: 10 ⏎" },
+      { "stage": 1, "chip": "Well done! ⏎" },
+      { "stage": 2, "chip": "Well done!" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to see where your text waits before it reaches the screen.",
+    "steps": [
+      "cout << \"Score: \" hands the text to cout.",
+      "It does not appear yet. It waits in the output buffer, a small area of memory.",
+      "<< score adds the value 10 to the buffer, right after the text.",
+      "endl adds a new line AND flushes: the whole buffer goes to the screen now.",
+      "\"\n\" only adds a new line. Well done! stays in the buffer until the buffer is full or the program ends.",
+      "At the end of main the buffer is flushed one last time. One big send is faster than many small ones, so \"\n\" beats endl when you print a lot."
+    ]
+  },
+  "realWorld": [
+    { "icon": "terminal", "title": "Command-line tools", "body": "Tools like git and compilers print their messages through output streams, just like cout." },
+    { "icon": "game", "title": "Game logs", "body": "Games write thousands of log lines while you play. Using \"\n\" instead of endl keeps that fast." },
+    { "icon": "check", "title": "Coding contests", "body": "When an answer prints a million lines, swapping endl for \"\n\" can turn \"too slow\" into a pass." }
+  ],
+  "tryIt": {
+    "intro": "Print your own name and city on two lines, then press Run.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Name: \" << \"Nila\" << endl;\n    cout << \"City: \" << \"Jaffna\" << \"\n\";\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Screen Match",
+    "body": "Read the code and pick the screen it prints. Spaces and new lines count!",
+    "href": "/play/screen-match/",
+    "xp": 50
+  }
+}

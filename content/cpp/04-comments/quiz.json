@@ -1,0 +1,56 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "who-removes",
+      "question": {
+        "en": "Who removes the comments from your code?",
+        "ta": "உங்கள் code-இலிருந்து comments-ஐ நீக்குவது யார்?",
+        "si": "ඔබේ code එකෙන් comments ඉවත් කරන්නේ කවුද?"
+      },
+      "options": ["Preprocessor", "Compiler", "CPU"],
+      "answer": 0,
+      "explain": {
+        "en": "The preprocessor removes them first, so the compiler never sees them.",
+        "ta": "Preprocessor அவற்றை முதலிலேயே நீக்குகிறது; அதனால் compiler அவற்றைப் பார்ப்பதே இல்லை.",
+        "si": "Preprocessor එක ඒවා මුලින්ම ඉවත් කරයි, ඒ නිසා compiler එක ඒවා කිසිදා නොදකී."
+      }
+    },
+    {
+      "id": "value-after",
+      "question": {
+        "en": "int x = 5; // x = 9;   What is x?",
+        "ta": "int x = 5; // x = 9;   x-இன் value என்ன?",
+        "si": "int x = 5; // x = 9;   x හි value එක කුමක්ද?"
+      },
+      "options": ["5", "9", "Error"],
+      "code": true,
+      "answer": 0,
+      "explain": {
+        "en": "Everything after // is removed, so x = 9; never runs.",
+        "ta": "// க்குப் பின் உள்ள அனைத்தும் நீக்கப்படுகிறது; அதனால் x = 9; இயங்குவதே இல்லை.",
+        "si": "// න් පසු සියල්ල ඉවත් කරයි, ඒ නිසා x = 9; කිසිදා ධාවනය නොවේ."
+      }
+    },
+    {
+      "id": "in-quotes",
+      "question": {
+        "en": "What does cout << \"// hi\"; print?",
+        "ta": "cout << \"// hi\"; என்ன அச்சிடும்?",
+        "si": "cout << \"// hi\"; මුද්‍රණය කරන්නේ කුමක්ද?"
+      },
+      "options": ["Nothing", "// hi", "hi"],
+      "optionsText": {
+        "ta": ["எதுவும் இல்லை", "// hi", "hi"],
+        "si": ["කිසිවක් නැත", "// hi", "hi"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": "Inside double quotes, // is just text in a string, not a comment.",
+        "ta": "Double quotes-க்குள் // என்பது string-இல் உள்ள text மட்டுமே, comment அல்ல.",
+        "si": "Double quotes තුළ // යනු string එකේ ඇති text පමණි, comment එකක් නොවේ."
+      }
+    }
+  ]
+}

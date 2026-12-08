@@ -1,0 +1,31 @@
+/* Sort & Match game: one item at a time, tap the box it belongs in. */
+
+.board { max-width: 860px; }
+.prompt { margin: 0 0 16px; font-size: 19px; }
+
+.current {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 16px; border-radius: 16px; background: var(--bg-sky); text-align: center;
+}
+.item {
+  max-width: 100%; padding: 12px 18px; border-radius: 12px; background: var(--surface); border: 2px solid var(--primary);
+  box-shadow: 0 4px 0 var(--primary-deep); font-size: 18px; font-weight: 600; overflow-wrap: anywhere;
+  animation: dropIn 0.35s ease-out both;
+}
+.code { font-family: var(--font-mono), monospace; white-space: pre-wrap; }
+.allDone { font-weight: 700; color: var(--ok-text); min-height: 52px; display: grid; place-items: center; }
+
+.buckets { display: grid; gap: 14px; margin-top: 18px; }
+@media (max-width: 520px) { .buckets[data-many] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.bucket { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bucketBtn { width: 100%; min-height: 56px; padding: 10px 12px; font-size: 16px; white-space: normal; text-align: center; line-height: 1.25; }
+.bucketBtn[aria-disabled='true'] { cursor: default; }
+.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); animation: shake 0.4s; }
+.bucketList { list-style: none; margin: 0; padding: 8px; display: grid; gap: 6px; min-height: 60px; border-radius: 12px; border: 2px dashed var(--border); }
+.bucketList li {
+  padding: 6px 10px; border-radius: 8px; background: var(--teal-bg); color: var(--teal-text); font-size: 14px; font-weight: 600;
+  overflow-wrap: anywhere; animation: dropIn 0.3s ease-out both;
+}
+
+@keyframes dropIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

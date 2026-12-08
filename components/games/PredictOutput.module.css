@@ -1,0 +1,35 @@
+/* Predict the Output game: read the code, pick the screen it makes. */
+
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .board { grid-template-columns: minmax(0, 1fr); } }
+
+.code {
+  margin: 0; padding: 16px 18px; border-radius: 14px; background: var(--code-bg); color: #eef0ff;
+  font-family: var(--font-mono), monospace; font-size: 16px; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere; animation: popIn 0.35s ease-out both;
+}
+
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+/* Each option looks like a small terminal window. */
+.screen {
+  display: block; width: 100%; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; cursor: pointer;
+  border: 2px solid var(--border); background: var(--code-bg); box-shadow: 0 4px 0 var(--edge);
+  transition: transform 0.08s, box-shadow 0.08s, border-color 0.2s;
+}
+.screen:active:not([aria-disabled='true']) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
+.screen:hover:not([aria-disabled='true']) { border-color: var(--primary); }
+.screen:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.screenBar { display: flex; gap: 5px; padding: 7px 10px; background: rgba(255, 255, 255, 0.08); }
+.screenBar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.screenText {
+  display: block; min-height: 44px; padding: 10px 14px 12px; color: #eef0ff;
+  font-family: var(--font-mono), monospace; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cursor { color: #7fd9e3; opacity: 0.7; margin-left: 1px; }
+.screen[data-state='wrong'] { border-color: var(--bad); cursor: default; }
+.screen[data-state='wrong'] .screenText { text-decoration: line-through; text-decoration-color: #f07b7b; }
+.screen[data-state='right'] { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-bg), 0 4px 0 var(--edge); }
+.screen[aria-disabled='true'] { cursor: default; }
+
+@keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

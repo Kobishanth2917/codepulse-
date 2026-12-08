@@ -10,6 +10,14 @@ import firstProgramEn from '@/content/cpp/02-first-program/en.json';
 import firstProgramTa from '@/content/cpp/02-first-program/ta.json';
 import firstProgramSi from '@/content/cpp/02-first-program/si.json';
 import firstProgramQuiz from '@/content/cpp/02-first-program/quiz.json';
+import outputCoutEn from '@/content/cpp/03-output-cout/en.json';
+import outputCoutTa from '@/content/cpp/03-output-cout/ta.json';
+import outputCoutSi from '@/content/cpp/03-output-cout/si.json';
+import outputCoutQuiz from '@/content/cpp/03-output-cout/quiz.json';
+import commentsEn from '@/content/cpp/04-comments/en.json';
+import commentsTa from '@/content/cpp/04-comments/ta.json';
+import commentsSi from '@/content/cpp/04-comments/si.json';
+import commentsQuiz from '@/content/cpp/04-comments/quiz.json';
 import variablesEn from '@/content/cpp/05-variables/en.json';
 import variablesTa from '@/content/cpp/05-variables/ta.json';
 import variablesSi from '@/content/cpp/05-variables/si.json';
@@ -28,6 +36,14 @@ export const lessonContent: Partial<Record<string, LessonBundle>> = {
   'first-program': {
     content: { en: firstProgramEn as Lesson, ta: firstProgramTa as LessonText, si: firstProgramSi as LessonText },
     quiz: firstProgramQuiz as Quiz,
+  },
+  'output-cout': {
+    content: { en: outputCoutEn as Lesson, ta: outputCoutTa as LessonText, si: outputCoutSi as LessonText },
+    quiz: outputCoutQuiz as Quiz,
+  },
+  'comments': {
+    content: { en: commentsEn as Lesson, ta: commentsTa as LessonText, si: commentsSi as LessonText },
+    quiz: commentsQuiz as Quiz,
   },
   variables: {
     content: { en: variablesEn as Lesson, ta: variablesTa as LessonText, si: variablesSi as LessonText },

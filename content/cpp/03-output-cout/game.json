@@ -1,0 +1,80 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "predict-output",
+  "lessonSlug": "output-cout",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["<<", "\" \"", "endl", "\"\\n\""],
+  "rounds": [
+    {
+      "code": "cout << \"Ayubowan\" << \"Lanka\";",
+      "options": ["Ayubowan Lanka", "AyubowanLanka", "Ayubowan\nLanka"],
+      "answer": 1,
+      "explain": {
+        "en": "cout adds no spaces. Write \"Ayubowan \" with a space inside the quotes.",
+        "ta": "cout spaces சேர்ப்பதில்லை. Quotes-க்குள் space-உடன் \"Ayubowan \" என்று எழுதுங்கள்.",
+        "si": "cout spaces එක් නොකරයි. Quotes තුළ space එකක් සමඟ \"Ayubowan \" ලෙස ලියන්න."
+      }
+    },
+    {
+      "code": "int lives = 3;\ncout << \"Lives: \" << lives;",
+      "options": ["Lives: lives", "Lives: 3", "Lives:3"],
+      "answer": 1,
+      "explain": {
+        "en": "A variable without quotes prints its value. The space was already inside \"Lives: \".",
+        "ta": "Quotes இல்லாத variable அதன் value-ஐ அச்சிடும். Space ஏற்கனவே \"Lives: \"-க்குள் இருந்தது.",
+        "si": "Quotes නැති variable එකක් එහි value එක මුද්‍රණය කරයි. Space එක දැනටමත් \"Lives: \" තුළ තිබුණා."
+      }
+    },
+    {
+      "code": "cout << \"A\" << endl;\ncout << \"B\";",
+      "options": ["AB", "A\nB", "A B"],
+      "answer": 1,
+      "explain": {
+        "en": "endl ends the line, so B starts on the next one.",
+        "ta": "endl வரியை முடிக்கிறது; அதனால் B அடுத்த வரியில் தொடங்குகிறது.",
+        "si": "endl පේළිය අවසන් කරයි, ඒ නිසා B ඊළඟ පේළියේ පටන් ගනී."
+      }
+    },
+    {
+      "code": "cout << \"1\\n2\\n3\";",
+      "options": ["1\\n2\\n3", "123", "1\n2\n3"],
+      "answer": 2,
+      "explain": {
+        "en": "Inside quotes, \\n is one special character: a new line.",
+        "ta": "Quotes-க்குள் \\n என்பது ஒரு சிறப்பு எழுத்து: புதிய வரி.",
+        "si": "Quotes තුළ \\n යනු එක විශේෂ අකුරකි: නව පේළියක්."
+      }
+    },
+    {
+      "code": "cout << \"Sum: \" << 2 + 3;",
+      "options": ["Sum: 2 + 3", "Sum: 5", "Sum: 23"],
+      "answer": 1,
+      "explain": {
+        "en": "Without quotes, 2 + 3 is worked out first, so cout gets 5.",
+        "ta": "Quotes இல்லாததால் 2 + 3 முதலில் கணக்கிடப்படுகிறது; cout-க்கு 5 கிடைக்கிறது.",
+        "si": "Quotes නැති නිසා 2 + 3 මුලින්ම ගණනය කරයි, ඒ නිසා cout ට 5 ලැබේ."
+      }
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Screen Match",
+      "intro": "Read the code and tap the screen it prints. Every space and new line counts.",
+      "win": "Pixel perfect!",
+      "lose": "Go back to the Code part: follow each << from left to right, and watch for spaces."
+    },
+    "ta": {
+      "title": "Screen Match",
+      "intro": "Code-ஐப் படித்து, அது அச்சிடும் திரையைத் தட்டுங்கள். ஒவ்வொரு space-உம் புதிய வரியும் முக்கியம்.",
+      "win": "மிகச் சரி!",
+      "lose": "Code பகுதிக்குத் திரும்புங்கள்: ஒவ்வொரு <<-ஐயும் இடமிருந்து வலமாகப் பின்தொடர்ந்து, spaces-ஐக் கவனியுங்கள்."
+    },
+    "si": {
+      "title": "Screen Match",
+      "intro": "Code එක කියවා එය මුද්‍රණය කරන තිරය තට්ටු කරන්න. සෑම space එකක්ම සහ නව පේළියක්ම වැදගත්.",
+      "win": "හරියටම හරි!",
+      "lose": "Code කොටසට ආපසු යන්න: සෑම << එකක්ම වමේ සිට දකුණට අනුගමනය කර, spaces ගැන සැලකිලිමත් වන්න."
+    }
+  }
+}
