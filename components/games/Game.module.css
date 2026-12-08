@@ -1,0 +1,40 @@
+/* Shared frame for every game: header, hearts, rounds, status line, end screens.
+   Each game adds its own board styles in its own CSS module. */
+
+.wrap { padding-top: 28px; padding-bottom: 80px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.title { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; }
+.intro { margin: 8px 0 0; color: var(--muted); max-width: 640px; }
+.headSide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.hearts { display: flex; gap: 6px; }
+.heart { color: var(--bad); }
+.heartLost { color: var(--border); }
+.heartPop { animation: heartLoss 0.5s ease-out; }
+.panel { padding: 20px; }
+.panel:hover { transform: none; }
+.label { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.status {
+  margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; min-height: 56px;
+  background: var(--surface-2); border-left: 5px solid var(--primary);
+}
+.statusOk { border-left-color: var(--ok); background: var(--ok-bg); color: var(--ok-text); }
+.statusBad { border-left-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); }
+.roundFoot { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+/* End screens */
+.end { max-width: 620px; margin: 0 auto; padding: 36px 28px; text-align: center; animation: popIn 0.4s ease-out both; }
+.end:hover { transform: none; }
+.endIcon { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 24px; display: grid; place-items: center; background: var(--yellow); color: var(--yellow-text); }
+.endIconLose { background: var(--bad-bg); color: var(--bad-text); }
+.endTitle { font-size: 32px; margin-bottom: 8px; }
+.endLine { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin: 0 0 20px; font-weight: 600; }
+.endText { margin: 0 0 24px; color: var(--muted); }
+.remember { margin: 0; color: var(--muted); font-weight: 600; }
+.summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 28px; padding: 0; list-style: none; }
+.summary li { font-family: var(--font-mono), monospace; padding: 6px 12px; border-radius: 10px; background: var(--teal-bg); color: var(--teal-text); font-weight: 600; }
+.endButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes heartLoss { 0% { transform: scale(1.4); } 100% { transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

@@ -1,0 +1,82 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "bug-hunt",
+  "lessonSlug": "first-program",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["#include <iostream>", ";", "main", "return 0;"],
+  "rounds": [
+    {
+      "file": "hello.cpp",
+      "code": ["#include <iostrem>", "using namespace std;", "", "int main() {", "    cout << \"Hello!\" << endl;", "    return 0;", "}"],
+      "bug": 0,
+      "error": "hello.cpp:1:10: fatal error: iostrem: No such file or directory",
+      "fixes": ["#include <iostream>", "#include \"iostrem\"", "include <iostream>"],
+      "fix": 0,
+      "explain": {
+        "en": "The preprocessor could not find a file called iostrem. The library is spelled iostream: input/output stream.",
+        "ta": "iostrem என்ற file-ஐ preprocessor-ஆல் கண்டுபிடிக்க முடியவில்லை. Library-இன் சரியான பெயர் iostream: input/output stream.",
+        "si": "iostrem නම් file එකක් preprocessor එකට සොයාගත නොහැකි විය. Library එකේ නිවැරදි නම iostream: input/output stream."
+      }
+    },
+    {
+      "file": "hello.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    cout << \"Hello!\" << endl", "    return 0;", "}"],
+      "bug": 4,
+      "error": "hello.cpp:5:29: error: expected ';' before 'return'",
+      "fixes": ["    cout << \"Hello!\" << endl,", "    cout << \"Hello!\" << endl;", "    cout << \"Hello!\" >> endl;"],
+      "fix": 1,
+      "explain": {
+        "en": "Every statement ends with ;. The compiler only noticed at the next word (return), so always check the line before too.",
+        "ta": "ஒவ்வொரு statement-உம் ; உடன் முடிய வேண்டும். Compiler அடுத்த சொல்லில் (return) தான் கவனித்தது; எனவே முந்தைய வரியையும் எப்போதும் சரிபாருங்கள்.",
+        "si": "සෑම statement එකක්ම ; න් අවසන් විය යුතුය. Compiler එක එය දුටුවේ ඊළඟ වචනයේදී (return), ඒ නිසා පෙර පේළියත් සැමවිටම පරීක්ෂා කරන්න."
+      }
+    },
+    {
+      "file": "hello.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int Main() {", "    cout << \"Hello!\" << endl;", "    return 0;", "}"],
+      "bug": 3,
+      "error": "ld: undefined reference to `main'\ncollect2: error: ld returned 1 exit status",
+      "fixes": ["int main() {", "int MAIN() {", "void Main() {"],
+      "fix": 0,
+      "explain": {
+        "en": "C++ is case-sensitive: Main is not main. The compiler was happy, but the linker (ld) could not find main to start the program.",
+        "ta": "C++ பெரிய, சிறிய எழுத்துகளை வேறுபடுத்துகிறது: Main என்பது main அல்ல. Compiler-க்குப் பிரச்சினை இல்லை, ஆனால் program-ஐத் தொடங்க linker (ld)-ஆல் main-ஐக் கண்டுபிடிக்க முடியவில்லை.",
+        "si": "C++ කැපිටල් සහ කුඩා අකුරු වෙන් කර හඳුනයි: Main යනු main නොවේ. Compiler එකට ගැටලුවක් නැත, නමුත් program එක පටන් ගැනීමට linker (ld) එකට main සොයාගත නොහැකි විය."
+      }
+    },
+    {
+      "file": "hello.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    cout << \"Hello!\" << endl;", "    return \"OK\";", "}"],
+      "bug": 5,
+      "error": "hello.cpp:6:12: error: invalid conversion from 'const char*' to 'int'",
+      "fixes": ["    return 0;", "    return OK;", "    return \"0\";"],
+      "fix": 0,
+      "explain": {
+        "en": "int main() promises to give back an int, so it must return a whole number. 0 means success.",
+        "ta": "int main() ஒரு int-ஐத் திருப்பித் தருவதாக உறுதியளிக்கிறது; எனவே அது ஒரு முழு எண்ணைத் திருப்ப வேண்டும். 0 என்றால் வெற்றி.",
+        "si": "int main() මගින් int එකක් ආපසු දෙන බවට පොරොන්දු වේ, ඒ නිසා එය පූර්ණ සංඛ්‍යාවක් ආපසු දිය යුතුය. 0 යනු සාර්ථකයි."
+      }
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Broken Main",
+      "intro": "Each program has one bug. Read the error, tap the broken line, then pick the fix.",
+      "win": "Bug-free!",
+      "lose": "Read the error message slowly: it says what is wrong, and often where."
+    },
+    "ta": {
+      "title": "Broken Main",
+      "intro": "ஒவ்வொரு program-இலும் ஒரு bug உள்ளது. Error-ஐப் படித்து, உடைந்த வரியைத் தட்டி, திருத்தத்தைத் தேர்ந்தெடுங்கள்.",
+      "win": "Bug இல்லை!",
+      "lose": "Error செய்தியை மெதுவாகப் படியுங்கள்: என்ன தவறு என்றும், பெரும்பாலும் எங்கே என்றும் அது சொல்கிறது."
+    },
+    "si": {
+      "title": "Broken Main",
+      "intro": "සෑම program එකකම එක bug එකක් ඇත. Error එක කියවා, කැඩුණු පේළිය තට්ටු කර, නිවැරදි කිරීම තෝරන්න.",
+      "win": "Bug නැහැ!",
+      "lose": "Error පණිවිඩය සෙමින් කියවන්න: වැරැද්ද කුමක්ද, බොහෝ විට කොතැනද කියා එය කියයි."
+    }
+  }
+}

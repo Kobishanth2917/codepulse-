@@ -2,19 +2,12 @@
 
 import { useState, type CSSProperties } from 'react';
 import { useApp, useT } from '@/components/Providers';
-import type { Lang } from '@/lib/i18n';
-import { lessonDoneId, nextHref } from '@/lib/course';
-import { rewardOnce } from '@/lib/progress';
+import { completeGame, GameFrame, gameStyles as g, Hearts, LoseScreen, StatusLine, WinScreen, type GameBase, type Status } from './GameParts';
 import styles from './MemoryBuilder.module.css';
 
 // ---- Puzzle file shape (content/cpp/<lesson>/game.json, type "memory-builder") ----
-export type MemoryBuilderGame = {
+export type MemoryBuilderGame = GameBase & {
   type: 'memory-builder';
-  lessonSlug: string;
-  lessonNumber: number;
-  lessonHref: string;
-  xp: number;
-  lives: number;
   /** Address of byte 0, as a number (4096 = 0x1000). */
   baseAddress: number;
   /** How many 1-byte ticks to draw. Must be a multiple of 8. */
@@ -22,10 +15,7 @@ export type MemoryBuilderGame = {
   variables: { id: string; code: string; type: string; name: string; value: string; size: number }[];
   /** Boxes never cross an 8-byte line (C++ aligns them), so the phone layout can wrap every 8 bytes. */
   boxes: { offset: number; size: number }[];
-  text: Record<Lang, { title: string; intro: string }>;
 };
-
-type Status = { kind: 'info' | 'ok' | 'bad'; text: string };
 
 const hex = (n: number) => `0x${n.toString(16)}`;
 
@@ -87,9 +77,8 @@ export default function MemoryBuilder({ game }: { game: MemoryBuilderGame }) {
       setWrongBox(null);
       setStatus({ kind: 'ok', text: t.placed(selectedVar.name, size, hex(game.baseAddress + offset)) });
       if (Object.keys(next).length === game.variables.length) {
-        // Give the lesson's XP only the first time the game is won.
-        rewardOnce(lessonDoneId(game.lessonSlug), 0);
-        setXpEarned(rewardOnce(`game:cpp:${game.lessonSlug}`, game.xp));
+        // Marks the lesson done; XP is given only the first time.
+        setXpEarned(completeGame(game.lessonSlug, game.xp));
       }
     } else {
       setLives(l => l - 1);
@@ -98,36 +87,20 @@ export default function MemoryBuilder({ game }: { game: MemoryBuilderGame }) {
     }
   }
 
-  const hearts = (
-    <div className={styles.hearts} role="img" aria-label={t.lives(lives, game.lives)}>
-      {Array.from({ length: game.lives }, (_, i) => (
-        <svg key={`${i}-${i < lives}`} width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"
-          className={i < lives ? styles.heart : `${styles.heartLost} ${styles.heartPop}`}>
-          <path fill="currentColor" d="M12 21s-7.5-4.7-9.6-9.5C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.5C19.5 16.3 12 21 12 21z" />
-        </svg>
-      ))}
-    </div>
-  );
+  // "char 1, short 2, int 4, double 8": types sorted by size.
+  const sizes = [...game.variables].sort((a, b) => a.size - b.size).map(v => `${v.type} ${v.size}`);
 
   return (
-    <div className={`container ${styles.wrap}`}>
-      <div className={styles.head}>
-        <div>
-          <h1 className={styles.title}>{text.title}</h1>
-          <p className={styles.intro}>{text.intro}</p>
-        </div>
-        {!won && hearts}
-      </div>
-
+    <GameFrame text={text} side={!won && <Hearts lives={lives} total={game.lives} />}>
       {won ? (
-        <WinScreen game={game} xpEarned={xpEarned} onReplay={reset} />
+        <WinScreen lessonSlug={game.lessonSlug} xp={game.xp} xpEarned={xpEarned} title={text.win ?? t.winTitle} remember={sizes} onReplay={reset} />
       ) : lost ? (
-        <LoseScreen game={game} onReplay={reset} />
+        <LoseScreen lessonSlug={game.lessonSlug} line={text.lose ?? t.loseLine} onReplay={reset} />
       ) : (
         <div className={styles.board}>
           {/* Left: variables */}
-          <section className={`card3d ${styles.panel}`} aria-labelledby="mb-vars">
-            <h2 className={styles.label} id="mb-vars">{t.variablesLabel}</h2>
+          <section className={`card3d ${g.panel}`} aria-labelledby="mb-vars">
+            <h2 className={g.label} id="mb-vars">{t.variablesLabel}</h2>
             <ul className={styles.vars}>
               {game.variables.map(v => {
                 const placed = placedIds.includes(v.id);
@@ -147,8 +120,8 @@ export default function MemoryBuilder({ game }: { game: MemoryBuilderGame }) {
           </section>
 
           {/* Right: memory */}
-          <section className={`card3d ${styles.panel}`} aria-labelledby="mb-mem">
-            <h2 className={styles.label} id="mb-mem">{t.memoryLabel}</h2>
+          <section className={`card3d ${g.panel}`} aria-labelledby="mb-mem">
+            <h2 className={g.label} id="mb-mem">{t.memoryLabel}</h2>
             <div className={styles.memory}>
               {game.boxes.map(b => {
                 const v = game.variables.find(x => x.id === filled[b.offset]);
@@ -183,60 +156,10 @@ export default function MemoryBuilder({ game }: { game: MemoryBuilderGame }) {
             </div>
             <p className={styles.tickNote}>{t.tickLabel}</p>
 
-            <p className={`${styles.status} ${status.kind === 'ok' ? styles.statusOk : status.kind === 'bad' ? styles.statusBad : ''}`} aria-live="polite">
-              {status.text || t.start}
-            </p>
+            <StatusLine status={status} fallback={t.start} />
           </section>
         </div>
       )}
-    </div>
-  );
-}
-
-function WinScreen({ game, xpEarned, onReplay }: { game: MemoryBuilderGame; xpEarned: boolean | null; onReplay: () => void }) {
-  const t = useT().game;
-  // "char 1, short 2, int 4, double 8": types sorted by size.
-  const sizes = [...game.variables].sort((a, b) => a.size - b.size);
-  return (
-    <section className={`card3d ${styles.end}`} aria-live="polite">
-      <div className={styles.endIcon}>
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
-        </svg>
-      </div>
-      <h2 className={styles.endTitle}>{t.winTitle}</h2>
-      <p className={styles.endLine}>
-        <span>{t.winLine(game.lessonNumber)}</span>
-        <span aria-hidden="true">·</span>
-        <span className="pill pill-yellow">{xpEarned ? t.xpEarned(game.xp) : t.xpAlready}</span>
-      </p>
-      <p style={{ margin: 0, color: 'var(--muted)', fontWeight: 600 }}>{t.remember}</p>
-      <ul className={styles.summary}>
-        {sizes.map(v => <li key={v.id}>{v.type} {v.size}</li>)}
-      </ul>
-      <div className={styles.endButtons}>
-        <button type="button" className="btn btn-lg" onClick={onReplay}>↺ {t.playAgain}</button>
-        <a href={nextHref(game.lessonSlug)} className="btn btn-primary btn-lg">{t.continue} →</a>
-      </div>
-    </section>
-  );
-}
-
-function LoseScreen({ game, onReplay }: { game: MemoryBuilderGame; onReplay: () => void }) {
-  const t = useT().game;
-  return (
-    <section className={`card3d ${styles.end}`} aria-live="polite">
-      <div className={`${styles.endIcon} ${styles.endIconLose}`}>
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M12 21s-7.5-4.7-9.6-9.5C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.5C19.5 16.3 12 21 12 21zM9 9l6 6M15 9l-6 6" />
-        </svg>
-      </div>
-      <h2 className={styles.endTitle}>{t.loseTitle}</h2>
-      <p style={{ margin: '0 0 24px', color: 'var(--muted)' }}>{t.loseLine}</p>
-      <div className={styles.endButtons}>
-        <button type="button" className="btn btn-primary btn-lg" onClick={onReplay}>↺ {t.playAgain}</button>
-        <a href={game.lessonHref} className="btn btn-lg">{t.backToLesson}</a>
-      </div>
-    </section>
+    </GameFrame>
   );
 }

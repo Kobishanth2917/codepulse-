@@ -1,0 +1,39 @@
+/* Bug Hunt game: read the compiler message, tap the bad line, pick the fix. */
+
+.board { max-width: 780px; }
+.file { font-family: var(--font-mono), monospace; text-transform: none; letter-spacing: 0; }
+
+.error {
+  display: flex; flex-direction: column; gap: 4px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+  background: var(--bad-bg); border-left: 5px solid var(--bad); color: var(--bad-text);
+}
+.errorLabel { font-size: 13px; font-weight: 700; }
+.errorText { font-family: var(--font-mono), monospace; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; color: inherit; }
+
+/* The program: each line is a button on the dark code background. */
+.code { list-style: none; margin: 0; padding: 8px 0; border-radius: 14px; background: var(--code-bg); overflow-x: auto; }
+.line {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 4px 14px 4px 0;
+  border: 0; border-left: 4px solid transparent; background: none; color: #eef0ff; cursor: pointer; text-align: left;
+  font-family: var(--font-mono), monospace; font-size: 15px;
+}
+.line:hover:not([aria-disabled='true']) { background: rgba(147, 181, 236, 0.14); }
+.line:focus-visible { outline: 3px solid #93b5ec; outline-offset: -3px; }
+.line[aria-disabled='true'] { cursor: default; }
+.num { flex: none; width: 40px; text-align: right; color: #9aa0cc; user-select: none; }
+.src { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 520px) { .line { font-size: 14px; gap: 10px; } .num { width: 30px; } }
+.lineBug { background: rgba(240, 123, 123, 0.2); border-left-color: #f07b7b; }
+.lineFixed { background: rgba(127, 217, 227, 0.18); border-left-color: #7fd9e3; animation: glow 1s ease-out; }
+.lineWrong { background: rgba(240, 123, 123, 0.2); animation: shake 0.4s; }
+
+.fixes { margin-top: 18px; animation: popIn 0.35s ease-out both; }
+.fixes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fix { width: 100%; justify-content: flex-start; min-height: 48px; text-align: left; font-family: var(--font-mono), monospace; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fix[data-state='wrong'] { border-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); text-decoration: line-through; cursor: default; }
+.fix[data-state='right'] { border-color: var(--teal); background: var(--teal-bg); color: var(--teal-text); }
+.fix[aria-disabled='true']:active { transform: none; box-shadow: 0 4px 0 var(--edge); }
+
+@keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes glow { from { box-shadow: inset 0 0 18px rgba(127, 217, 227, 0.7); } to { box-shadow: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

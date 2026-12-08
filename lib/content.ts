@@ -13,20 +13,42 @@ export type Lesson = {
   whatMore: string;
   code: string;
   codeNotes: { line: string; note: string }[];
-  behindVisual: {
-    line: string;
-    boxes: string[];
-    target: number;
-    name: string;
-    value: string;
-    binary: string;
-    bytes: number;
-    steps: { show: 'reserved' | 'value' | 'name'; highlight: string }[];
+  behindVisual: MemoryVisual | FlowVisual;
+  behind: {
+    intro: string;
+    steps: string[];
+    /** Memory visual only. */
+    reserved?: string;
+    free?: string;
+    /** Flow visual only: translated stage labels (fall back to behindVisual.stages). */
+    stageLabels?: string[];
   };
-  behind: { intro: string; steps: string[]; reserved: string; free: string };
   realWorld: { icon: string; title: string; body: string }[];
   tryIt: { intro: string; starter: string };
   play: { title: string; body: string; href: string; xp: number };
+};
+
+/** Behind the Scenes: a line of code filling a memory box, step by step. */
+export type MemoryVisual = {
+  kind?: 'memory';
+  line: string;
+  boxes: string[];
+  target: number;
+  name: string;
+  value: string;
+  binary: string;
+  bytes: number;
+  steps: { show: 'reserved' | 'value' | 'name'; highlight: string }[];
+};
+
+/** Behind the Scenes: a row of stages (like preprocessor → compiler → linker).
+ *  Each step lights up one stage and shows what it hands on (the chip). */
+export type FlowVisual = {
+  kind: 'flow';
+  /** Optional code shown above the stages. */
+  code?: string;
+  stages: string[];
+  steps: { stage: number; chip: string }[];
 };
 
 /** Text for one language. Missing fields fall back to English. */

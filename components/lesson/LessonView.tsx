@@ -50,8 +50,8 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
     behind: <BehindScenes visual={lesson.behindVisual} text={lesson.behind} />,
     'real-world': (
       <div className={styles.cards}>
-        {lesson.realWorld.map(c => (
-          <article key={c.icon} className={`card3d ${styles.useCard}`}>
+        {lesson.realWorld.map((c, i) => (
+          <article key={i} className={`card3d ${styles.useCard}`}>
             <div className={styles.useIcon}><UseIcon name={c.icon} /></div>
             <h3>{c.title}</h3>
             <p className={styles.muted}>{c.body}</p>
@@ -76,7 +76,7 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
             <span className="pill pill-lav">{t.playTime}</span>
           </div>
         </div>
-        <a href={lesson.play.href} className="btn btn-primary btn-lg">{t.playCta} →</a>
+        <a href={lesson.play.href} className="btn btn-primary btn-lg">{t.playCta(lesson.play.title)} →</a>
       </div>
     ),
   };
@@ -150,5 +150,17 @@ function UseIcon({ name }: { name: string }) {
     return <svg {...common}><rect x="2" y="7" width="20" height="11" rx="5" /><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01" /></svg>;
   if (name === 'bank')
     return <svg {...common}><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></svg>;
+  if (name === 'browser')
+    return <svg {...common}><rect x="2" y="4" width="20" height="16" rx="3" /><path d="M2 9h20M6 6.5h.01M9 6.5h.01" /></svg>;
+  if (name === 'database')
+    return <svg {...common}><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>;
+  if (name === 'chip')
+    return <svg {...common}><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg>;
+  if (name === 'terminal')
+    return <svg {...common}><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m6 9 3 3-3 3M12 15h5" /></svg>;
+  if (name === 'check')
+    return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>;
+  if (name === 'app')
+    return <svg {...common}><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>;
   return <svg {...common}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>;
 }

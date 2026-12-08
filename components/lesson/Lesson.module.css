@@ -136,6 +136,35 @@ details[open] > .sidebarSummary .chevron { transform: rotate(180deg); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
 .dotOn { background: var(--primary); }
 
+/* Flow picture: stages in a row (a column on phones). */
+.flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 6px; }
+.flowStage {
+  flex: 1 1 0; min-width: 0; min-height: 118px; padding: 12px 8px; border-radius: 14px;
+  border: 2px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; text-align: center;
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
+}
+.flowActive { border-color: var(--primary); background: var(--lav-bg); transform: translateY(-4px); box-shadow: 0 4px 0 var(--primary-deep); }
+.flowPassed { border-color: var(--teal); }
+.flowNum {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-size: 14px; font-weight: 700; background: var(--surface-2); border: 2px solid var(--border); color: var(--muted);
+}
+.flowActive .flowNum { background: var(--primary); border-color: var(--primary); color: var(--on-primary, #fff); }
+.flowPassed .flowNum { background: var(--teal-bg); border-color: var(--teal); color: var(--teal-text); }
+.flowLabel { font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.flowChip {
+  font-family: var(--font-mono), monospace; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 8px;
+  background: var(--code-bg); color: #eef0ff; max-width: 100%; overflow-wrap: anywhere; animation: popIn 0.4s ease-out both;
+}
+.flowArrow { align-self: center; font-size: 20px; font-weight: 700; color: var(--muted); flex: none; }
+@media (max-width: 700px) {
+  .flow { flex-direction: column; }
+  .flowStage { min-height: 0; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; padding: 10px 12px; }
+  .flowActive { transform: translateX(4px); }
+  .flowArrow { transform: rotate(90deg); line-height: 1; }
+}
+
 @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.9); } to { opacity: 1; transform: none; } }
 @keyframes glow {
   from { box-shadow: 0 0 0 rgba(79, 191, 206, 0); }

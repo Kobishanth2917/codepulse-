@@ -1,0 +1,63 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "xpPerQuestion": 10,
+  "questions": [
+    {
+      "id": "start-point",
+      "question": {
+        "en": "Where does every C++ program start running?",
+        "ta": "ஒவ்வொரு C++ program-உம் எங்கிருந்து இயங்கத் தொடங்குகிறது?",
+        "si": "සෑම C++ program එකක්ම ධාවනය වීමට පටන් ගන්නේ කොතැනින්ද?"
+      },
+      "options": ["#include <iostream>", "main()", "The first cout"],
+      "optionsText": {
+        "ta": ["#include <iostream>", "main()", "முதல் cout"],
+        "si": ["#include <iostream>", "main()", "පළමු cout එක"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": "The OS always calls main() first. #include is handled earlier, while building, not while running.",
+        "ta": "OS எப்போதும் முதலில் main()-ஐ அழைக்கிறது. #include இயங்கும்போது அல்ல, build செய்யும்போதே கையாளப்படுகிறது.",
+        "si": "OS එක සැමවිටම මුලින්ම main() අමතයි. #include හසුරුවන්නේ ධාවනයේදී නොව, build කරන විටයි."
+      }
+    },
+    {
+      "id": "return-zero",
+      "question": {
+        "en": "What does return 0; at the end of main tell the OS?",
+        "ta": "main-இன் இறுதியில் உள்ள return 0; OS-க்கு என்ன சொல்கிறது?",
+        "si": "main අවසානයේ ඇති return 0; OS එකට කියන්නේ කුමක්ද?"
+      },
+      "options": ["The program finished well", "The program crashed", "Print 0 on the screen"],
+      "optionsText": {
+        "ta": ["Program நன்றாக முடிந்தது", "Program செயலிழந்தது", "திரையில் 0 என்று அச்சிடு"],
+        "si": ["Program එක හොඳින් අවසන් විය", "Program එක බිඳ වැටුණා", "තිරය මත 0 මුද්‍රණය කරන්න"]
+      },
+      "answer": 0,
+      "explain": {
+        "en": "0 is the exit code for success. It is sent to the OS, not printed on the screen.",
+        "ta": "0 என்பது வெற்றிக்கான exit code. அது OS-க்கு அனுப்பப்படுகிறது, திரையில் அச்சிடப்படுவதில்லை.",
+        "si": "0 යනු සාර්ථකත්වය සඳහා වන exit code එකයි. එය OS එකට යවයි, තිරය මත මුද්‍රණය නොකරයි."
+      }
+    },
+    {
+      "id": "capital-main",
+      "question": {
+        "en": "You write int Main() instead of int main(). What happens?",
+        "ta": "int main()-க்குப் பதிலாக int Main() என்று எழுதுகிறீர்கள். என்ன நடக்கும்?",
+        "si": "ඔබ int main() වෙනුවට int Main() ලියයි. සිදු වන්නේ කුමක්ද?"
+      },
+      "options": ["It works the same", "Error: there is no main", "It runs twice"],
+      "optionsText": {
+        "ta": ["அதே போல் வேலை செய்யும்", "Error: main இல்லை", "இரண்டு முறை இயங்கும்"],
+        "si": ["එකම විදියට වැඩ කරයි", "Error: main නැහැ", "දෙවරක් ධාවනය වේ"]
+      },
+      "answer": 1,
+      "explain": {
+        "en": "C++ is case-sensitive, so Main is a different name. The linker cannot find main and stops with an error.",
+        "ta": "C++ பெரிய, சிறிய எழுத்துகளை வேறுபடுத்துகிறது; அதனால் Main வேறு பெயர். Linker-ஆல் main-ஐக் கண்டுபிடிக்க முடியாமல் error-உடன் நின்றுவிடுகிறது.",
+        "si": "C++ කැපිටල් සහ කුඩා අකුරු වෙන් කර හඳුනයි, ඒ නිසා Main වෙනත් නමකි. Linker එකට main සොයාගත නොහැකිව error එකක් සමඟ නතර වේ."
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Sinhala text in this file)",
+  "title": "C++ යනු කුමක්ද?",
+  "what": "C++ යනු වේගවත් programming භාෂාවකි. ඔබ උපදෙස් text ලෙස ලියන අතර, compiler එක ඒවා CPU එකට ධාවනය කළ හැකි machine code බවට පරිවර්තනය කරයි.",
+  "whatMore": "Bjarne Stroustrup 1985 දී C++ \"C with classes\" ලෙස නිර්මාණය කළේය. වේගය වැදගත් සෑම තැනකම එය අදටත් භාවිතා වේ: games, browsers, databases සහ කුඩා උපාංග.",
+  "codeNotes": [
+    { "line": "#include <iostream>", "note": "cout වැනි input/output මෙවලම් ගෙන එයි." },
+    { "line": "int main() {", "note": "Program එක ධාවනය වීමට පටන් ගන්නේ මෙතැනින්." },
+    { "line": "cout << \"Hello, Sri Lanka!\" << endl;", "note": "තිරය මත පණිවිඩයක් මුද්‍රණය කරයි." },
+    { "line": "return 0;", "note": "Program එක හොඳින් අවසන් වූ බව OS එකට කියයි." }
+  ],
+  "behind": {
+    "intro": "hello.cpp ඔබේ තිරයේ ඇති text සිට ධාවනය වන program එකක් දක්වා යන ගමන බලන්න Next ඔබන්න.",
+    "steps": [
+      "ඔබ hello.cpp ලියයි. පරිගණකයට එය ලිපියක් වගේ text පමණයි. CPU එකට තවම එය ධාවනය කළ නොහැක.",
+      "# න් පටන් ගන්නා සෑම පේළියක්ම preprocessor එක හසුරුවයි. #include <iostream> මගින් cout වැඩ කිරීමට අවශ්‍ය code එක ඇලවේ. Comments ඉවත් කෙරේ.",
+      "Compiler එක ඔබේ ව්‍යාකරණ පරීක්ෂා කර code එක ඔබේ CPU එකට ගැළපෙන machine code (0 සහ 1) බවට හරවයි: hello.o. අක්ෂර වැරදි තිබුණොත් build එක මෙතැනින් නතර වේ.",
+      "Linker එක hello.o, කලින්ම සකස් කළ library code (සැබෑ cout) සමඟ එක් කර එක program එකක් සාදයි: hello.exe.",
+      "ඔබ hello.exe ධාවනය කළ විට OS එක එය RAM එකට පටවයි; CPU එක main() සිට පටන් ගනී. තිරය මත Hello, Sri Lanka! දිස් වේ."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "Unreal Engine ලියා ඇත්තේ C++ වලිනි. තත්පරයකට පින්තූර 60ක් ඇඳීමට විශාල games වලට හැකි උපරිම වේගය අවශ්‍යයි." },
+    { "icon": "browser", "title": "Browsers සහ databases", "body": "Google Chrome සහ MySQL සාදා ඇත්තේ C++ වලින්; ඒ නිසා pages ඉක්මනින් විවෘත වේ, සෙවීම් ඉක්මනින් අවසන් වේ." },
+    { "icon": "chip", "title": "කුඩා උපාංග", "body": "රෙදි සෝදන යන්ත්‍ර, වාහන කොටස් සහ Arduino boards, ඉතා අඩු memory ඇති කුඩා chips මත C++ ධාවනය කරයි." }
+  ],
+  "tryIt": {
+    "intro": "Quotes ඇතුළේ ඇති පණිවිඩය වෙනස් කර Run ඔබන්න."
+  },
+  "play": {
+    "body": "Build පියවර සහ program එකක පේළි නිවැරදි පිළිවෙළට තබන්න."
+  }
+}

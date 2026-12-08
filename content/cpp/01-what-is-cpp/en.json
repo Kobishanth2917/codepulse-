@@ -1,0 +1,51 @@
+{
+  "slug": "what-is-cpp",
+  "level": 1,
+  "number": 1,
+  "title": "What is C++?",
+  "what": "C++ is a fast programming language. You write instructions as text, and a compiler turns them into machine code that the CPU can run.",
+  "whatMore": "Bjarne Stroustrup created C++ in 1985 as \"C with classes\". It is still used wherever speed matters: games, browsers, databases and small devices.",
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, Sri Lanka!\" << endl;\n    return 0;\n}",
+  "codeNotes": [
+    { "line": "#include <iostream>", "note": "Brings in the input/output tools, like cout." },
+    { "line": "int main() {", "note": "The program starts running here." },
+    { "line": "cout << \"Hello, Sri Lanka!\" << endl;", "note": "Prints a message on the screen." },
+    { "line": "return 0;", "note": "Tells the OS the program finished well." }
+  ],
+  "behindVisual": {
+    "kind": "flow",
+    "stages": ["hello.cpp", "Preprocessor", "Compiler", "Linker", "OS + CPU"],
+    "steps": [
+      { "stage": 0, "chip": "text" },
+      { "stage": 1, "chip": "+ iostream" },
+      { "stage": 2, "chip": "hello.o" },
+      { "stage": 3, "chip": "hello.exe" },
+      { "stage": 4, "chip": "Hello, Sri Lanka!" }
+    ]
+  },
+  "behind": {
+    "intro": "Press Next to follow hello.cpp from text on your screen to a running program.",
+    "steps": [
+      "You write hello.cpp. To the computer it is only text, like a letter. The CPU cannot run it yet.",
+      "The preprocessor handles every line that starts with #. #include <iostream> pastes in the code that makes cout work. Comments are removed.",
+      "The compiler checks your grammar and turns the code into machine code (0s and 1s) for your CPU: hello.o. Spelling mistakes stop the build here.",
+      "The linker joins hello.o with ready-made library code (the real cout) into one program: hello.exe.",
+      "When you run hello.exe, the OS loads it into RAM and the CPU starts at main(). Hello, Sri Lanka! appears on the screen."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "Unreal Engine is written in C++. Big games need every bit of speed to draw 60 pictures a second." },
+    { "icon": "browser", "title": "Browsers and databases", "body": "Google Chrome and MySQL are built with C++, so pages open and searches finish quickly." },
+    { "icon": "chip", "title": "Small devices", "body": "Washing machines, car parts and Arduino boards run C++ on tiny chips with very little memory." }
+  ],
+  "tryIt": {
+    "intro": "Change the message inside the quotes, then press Run.",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, Sri Lanka!\" << endl;\n    return 0;\n}\n"
+  },
+  "play": {
+    "title": "Compile Pipeline",
+    "body": "Put the build steps, and the lines of a program, in the right order.",
+    "href": "/play/compile-pipeline/",
+    "xp": 50
+  }
+}

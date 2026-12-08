@@ -1,0 +1,33 @@
+{
+  "_review": "TODO: native speaker review (all Tamil text in this file)",
+  "title": "C++ என்றால் என்ன?",
+  "what": "C++ ஒரு வேகமான programming மொழி. நீங்கள் கட்டளைகளை text ஆக எழுதுகிறீர்கள்; compiler அவற்றை CPU இயக்கக்கூடிய machine code ஆக மாற்றுகிறது.",
+  "whatMore": "Bjarne Stroustrup 1985-இல் C++-ஐ \"C with classes\" ஆக உருவாக்கினார். வேகம் முக்கியமான இடங்களில் இன்றும் அது பயன்படுகிறது: games, browsers, databases, சிறிய சாதனங்கள்.",
+  "codeNotes": [
+    { "line": "#include <iostream>", "note": "cout போன்ற input/output கருவிகளைக் கொண்டுவருகிறது." },
+    { "line": "int main() {", "note": "Program இங்கிருந்துதான் இயங்கத் தொடங்குகிறது." },
+    { "line": "cout << \"Hello, Sri Lanka!\" << endl;", "note": "திரையில் ஒரு செய்தியை அச்சிடுகிறது." },
+    { "line": "return 0;", "note": "Program நன்றாக முடிந்தது என்று OS-க்குச் சொல்கிறது." }
+  ],
+  "behind": {
+    "intro": "hello.cpp உங்கள் திரையில் உள்ள text-இலிருந்து இயங்கும் program ஆக மாறுவதைப் பின்தொடர Next-ஐ அழுத்துங்கள்.",
+    "steps": [
+      "நீங்கள் hello.cpp-ஐ எழுதுகிறீர்கள். கணினிக்கு அது ஒரு கடிதம் போல வெறும் text மட்டுமே. CPU அதை இன்னும் இயக்க முடியாது.",
+      "# உடன் தொடங்கும் ஒவ்வொரு வரியையும் preprocessor கையாளுகிறது. #include <iostream>, cout வேலை செய்யத் தேவையான code-ஐ ஒட்டுகிறது. Comments நீக்கப்படுகின்றன.",
+      "Compiler உங்கள் இலக்கணத்தைச் சரிபார்த்து, code-ஐ உங்கள் CPU-க்கான machine code (0, 1) ஆக மாற்றுகிறது: hello.o. எழுத்துப் பிழைகள் இருந்தால் build இங்கேயே நின்றுவிடும்.",
+      "Linker, hello.o-வை ஏற்கனவே தயாராக உள்ள library code-உடன் (உண்மையான cout) இணைத்து ஒரே program ஆக்குகிறது: hello.exe.",
+      "நீங்கள் hello.exe-ஐ இயக்கும்போது OS அதை RAM-இல் ஏற்றுகிறது; CPU main()-இலிருந்து தொடங்குகிறது. திரையில் Hello, Sri Lanka! தோன்றுகிறது."
+    ]
+  },
+  "realWorld": [
+    { "icon": "game", "title": "Games", "body": "Unreal Engine C++-இல் எழுதப்பட்டது. ஒரு வினாடிக்கு 60 படங்களை வரைய பெரிய games-க்கு முழு வேகமும் தேவை." },
+    { "icon": "browser", "title": "Browsers, databases", "body": "Google Chrome, MySQL ஆகியவை C++-இல் உருவாக்கப்பட்டவை; அதனால் pages விரைவாகத் திறக்கின்றன, தேடல்கள் விரைவாக முடிகின்றன." },
+    { "icon": "chip", "title": "சிறிய சாதனங்கள்", "body": "சலவை இயந்திரங்கள், கார் பாகங்கள், Arduino boards ஆகியவை மிகக் குறைந்த memory உள்ள சிறிய chips-இல் C++-ஐ இயக்குகின்றன." }
+  ],
+  "tryIt": {
+    "intro": "Quotes-க்குள் உள்ள செய்தியை மாற்றி, Run-ஐ அழுத்துங்கள்."
+  },
+  "play": {
+    "body": "Build படிகளையும் ஒரு program-இன் வரிகளையும் சரியான வரிசையில் வையுங்கள்."
+  }
+}

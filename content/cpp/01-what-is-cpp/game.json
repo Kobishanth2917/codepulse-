@@ -1,0 +1,91 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "type": "code-order",
+  "lessonSlug": "what-is-cpp",
+  "xp": 50,
+  "lives": 3,
+  "remember": ["Preprocessor", "Compiler", "Linker", "main()"],
+  "rounds": [
+    {
+      "prompt": {
+        "en": "Put the build steps in order, from your code to a running program.",
+        "ta": "உங்கள் code-இலிருந்து இயங்கும் program வரை, build படிகளை வரிசைப்படுத்துங்கள்.",
+        "si": "ඔබේ code සිට ධාවනය වන program එක දක්වා, build පියවර පිළිවෙළට තබන්න."
+      },
+      "pieces": [
+        {
+          "text": { "en": "Write hello.cpp", "ta": "hello.cpp-ஐ எழுது", "si": "hello.cpp ලියන්න" },
+          "why": { "en": "You start with plain text.", "ta": "நீங்கள் வெறும் text-உடன் தொடங்குகிறீர்கள்.", "si": "ඔබ පටන් ගන්නේ සාමාන්‍ය text එකකින්." }
+        },
+        {
+          "text": { "en": "Preprocessor pastes in #include files", "ta": "Preprocessor #include files-ஐ ஒட்டுகிறது", "si": "Preprocessor එක #include files ඇලවයි" },
+          "why": { "en": "Lines that start with # are handled first.", "ta": "# உடன் தொடங்கும் வரிகள் முதலில் கையாளப்படுகின்றன.", "si": "# න් පටන් ගන්නා පේළි මුලින්ම හසුරුවයි." }
+        },
+        {
+          "text": { "en": "Compiler makes machine code (hello.o)", "ta": "Compiler machine code-ஐ உருவாக்குகிறது (hello.o)", "si": "Compiler එක machine code සාදයි (hello.o)" },
+          "why": { "en": "Now the code is checked and turned into machine code.", "ta": "இப்போது code சரிபார்க்கப்பட்டு machine code ஆக மாற்றப்படுகிறது.", "si": "දැන් code එක පරීක්ෂා කර machine code බවට හරවයි." }
+        },
+        {
+          "text": { "en": "Linker adds library code → hello.exe", "ta": "Linker library code-ஐச் சேர்க்கிறது → hello.exe", "si": "Linker එක library code එක් කරයි → hello.exe" },
+          "why": { "en": "The linker adds the real cout and makes one program.", "ta": "Linker உண்மையான cout-ஐச் சேர்த்து ஒரே program ஆக்குகிறது.", "si": "Linker එක සැබෑ cout එක් කර එක program එකක් සාදයි." }
+        },
+        {
+          "text": { "en": "OS loads hello.exe, CPU starts at main()", "ta": "OS hello.exe-ஐ ஏற்றுகிறது, CPU main()-இல் தொடங்குகிறது", "si": "OS එක hello.exe පටවයි, CPU එක main() න් පටන් ගනී" },
+          "why": { "en": "Only now does your program actually run.", "ta": "இப்போதுதான் உங்கள் program உண்மையில் இயங்குகிறது.", "si": "ඔබේ program එක සැබවින්ම ධාවනය වන්නේ දැන් පමණයි." }
+        }
+      ],
+      "shuffle": [2, 4, 0, 3, 1]
+    },
+    {
+      "prompt": {
+        "en": "Build a working program: put the lines in order.",
+        "ta": "வேலை செய்யும் program-ஐ உருவாக்குங்கள்: வரிகளை வரிசைப்படுத்துங்கள்.",
+        "si": "වැඩ කරන program එකක් සාදන්න: පේළි පිළිවෙළට තබන්න."
+      },
+      "code": true,
+      "pieces": [
+        { "text": "#include <iostream>", "why": { "en": "Includes come first, so cout is known.", "ta": "Includes முதலில் வரும்; அப்போதுதான் cout தெரியும்.", "si": "Includes මුලින්ම එයි, එවිට cout හඳුනයි." } },
+        { "text": "using namespace std;", "why": { "en": "Lets you write cout instead of std::cout.", "ta": "std::cout-க்குப் பதிலாக cout என்று எழுத அனுமதிக்கிறது.", "si": "std::cout වෙනුවට cout ලෙස ලිවීමට ඉඩ දෙයි." } },
+        { "text": "int main() {", "why": { "en": "The program starts here.", "ta": "Program இங்கே தொடங்குகிறது.", "si": "Program එක මෙතැනින් පටන් ගනී." } },
+        { "text": "    cout << \"Hello!\" << endl;", "why": { "en": "Statements go inside main.", "ta": "Statements main-க்குள் வரும்.", "si": "Statements main ඇතුළට යයි." } },
+        { "text": "    return 0;", "why": { "en": "The last statement: report success.", "ta": "கடைசி statement: வெற்றியைத் தெரிவிக்கிறது.", "si": "අවසාන statement එක: සාර්ථක බව දන්වයි." } },
+        { "text": "}", "why": { "en": "Close main with }.", "ta": "main-ஐ } உடன் மூடுங்கள்.", "si": "main එක } න් වසන්න." } }
+      ],
+      "shuffle": [3, 5, 1, 4, 0, 2]
+    },
+    {
+      "prompt": {
+        "en": "Put the files in the order they are made.",
+        "ta": "Files உருவாகும் வரிசையில் அவற்றை வையுங்கள்.",
+        "si": "Files සෑදෙන පිළිවෙළට ඒවා තබන්න."
+      },
+      "code": true,
+      "pieces": [
+        { "text": "hello.cpp", "why": { "en": "Your source code, written by you.", "ta": "நீங்கள் எழுதிய source code.", "si": "ඔබ ලියූ source code එක." } },
+        { "text": "hello.o", "why": { "en": "Machine code from the compiler.", "ta": "Compiler தந்த machine code.", "si": "Compiler එකෙන් ලැබෙන machine code." } },
+        { "text": "hello.exe", "why": { "en": "The finished program from the linker.", "ta": "Linker தந்த முழுமையான program.", "si": "Linker එකෙන් ලැබෙන සම්පූර්ණ program එක." } }
+      ],
+      "shuffle": [2, 0, 1]
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Compile Pipeline",
+      "intro": "Tap the pieces in the right order. A wrong tap costs a heart.",
+      "win": "Pipeline complete!",
+      "lose": "Look at Behind the Scenes again: each step hands something to the next one."
+    },
+    "ta": {
+      "title": "Compile Pipeline",
+      "intro": "துண்டுகளைச் சரியான வரிசையில் தட்டுங்கள். தவறான தட்டல் ஒரு உயிரை இழக்கச் செய்யும்.",
+      "win": "Pipeline முடிந்தது!",
+      "lose": "Behind the Scenes-ஐ மீண்டும் பாருங்கள்: ஒவ்வொரு படியும் அடுத்த படிக்கு ஏதோ ஒன்றைக் கொடுக்கிறது."
+    },
+    "si": {
+      "title": "Compile Pipeline",
+      "intro": "කොටස් නිවැරදි පිළිවෙළට තට්ටු කරන්න. වැරදි තට්ටුවකට හදවතක් අහිමි වේ.",
+      "win": "Pipeline එක සම්පූර්ණයි!",
+      "lose": "Behind the Scenes නැවත බලන්න: සෑම පියවරක්ම ඊළඟ පියවරට යමක් ලබා දෙයි."
+    }
+  }
+}
