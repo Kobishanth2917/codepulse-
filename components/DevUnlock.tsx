@@ -1,13 +1,13 @@
 'use client';
 
 import { useT } from '@/components/Providers';
-import { setDevUnlockAll, useProgress } from '@/lib/progress';
+import { LESSON_LOCKING, setDevUnlockAll, useProgress } from '@/lib/progress';
 
 // Testing helper: a small "Unlock all (dev)" switch in the corner.
 // Only in `npm run dev`. On the live site NODE_ENV is 'production', so this
 // renders nothing (and setDevUnlockAll / ?unlockAll=1 do nothing either).
 export default function DevUnlock() {
-  if (process.env.NODE_ENV !== 'development') return null;
+  if (process.env.NODE_ENV !== 'development' || !LESSON_LOCKING) return null;
   return <DevUnlockButton />;
 }
 

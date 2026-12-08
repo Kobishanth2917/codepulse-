@@ -83,7 +83,8 @@ const en = {
     bossBeaten: 'Boss beaten! Play again',
     bossNext: 'Level 1 Boss Battle',
     // Lesson locking
-    nextUp: 'Next up',
+    nextUp: 'Next',
+    bossTest: 'Boss battle: test what you learned in Level 1',
     unlockHint: (n: number) => `Finish lesson ${n} to unlock`,
     lockedLessonTitle: 'This lesson is locked',
     lockedGameTitle: 'This game is locked',
@@ -348,7 +349,8 @@ const ta: Dict = {
     bossBeaten: 'Boss வெல்லப்பட்டது! மீண்டும் விளையாடு',
     bossNext: 'நிலை 1 Boss Battle',
     // Lesson locking — TODO: native speaker review
-    nextUp: 'அடுத்தது',
+    nextUp: 'அடுத்து',
+    bossTest: 'Boss battle: நிலை 1-இல் கற்றதைச் சோதியுங்கள்', // TODO: native speaker review
     unlockHint: (n: number) => `திறக்க பாடம் ${n}-ஐ முடியுங்கள்`,
     lockedLessonTitle: 'இந்தப் பாடம் பூட்டப்பட்டுள்ளது',
     lockedGameTitle: 'இந்த game பூட்டப்பட்டுள்ளது',
@@ -610,7 +612,8 @@ const si: Dict = {
     bossBeaten: 'Boss පරාජයයි! නැවත සෙල්ලම් කරන්න',
     bossNext: 'මට්ටම 1 Boss Battle',
     // Lesson locking — TODO: native speaker review
-    nextUp: 'ඊළඟට',
+    nextUp: 'ඊළඟ',
+    bossTest: 'Boss battle: මට්ටම 1 හි ඉගෙන ගත් දේ පරීක්ෂා කරන්න', // TODO: native speaker review
     unlockHint: (n: number) => `විවෘත කිරීමට පාඩම ${n} අවසන් කරන්න`,
     lockedLessonTitle: 'මෙම පාඩම අගුළු දමා ඇත',
     lockedGameTitle: 'මෙම game එක අගුළු දමා ඇත',

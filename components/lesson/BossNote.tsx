@@ -2,7 +2,7 @@
 
 import { useT } from '@/components/Providers';
 import { BOSS_HREF } from '@/lib/course';
-import { bossStatus, useProgress } from '@/lib/progress';
+import { bossStatus, LESSON_LOCKING, useProgress } from '@/lib/progress';
 import styles from './BossNote.module.css';
 
 // The boss battle line under the Level 1 lesson list (Courses page and lesson sidebar).
@@ -25,7 +25,7 @@ export default function BossNote({ className }: { className: string }) {
   return (
     <a href={BOSS_HREF} className={`${className} ${styles.link} ${status === 'beaten' ? styles.beaten : styles.open}`}>
       <span aria-hidden="true" className={styles.icon}>{status === 'beaten' ? '🏆' : '⚔️'}</span>
-      <span>{status === 'beaten' ? t.bossBeaten : t.bossOpen} →</span>
+      <span>{status === 'beaten' ? t.bossBeaten : LESSON_LOCKING ? t.bossOpen : t.bossTest} →</span>
     </a>
   );
 }

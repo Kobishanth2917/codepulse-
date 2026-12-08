@@ -115,6 +115,13 @@ export function useProgress() {
 
 // ---------- Lesson locking: THE one rule every page uses ----------
 
+/**
+ * Turn lesson locking on or off for the whole site.
+ * false (testing with students): every lesson, game and the boss battle are open.
+ * true: lessons open one at a time (rule below), and locked pages show a locked screen.
+ */
+export const LESSON_LOCKING = false;
+
 export type LessonStatus = 'done' | 'open' | 'locked';
 
 /**
@@ -126,7 +133,7 @@ export type LessonStatus = 'done' | 'open' | 'locked';
  */
 export function lessonStatus(doneIds: string[], index: number, unlockAll = false): LessonStatus {
   if (doneIds.includes(lessonDoneId(level1[index].slug))) return 'done';
-  if (unlockAll || index === 0 || doneIds.includes(lessonDoneId(level1[index - 1].slug))) return 'open';
+  if (!LESSON_LOCKING || unlockAll || index === 0 || doneIds.includes(lessonDoneId(level1[index - 1].slug))) return 'open';
   return 'locked';
 }
 
@@ -151,6 +158,6 @@ export type BossStatus = 'locked' | 'open' | 'beaten';
 /** The boss opens when every Level 1 lesson is done. */
 export function bossStatus(doneIds: string[], unlockAll = false): BossStatus {
   if (doneIds.includes(BOSS_DONE_ID)) return 'beaten';
-  if (unlockAll) return 'open';
+  if (!LESSON_LOCKING || unlockAll) return 'open';
   return lessonStatuses(doneIds).every(s => s === 'done') ? 'open' : 'locked';
 }
