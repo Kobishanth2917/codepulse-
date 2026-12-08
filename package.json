@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "preview": "node -e \"require('fs').cpSync('.next/static', '.next/standalone/.next/static', { recursive: true })\" && node .next/standalone/server.js",
     "lint": "next lint"
   },
   "dependencies": {

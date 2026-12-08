@@ -26,16 +26,23 @@ You need **Node.js 18.18 or newer** (check with `node -v`).
 
 ## Build for hosting (AWS Amplify)
 
-The site is a **static export**: `npm run build` writes plain HTML, CSS and JS into the
-`out/` folder (every page is a folder with an `index.html`). There is no Node server.
+The site is built as a **standalone** Next.js app (`output: 'standalone'` in
+`next.config.mjs`). AWS Amplify's Next.js adapter needs this: it runs the build itself,
+so there is no `amplify.yml` in this project.
+
+`npm run build` creates `.next/standalone/`: a small Node server (`server.js`) with only
+the files the site needs.
+
+To try the production build on your own computer:
 
 ```bash
-npm run build      # creates out/
-npx serve out      # preview the built site at http://localhost:3000
+npm run build      # creates .next/standalone
+npm run preview    # copies .next/static next to the server, then starts it
 ```
 
-`npm start` does not work with a static export; use `npx serve out` instead.
-AWS Amplify reads `amplify.yml`: it runs `npm ci`, then `npm run build`, and publishes `out/`.
+Then open http://localhost:3000. (`npm run dev` is still the way to work on the site.)
+
+In Amplify, connect the GitHub repo and choose the `tryrun` branch.
 
 ## Where things are
 
