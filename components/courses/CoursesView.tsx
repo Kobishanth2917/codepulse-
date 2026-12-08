@@ -4,6 +4,7 @@ import { useApp, useT } from '@/components/Providers';
 import { lessonHref, lessonStatuses, level1 } from '@/lib/course';
 import { levels } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
+import BossNote from '@/components/lesson/BossNote';
 import styles from './Courses.module.css';
 
 // /learn/cpp/: Level 1 lists its 9 lessons (done / open / locked from the
@@ -58,7 +59,7 @@ export default function CoursesView() {
             );
           })}
         </ol>
-        <p className={styles.boss}><LockIcon /> {t.lesson.boss}</p>
+        <BossNote className={styles.boss} />
       </section>
 
       {/* Levels 2–10 */}

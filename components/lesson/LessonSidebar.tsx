@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useApp, useT } from '@/components/Providers';
 import { lessonHref, lessonStatuses, type LessonInfo } from '@/lib/course';
 import { useProgress } from '@/lib/progress';
+import BossNote from './BossNote';
 import styles from './Lesson.module.css';
 
 type Props = { level: number; lessons: LessonInfo[]; currentSlug: string };
@@ -67,10 +68,7 @@ export default function LessonSidebar({ level, lessons, currentSlug }: Props) {
           })}
         </ol>
 
-        <p className={styles.boss}>
-          <LockIcon />
-          {t.boss}
-        </p>
+        <BossNote className={styles.boss} />
       </details>
     </aside>
   );

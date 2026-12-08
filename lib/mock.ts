@@ -25,7 +25,7 @@ export const badges: { id: string; icon: string; earned: boolean; title: Text; h
     title: { en: '3-Day Streak', ta: '3 நாள் streak', si: 'දින 3 streak' },
     how: { en: 'Learned 3 days in a row', ta: 'தொடர்ந்து 3 நாட்கள் கற்றீர்கள்', si: 'දින 3ක් අඛණ්ඩව ඉගෙන ගත්තා' } },
   { id: 'level-1-boss', icon: '🏆', earned: false,
-    title: { en: 'Level 1 Champion', ta: 'நிலை 1 வெற்றியாளர்', si: 'මට්ටම 1 ශූරයා' },
+    title: { en: 'Level 1 Boss', ta: 'நிலை 1 Boss', si: 'මට්ටම 1 Boss' },
     how: { en: 'Beat the Level 1 boss battle', ta: 'நிலை 1 boss battle-ஐ வெல்லுங்கள்', si: 'මට්ටම 1 boss battle එක ජය ගන්න' } },
   { id: 'pointer-pro', icon: '👉', earned: false,
     title: { en: 'Pointer Pro', ta: 'Pointer நிபுணர்', si: 'Pointer ප්‍රවීණ' },

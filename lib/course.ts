@@ -23,6 +23,12 @@ export const level1: LessonInfo[] = [
 
 export const COURSE_HREF = '/learn/cpp/';
 
+/** The Level 1 boss battle: unlocks when all 9 lessons are done. */
+export const BOSS_HREF = '/play/boss-level-1/';
+/** Progress ids saved when the boss is beaten (XP reward, and the badge on the dashboard). */
+export const BOSS_DONE_ID = 'boss:cpp:level-1';
+export const BOSS_BADGE_ID = 'badge:level-1-boss';
+
 export function lessonHref(slug: string) {
   return `/learn/cpp/${slug}/`;
 }
@@ -32,10 +38,10 @@ export function findLesson(slug: string) {
   return { lesson: level1[i], prev: level1[i - 1], next: level1[i + 1] };
 }
 
-/** Where "next" goes after a lesson: the next lesson, or the course page after lesson 9. */
+/** Where "next" goes after a lesson: the next lesson, or the boss battle after lesson 9. */
 export function nextHref(slug: string) {
   const { next } = findLesson(slug);
-  return next ? lessonHref(next.slug) : COURSE_HREF;
+  return next ? lessonHref(next.slug) : BOSS_HREF;
 }
 
 /** Progress id saved in localStorage when a lesson is finished (its game is won). */
@@ -60,4 +66,12 @@ export function lessonStatuses(doneIds: string[]): LessonStatus[] {
 /** The learner's next unfinished lesson (undefined when all 9 are done). */
 export function nextUnfinished(doneIds: string[]) {
   return level1.find(l => !doneIds.includes(lessonDoneId(l.slug)));
+}
+
+export type BossStatus = 'locked' | 'open' | 'beaten';
+
+/** The boss is open once every Level 1 lesson is done. */
+export function bossStatus(doneIds: string[]): BossStatus {
+  if (doneIds.includes(BOSS_DONE_ID)) return 'beaten';
+  return lessonStatuses(doneIds).every(s => s === 'done') ? 'open' : 'locked';
 }

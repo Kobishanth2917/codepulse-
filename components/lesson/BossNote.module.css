@@ -1,0 +1,7 @@
+/* Boss battle link (open / beaten). The base box style comes from the page's own .boss class. */
+.link { text-decoration: none; font-weight: 700; min-height: 48px; transition: transform 0.08s, box-shadow 0.08s; }
+.link:active { transform: translateY(3px); }
+.open { border-style: solid; border-color: var(--primary); background: var(--lav-bg); color: var(--lav-text); box-shadow: 0 4px 0 var(--primary-deep); animation: pulse 2s ease-in-out infinite; }
+.beaten { border-style: solid; border-color: var(--teal); background: var(--teal-bg); color: var(--teal-text); }
+.icon { font-size: 18px; flex: none; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 4px 0 var(--primary-deep); } 50% { box-shadow: 0 4px 0 var(--primary-deep), 0 0 0 5px rgba(74, 100, 181, 0.18); } }

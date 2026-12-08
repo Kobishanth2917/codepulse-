@@ -1,0 +1,98 @@
+{
+  "_review": "TODO: native speaker review (ta and si text in this file)",
+  "level": 1,
+  "xp": 150,
+  "lives": 3,
+  "seconds": 600,
+  "pointsPerRound": 100,
+  "rounds": [
+    {
+      "kind": "choice", "lesson": 1,
+      "question": { "en": "Which tool turns your C++ code into machine code?", "ta": "உங்கள் C++ code-ஐ machine code ஆக மாற்றும் கருவி எது?", "si": "ඔබේ C++ code එක machine code බවට හරවන මෙවලම කුමක්ද?" },
+      "options": ["Preprocessor", "Compiler", "Linker"],
+      "answer": 1,
+      "explain": { "en": "The compiler translates; the linker then joins the pieces into hello.exe.", "ta": "Compiler மொழிபெயர்க்கிறது; பிறகு linker துண்டுகளை hello.exe ஆக இணைக்கிறது.", "si": "Compiler එක පරිවර්තනය කරයි; ඉන්පසු linker එක කොටස් hello.exe ලෙස එක් කරයි." }
+    },
+    {
+      "kind": "order", "lesson": 2,
+      "pieces": ["#include <iostream>", "using namespace std;", "int main() {", "    cout << \"Hi\";", "    return 0;", "}"],
+      "shuffle": [3, 5, 0, 4, 2, 1],
+      "explain": { "en": "Includes first, then main, statements inside it, return 0; and the closing }.", "ta": "முதலில் includes, பிறகு main, அதற்குள் statements, return 0; மற்றும் மூடும் }.", "si": "මුලින් includes, පසුව main, ඒ තුළ statements, return 0; සහ වසන }." }
+    },
+    {
+      "kind": "predict", "lesson": 3,
+      "code": "cout << \"Hi\" << \"Lanka\" << endl;\ncout << \"!\";",
+      "options": ["HiLanka\n!", "Hi Lanka !", "HiLanka!"],
+      "answer": 0,
+      "explain": { "en": "No spaces are added, and endl moves ! to the next line.", "ta": "Spaces சேர்க்கப்படுவதில்லை; endl, !-ஐ அடுத்த வரிக்கு நகர்த்துகிறது.", "si": "Spaces එක් නොවේ, endl මගින් ! ඊළඟ පේළියට යවයි." }
+    },
+    {
+      "kind": "choice", "lesson": 4,
+      "code": "int x = 1; // x = 2;\n/* x = 3; */",
+      "question": { "en": "What is x?", "ta": "x என்ன?", "si": "x යනු කුමක්ද?" },
+      "options": ["1", "2", "3"],
+      "answer": 0,
+      "explain": { "en": "Both changes are inside comments, so the compiler never sees them.", "ta": "இரண்டு மாற்றங்களும் comments-க்குள் உள்ளன; compiler அவற்றைப் பார்ப்பதே இல்லை.", "si": "වෙනස්කම් දෙකම comments තුළ ඇත, ඒ නිසා compiler එක ඒවා නොදකී." }
+    },
+    {
+      "kind": "bug", "lesson": 2,
+      "file": "hello.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    cout << \"Hello!\" << endl", "    return 0;", "}"],
+      "error": "hello.cpp:5:29: error: expected ';' before 'return'",
+      "bug": 4,
+      "explain": { "en": "Line 5 is missing its ;. The compiler only noticed at return.", "ta": "வரி 5-இல் ; இல்லை. Compiler return-இல் தான் கவனித்தது.", "si": "පේළිය 5 හි ; නැත. Compiler එක එය දුටුවේ return හිදී පමණි." }
+    },
+    {
+      "kind": "predict", "lesson": 5,
+      "code": "int score = 10;\nscore = score + 5;\ncout << score;",
+      "options": ["10", "15", "score"],
+      "answer": 1,
+      "explain": { "en": "score is read (10), 5 is added, and the box now holds 15.", "ta": "score படிக்கப்படுகிறது (10), 5 சேர்க்கப்படுகிறது; பெட்டியில் இப்போது 15.", "si": "score කියවයි (10), 5 එක් කරයි, පෙට්ටියේ දැන් 15." }
+    },
+    {
+      "kind": "choice", "lesson": 6,
+      "question": { "en": "Which type should hold 'Z'?", "ta": "'Z'-ஐ எந்த type வைத்திருக்க வேண்டும்?", "si": "'Z' දැරිය යුත්තේ කුමන type එකද?" },
+      "options": ["int", "double", "char", "bool"],
+      "code": true,
+      "answer": 2,
+      "explain": { "en": "One character in single quotes is a char (1 byte).", "ta": "Single quotes-இல் ஒரு எழுத்து char (1 byte).", "si": "Single quotes තුළ එක අකුරක් char එකකි (byte 1)." }
+    },
+    {
+      "kind": "choice", "lesson": 6,
+      "question": { "en": "How many bytes does an int usually use?", "ta": "ஒரு int பொதுவாக எத்தனை bytes பயன்படுத்துகிறது?", "si": "int එකක් සාමාන්‍යයෙන් bytes කීයක් භාවිතා කරයිද?" },
+      "options": ["1", "4", "8"],
+      "answer": 1,
+      "explain": { "en": "int = 4 bytes. char and bool use 1, double uses 8.", "ta": "int = 4 bytes. char, bool 1; double 8.", "si": "int = bytes 4. char සහ bool 1, double 8." }
+    },
+    {
+      "kind": "bug", "lesson": 7,
+      "file": "game.cpp",
+      "code": ["#include <iostream>", "using namespace std;", "", "int main() {", "    const int MAX = 10;", "    int lives = 3;", "    MAX = 20;", "    lives = lives + 1;", "    return 0;", "}"],
+      "error": "game.cpp:7:9: error: assignment of read-only variable 'MAX'",
+      "bug": 6,
+      "explain": { "en": "MAX is const, so writing to it on line 7 is refused. Changing lives is fine.", "ta": "MAX const; அதனால் வரி 7-இல் அதில் எழுதுவது மறுக்கப்படுகிறது. lives-ஐ மாற்றுவது சரி.", "si": "MAX const නිසා පේළිය 7 හි එයට ලිවීම ප්‍රතික්ෂේප වේ. lives වෙනස් කිරීම හරි." }
+    },
+    {
+      "kind": "choice", "lesson": 8,
+      "code": "int a;\nstring n;\ncin >> a >> n;",
+      "question": { "en": "The user types: 30 Kamal Silva. What is n?", "ta": "பயனர் தட்டச்சு செய்வது: 30 Kamal Silva. n என்ன?", "si": "පරිශීලකයා type කරන්නේ: 30 Kamal Silva. n යනු කුමක්ද?" },
+      "options": ["Kamal Silva", "Kamal", "30"],
+      "answer": 1,
+      "explain": { "en": ">> stops at a space. Silva stays in the buffer.", "ta": ">> ஒரு space-இல் நிற்கிறது. Silva buffer-இல் இருக்கும்.", "si": ">> space එකකදී නවතී. Silva buffer එකේ රැඳේ." }
+    },
+    {
+      "kind": "predict", "lesson": 9,
+      "code": "cout << 9 / 2 << \" \" << 9.0 / 2;",
+      "options": ["4 4.5", "4.5 4.5", "4 4"],
+      "answer": 0,
+      "explain": { "en": "int / int = 4. With a double on one side: 4.5.", "ta": "int / int = 4. ஒரு பக்கம் double இருந்தால்: 4.5.", "si": "int / int = 4. එක් පැත්තක double ඇත්නම්: 4.5." }
+    },
+    {
+      "kind": "predict", "lesson": 9,
+      "code": "int x = (int)7.99 + 1;\ncout << x;",
+      "options": ["9", "8", "8.99"],
+      "answer": 1,
+      "explain": { "en": "(int)7.99 is 7 (cut, not rounded), plus 1 is 8.", "ta": "(int)7.99 என்பது 7 (வெட்டப்பட்டது, முழுமையாக்கப்படவில்லை); 1 சேர்த்தால் 8.", "si": "(int)7.99 යනු 7 (කැපූ, වටයා නැත), 1ක් එක් කළ විට 8." }
+    }
+  ]
+}

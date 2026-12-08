@@ -1,7 +1,7 @@
 'use client';
 
 import { useApp, useT } from '@/components/Providers';
-import { COURSE_HREF, lessonHref, lessonStatuses, level1, nextUnfinished } from '@/lib/course';
+import { BOSS_HREF, bossStatus, COURSE_HREF, lessonHref, lessonStatuses, level1, nextUnfinished } from '@/lib/course';
 import { levels } from '@/lib/i18n';
 import { badges, certificate, classmates, learner, missions } from '@/lib/mock';
 import { useProgress } from '@/lib/progress';
@@ -17,6 +17,9 @@ export default function Dashboard() {
   const totalXp = browserXp;
   const lessonsDone = lessonStatuses(done).filter(s => s === 'done').length;
   const next = nextUnfinished(done); // undefined when all of Level 1 is done
+  const boss = bossStatus(done);
+  // Mock badges, plus the ones really earned in this browser (e.g. 'badge:level-1-boss').
+  const myBadges = badges.map(b => ({ ...b, earned: b.earned || done.includes(`badge:${b.id}`) }));
   const levelTotal = levels.length;
 
   return (
@@ -44,12 +47,12 @@ export default function Dashboard() {
           <section className={`card3d ${styles.continue}`} aria-labelledby="continue-title">
             <div className={styles.continueBody}>
               <p className={styles.continueKicker}>{t.continueTitle}</p>
-              <h2 className={styles.continueTitle} id="continue-title">{next ? next.title[lang] : `${levels[0][0]} ✓`}</h2>
+              <h2 className={styles.continueTitle} id="continue-title">{next ? next.title[lang] : boss === 'open' ? `⚔️ ${t.bossTitle}` : `${levels[0][0]} ✓`}</h2>
               <p className={styles.continueCrumb}>
                 {next ? t.lessonCrumb(learner.currentLevel, next.number, level1.length) : t.lessonsCount(level1.length, level1.length)}
               </p>
             </div>
-            <a href={next ? lessonHref(next.slug) : COURSE_HREF} className={`btn btn-lg ${styles.continueBtn}`}>{t.continueBtn} →</a>
+            <a href={next ? lessonHref(next.slug) : boss === 'open' ? BOSS_HREF : COURSE_HREF} className={`btn btn-lg ${styles.continueBtn}`}>{t.continueBtn} →</a>
           </section>
 
           {/* Levels */}
@@ -80,10 +83,10 @@ export default function Dashboard() {
           <section className={`card3d ${styles.card}`} aria-labelledby="badges-title">
             <div className={styles.cardHead}>
               <h2 className={styles.cardTitle} id="badges-title">{t.badgesTitle}</h2>
-              <span className={styles.cardMeta}>{t.badgesCount(badges.filter(b => b.earned).length, badges.length)}</span>
+              <span className={styles.cardMeta}>{t.badgesCount(myBadges.filter(b => b.earned).length, myBadges.length)}</span>
             </div>
             <ul className={styles.badges}>
-              {badges.map(b => (
+              {myBadges.map(b => (
                 <li key={b.id} className={`${styles.badge} ${b.earned ? '' : styles.badgeLocked}`}>
                   <div className={styles.badgeIcon} aria-hidden="true">{b.earned ? b.icon : '🔒'}</div>
                   <p className={styles.badgeTitle}>
