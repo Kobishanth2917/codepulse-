@@ -8,6 +8,7 @@ import type { LessonInfo } from '@/lib/course';
 import { useXp } from '@/lib/progress';
 import BehindScenes from './BehindScenes';
 import CodeBlock from './CodeBlock';
+import LessonNav from './LessonNav';
 import LessonSidebar from './LessonSidebar';
 import Quiz from './Quiz';
 import TryIt from './TryIt';
@@ -20,7 +21,7 @@ type Props = {
 };
 
 // The 7 parts of every lesson, in order. Ids are used for the pill links.
-const PART_IDS = ['what', 'code', 'behind', 'real-world', 'try-it', 'quiz', 'play'] as const;
+const PART_IDS = ['what', 'code', 'behind', 'real-world', 'try', 'quiz', 'play'] as const;
 
 export default function LessonView({ content, quiz, levelLessons }: Props) {
   const { lang } = useApp();
@@ -58,7 +59,7 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
         ))}
       </div>
     ),
-    'try-it': <TryIt intro={lesson.tryIt.intro} starter={lesson.tryIt.starter} />,
+    try: <TryIt intro={lesson.tryIt.intro} starter={lesson.tryIt.starter} />,
     quiz: <Quiz quiz={quiz} lessonSlug={lesson.slug} />,
     play: (
       <div className={styles.playCard}>
@@ -84,7 +85,7 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
     <>
       <Navbar />
       <div className={`container ${styles.layout}`}>
-        <LessonSidebar level={lesson.level} lessons={levelLessons} current={lesson.number} />
+        <LessonSidebar level={lesson.level} lessons={levelLessons} currentSlug={lesson.slug} />
 
         <main>
           <p className={styles.crumb}>{t.levelName(lesson.level)} · {t.lessonOf(lesson.number, levelLessons.length)}</p>
@@ -116,6 +117,7 @@ export default function LessonView({ content, quiz, levelLessons }: Props) {
               </section>
             ))}
           </div>
+          <LessonNav slug={lesson.slug} />
         </main>
       </div>
     </>

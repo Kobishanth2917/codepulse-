@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useApp, useT } from '@/components/Providers';
 import type { Lang } from '@/lib/i18n';
+import { lessonDoneId, nextHref } from '@/lib/course';
 import { rewardOnce } from '@/lib/progress';
 import styles from './MemoryBuilder.module.css';
 
@@ -87,7 +88,7 @@ export default function MemoryBuilder({ game }: { game: MemoryBuilderGame }) {
       setStatus({ kind: 'ok', text: t.placed(selectedVar.name, size, hex(game.baseAddress + offset)) });
       if (Object.keys(next).length === game.variables.length) {
         // Give the lesson's XP only the first time the game is won.
-        rewardOnce(`lesson:cpp:${game.lessonSlug}`, 0);
+        rewardOnce(lessonDoneId(game.lessonSlug), 0);
         setXpEarned(rewardOnce(`game:cpp:${game.lessonSlug}`, game.xp));
       }
     } else {
@@ -215,7 +216,7 @@ function WinScreen({ game, xpEarned, onReplay }: { game: MemoryBuilderGame; xpEa
       </ul>
       <div className={styles.endButtons}>
         <button type="button" className="btn btn-lg" onClick={onReplay}>↺ {t.playAgain}</button>
-        <a href="/dashboard/" className="btn btn-primary btn-lg">{t.continue} →</a>
+        <a href={nextHref(game.lessonSlug)} className="btn btn-primary btn-lg">{t.continue} →</a>
       </div>
     </section>
   );

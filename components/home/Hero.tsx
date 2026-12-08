@@ -2,6 +2,7 @@
 
 import { useApp, useT } from '@/components/Providers';
 import Memory3D from './Memory3D';
+import { NAV } from './Navbar';
 
 export default function Hero() {
   const t = useT();
@@ -16,8 +17,8 @@ export default function Hero() {
         </h1>
         <p style={{ margin: '24px 0 36px', fontSize: 19, color: 'var(--muted)', maxWidth: 560 }}>{t.sub}</p>
         <div className="row" style={{ gap: 14 }}>
-          <a href="#courses" className="btn btn-primary btn-lg">{t.cta1}</a>
-          <a href="#lesson" className="btn btn-lg">{t.cta2}</a>
+          <a href={NAV.start} className="btn btn-primary btn-lg">{t.cta1}</a>
+          <a href={NAV.playground} className="btn btn-lg">{t.cta2}</a>
         </div>
       </div>
 

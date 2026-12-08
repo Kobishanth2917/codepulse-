@@ -189,3 +189,24 @@ details[open] > .sidebarSummary .chevron { transform: rotate(180deg); }
 .playBody { flex: 1 1 240px; }
 .playBody h3 { font-size: 22px; margin-bottom: 4px; }
 .playMeta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* ---------- Sidebar links ---------- */
+a.lessonItem:hover { background: var(--surface-2); }
+a.lessonItem[data-state='current']:hover { background: var(--lav-bg); }
+.lessonItem[data-state='locked'] { cursor: not-allowed; }
+
+/* ---------- Previous / Next lesson ---------- */
+.lessonNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.navBtn { flex: 0 1 300px; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 18px; text-align: left; }
+.navNext { align-items: flex-end; text-align: right; margin-left: auto; }
+.navKicker { font-size: 14px; font-weight: 600; opacity: 0.9; }
+.navTitle { font-size: 16px; font-weight: 700; }
+@media (max-width: 520px) { .navBtn { flex: 1 1 100%; } .navNext { align-items: flex-start; text-align: left; } }
+
+/* ---------- Lesson that is still being built ---------- */
+.soon { padding: 32px 28px; text-align: center; }
+.soon:hover { transform: none; }
+.soonIcon { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center; background: var(--lav-bg); color: var(--lav-text); font-size: 34px; }
+.soon h2 { font-size: 24px; margin-bottom: 8px; }
+.soon p { margin: 0 auto 20px; max-width: 520px; color: var(--muted); }
+.soonLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

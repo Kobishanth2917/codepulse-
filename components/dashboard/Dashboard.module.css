@@ -37,7 +37,6 @@
 .continueCrumb { margin: 0; font-size: 15px; }
 .continueBtn { background: var(--surface); color: var(--ink); border-color: var(--primary-deep); box-shadow: 0 4px 0 var(--primary-deep); }
 .continueBtn:active { box-shadow: 0 0 0 var(--primary-deep); }
-.soon { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 2px dashed currentColor; font-weight: 600; }
 
 /* Bars */
 .bar { height: 10px; border-radius: 999px; background: var(--lav-bg); overflow: hidden; }

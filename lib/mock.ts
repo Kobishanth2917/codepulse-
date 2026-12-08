@@ -1,6 +1,6 @@
 // Mock learner data for the dashboard. No backend yet.
-// Later this comes from Supabase. Real progress made in the browser
-// (quiz XP, Box It) is ADDED on top of these numbers (see app/dashboard).
+// Later this comes from Supabase. XP and finished lessons are NOT mocked:
+// they come from the real progress saved in the browser (lib/progress.ts).
 import type { Lang } from '@/lib/i18n';
 
 type Text = Record<Lang, string>;
@@ -8,10 +8,6 @@ type Text = Record<Lang, string>;
 export const learner = {
   name: 'Nila',
   streakDays: 5,
-  /** XP earned in lessons 1–4 before this browser started saving XP. */
-  baseXp: 340,
-  /** Lessons finished before lesson 5 (lessons 1–4). */
-  lessonsDone: 4,
   totalLessons: 70,
   currentLevel: 1,
 };

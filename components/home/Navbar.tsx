@@ -10,11 +10,21 @@ const langs: { id: Lang; label: string; font: string }[] = [
   { id: 'si', label: 'සි', font: 'var(--font-sinhala)' },
 ];
 
+// Where the navbar goes. Log in opens the dashboard until real login exists.
+export const NAV = {
+  courses: '/learn/cpp/',
+  playground: '/learn/cpp/variables/#try',
+  board: '/dashboard/#board',
+  certs: '/#certificates',
+  login: '/dashboard/',
+  start: '/learn/cpp/what-is-cpp/',
+};
+
 const links = [
-  { href: '/#courses', key: 'courses' },
-  { href: '/#lesson', key: 'playground' },
-  { href: '/#games', key: 'board' },
-  { href: '/#certificates', key: 'certs' },
+  { href: NAV.courses, key: 'courses' },
+  { href: NAV.playground, key: 'playground' },
+  { href: NAV.board, key: 'board' },
+  { href: NAV.certs, key: 'certs' },
 ] as const;
 
 export function Logo() {
@@ -91,8 +101,8 @@ export default function Navbar() {
             <ThemeIcon dark={dark} />
           </button>
 
-          <a href="#" style={{ padding: '10px 8px', fontSize: 15, fontWeight: 600 }}>{t.nav.login}</a>
-          <a href="/#courses" className="btn btn-primary" style={{ minHeight: 42 }}>{t.nav.start}</a>
+          <a href={NAV.login} style={{ padding: '10px 8px', fontSize: 15, fontWeight: 600 }}>{t.nav.login}</a>
+          <a href={NAV.start} className="btn btn-primary" style={{ minHeight: 42 }}>{t.nav.start}</a>
         </div>
 
         {/* Phones (below 700px): ☰ button. Hidden on desktop by CSS. */}
@@ -131,8 +141,8 @@ export default function Navbar() {
           </div>
 
           <div className="nav-panel-row">
-            <a href="#" className="btn" onClick={close}>{t.nav.login}</a>
-            <a href="/#courses" className="btn btn-primary" onClick={close}>{t.nav.start}</a>
+            <a href={NAV.login} className="btn" onClick={close}>{t.nav.login}</a>
+            <a href={NAV.start} className="btn btn-primary" onClick={close}>{t.nav.start}</a>
           </div>
         </div>
       )}

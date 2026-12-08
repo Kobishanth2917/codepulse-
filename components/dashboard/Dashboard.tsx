@@ -1,22 +1,22 @@
 'use client';
 
 import { useApp, useT } from '@/components/Providers';
-import { level1 } from '@/lib/course';
+import { COURSE_HREF, lessonHref, lessonStatuses, level1, nextUnfinished } from '@/lib/course';
 import { levels } from '@/lib/i18n';
 import { badges, certificate, classmates, learner, missions } from '@/lib/mock';
 import { useProgress } from '@/lib/progress';
 import styles from './Dashboard.module.css';
 
-// Mock learner (lib/mock.ts) + real progress saved in this browser (lib/progress.ts).
+// Mock learner (name, streak, badges, classmates) from lib/mock.ts.
+// XP and finished lessons are the real progress saved in this browser (lib/progress.ts).
 export default function Dashboard() {
   const t = useT().dash;
   const { lang } = useApp();
   const { xp: browserXp, done } = useProgress();
 
-  const totalXp = learner.baseXp + browserXp;
-  const lesson5Done = done.includes('lesson:cpp:variables');
-  const lessonsDone = learner.lessonsDone + (lesson5Done ? 1 : 0);
-  const next = level1[Math.min(lessonsDone, level1.length - 1)];
+  const totalXp = browserXp;
+  const lessonsDone = lessonStatuses(done).filter(s => s === 'done').length;
+  const next = nextUnfinished(done); // undefined when all of Level 1 is done
   const levelTotal = levels.length;
 
   return (
@@ -44,14 +44,12 @@ export default function Dashboard() {
           <section className={`card3d ${styles.continue}`} aria-labelledby="continue-title">
             <div className={styles.continueBody}>
               <p className={styles.continueKicker}>{t.continueTitle}</p>
-              <h2 className={styles.continueTitle} id="continue-title">{next.title[lang]}</h2>
-              <p className={styles.continueCrumb}>{t.lessonCrumb(learner.currentLevel, next.number, level1.length)}</p>
+              <h2 className={styles.continueTitle} id="continue-title">{next ? next.title[lang] : `${levels[0][0]} ✓`}</h2>
+              <p className={styles.continueCrumb}>
+                {next ? t.lessonCrumb(learner.currentLevel, next.number, level1.length) : t.lessonsCount(level1.length, level1.length)}
+              </p>
             </div>
-            {next.href ? (
-              <a href={next.href} className={`btn btn-lg ${styles.continueBtn}`}>{t.continueBtn} →</a>
-            ) : (
-              <span className={styles.soon}>{t.comingSoon}</span>
-            )}
+            <a href={next ? lessonHref(next.slug) : COURSE_HREF} className={`btn btn-lg ${styles.continueBtn}`}>{t.continueBtn} →</a>
           </section>
 
           {/* Levels */}
@@ -205,7 +203,7 @@ function Leaderboard({ totalXp }: { totalXp: number }) {
   );
 
   return (
-    <section className={`card3d ${styles.card}`} aria-labelledby="board-title">
+    <section id="board" className={`card3d ${styles.card}`} aria-labelledby="board-title">
       <div className={styles.cardHead}>
         <h2 className={styles.cardTitle} id="board-title">{t.boardTitle}</h2>
       </div>

@@ -1,0 +1,42 @@
+/* Courses page: Level 1 with its lessons, levels 2–10 coming soon. */
+
+.wrap { padding-top: 32px; padding-bottom: 80px; }
+.h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; }
+.sub { margin: 8px 0 28px; color: var(--muted); font-size: 18px; max-width: 680px; }
+
+.level1 { padding: 24px; margin-bottom: 32px; }
+.level1:hover, .levelCard:hover { transform: none; }
+@media (max-width: 520px) { .level1 { padding: 18px 14px; } }
+.levelHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+.levelTitle { font-size: 24px; }
+.meta { font-size: 14px; color: var(--muted); font-weight: 600; }
+.track { height: 10px; border-radius: 999px; background: var(--lav-bg); overflow: hidden; margin-bottom: 18px; }
+.fill { height: 100%; border-radius: 999px; background: var(--primary); }
+
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lesson {
+  display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 14px;
+  border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+}
+a.lesson:hover { border-color: var(--primary); }
+.lesson[data-state='locked'] { color: var(--muted); background: var(--surface-2); border-style: dashed; cursor: not-allowed; }
+.num {
+  width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; border: 2px solid var(--border); background: var(--surface);
+}
+.lesson[data-state='done'] .num { background: var(--teal-bg); border-color: var(--teal); color: var(--teal-text); }
+.lesson[data-state='open'] .num { background: var(--primary); border-color: var(--primary-deep); color: var(--on-primary); }
+.lessonTitle { flex: 1; font-weight: 600; }
+.action { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.lesson[data-state='open'] .action { color: var(--primary); }
+.lesson[data-state='done'] .action { color: var(--teal-text); }
+
+.boss { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 2px dashed var(--border); color: var(--muted); font-size: 15px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.levelCard { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.levelCardStar { border: 2px solid var(--pink); }
+.cardNum { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.cardName { margin: 0; font-size: 18px; font-weight: 700; }
+.cardFoot { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.previewLink { font-size: 14px; font-weight: 700; color: var(--pink-text); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }

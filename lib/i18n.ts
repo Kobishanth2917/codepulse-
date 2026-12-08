@@ -38,7 +38,6 @@ const en = {
   certTitle: 'A certificate anyone can verify',
   certSub: 'Finish 70 lessons, 5 mini projects and the final assessment. Every certificate has a unique ID and a public verification page.',
   certCta: 'Start Level 1 free',
-  footer: 'Courses · Playground · Certificates · About',
   lesson: {
     parts: ['What', 'Code', 'Behind the Scenes', 'Real-World Use', 'Try It', 'Quiz', 'Play'],
     partsLabel: 'Lesson parts',
@@ -70,6 +69,24 @@ const en = {
     xp: 'XP',
     playCta: 'Play Box It',
     playTime: '2–3 min game',
+    prevLesson: 'Previous lesson',
+    nextLesson: 'Next lesson',
+    allLessons: 'All lessons',
+    lessonNavLabel: 'Lesson navigation',
+    open: 'Open',
+    soonTitle: 'This lesson is being built',
+    soonBody: 'It arrives in the next update. You can already try Lesson 5 (Variables) or the 3D pointers preview.',
+    soonTryVariables: 'Go to Lesson 5: Variables',
+  },
+  courses: {
+    title: 'The C++ course',
+    sub: '10 levels, from your first program to the STL. Each level ends with a boss battle.',
+    levelTitle: (n: number, name: string) => `Level ${n} · ${name}`,
+    lessonCount: (n: number) => `${n} lessons`,
+    comingSoon: 'Coming soon',
+    preview3d: 'Preview: Pointers in 3D',
+    start: 'Start',
+    review: 'Review',
   },
   game: {
     lives: (n: number, total: number) => `Lives: ${n} of ${total}`,
@@ -185,7 +202,6 @@ const ta: Dict = {
   certTitle: 'யாரும் சரிபார்க்கக்கூடிய சான்றிதழ்',
   certSub: '70 பாடங்கள், 5 mini projects, இறுதி மதிப்பீடு ஆகியவற்றை முடியுங்கள். ஒவ்வொரு சான்றிதழுக்கும் தனித்துவமான ID-யும் பொது சரிபார்ப்புப் பக்கமும் உண்டு.',
   certCta: 'நிலை 1-ஐ இலவசமாகத் தொடங்குங்கள்',
-  footer: 'பாடநெறிகள் · Playground · சான்றிதழ்கள் · எங்களைப் பற்றி',
   // TODO: native speaker review (Tamil lesson UI text below)
   lesson: {
     parts: ['என்ன', 'Code', 'பின்னணியில்', 'நிஜ உலகில்', 'முயற்சி', 'Quiz', 'விளையாடு'],
@@ -218,6 +234,25 @@ const ta: Dict = {
     xp: 'XP',
     playCta: 'Box It விளையாடு',
     playTime: '2–3 நிமிட game',
+    // TODO: native speaker review (Tamil text from prevLesson to the end of courses)
+    prevLesson: 'முந்தைய பாடம்',
+    nextLesson: 'அடுத்த பாடம்',
+    allLessons: 'எல்லாப் பாடங்களும்',
+    lessonNavLabel: 'பாட வழிசெலுத்தல்',
+    open: 'திறந்துள்ளது',
+    soonTitle: 'இந்தப் பாடம் உருவாக்கப்படுகிறது',
+    soonBody: 'இது அடுத்த update-இல் வரும். இப்போதே பாடம் 5 (Variables) அல்லது 3D pointers முன்னோட்டத்தை முயற்சிக்கலாம்.',
+    soonTryVariables: 'பாடம் 5: Variables-க்குச் செல்',
+  },
+  courses: {
+    title: 'C++ பாடநெறி',
+    sub: 'உங்கள் முதல் program முதல் STL வரை 10 நிலைகள். ஒவ்வொரு நிலையும் ஒரு boss battle-உடன் முடிகிறது.',
+    levelTitle: (n: number, name: string) => `நிலை ${n} · ${name}`,
+    lessonCount: (n: number) => `${n} பாடங்கள்`,
+    comingSoon: 'விரைவில்',
+    preview3d: 'முன்னோட்டம்: 3D-இல் Pointers',
+    start: 'தொடங்கு',
+    review: 'மீண்டும் பார்',
   },
   // TODO: native speaker review (Tamil game UI text below)
   game: {
@@ -334,7 +369,6 @@ const si: Dict = {
   certTitle: 'ඕනෑම කෙනෙකුට තහවුරු කළ හැකි සහතිකයක්',
   certSub: 'පාඩම් 70, mini projects 5 සහ අවසාන ඇගයීම සම්පූර්ණ කරන්න. සෑම සහතිකයකටම අනන්‍ය ID එකක් සහ පොදු තහවුරු කිරීමේ පිටුවක් ඇත.',
   certCta: 'මට්ටම 1 නොමිලේ අරඹන්න',
-  footer: 'පාඨමාලා · Playground · සහතික · අප ගැන',
   // TODO: native speaker review (Sinhala lesson UI text below)
   lesson: {
     parts: ['මොකක්ද', 'Code', 'පසුබිමේ', 'සැබෑ ලෝකයේ', 'උත්සාහ කරන්න', 'Quiz', 'සෙල්ලම් කරන්න'],
@@ -367,6 +401,25 @@ const si: Dict = {
     xp: 'XP',
     playCta: 'Box It සෙල්ලම් කරන්න',
     playTime: 'මිනිත්තු 2–3ක game එකක්',
+    // TODO: native speaker review (Sinhala text from prevLesson to the end of courses)
+    prevLesson: 'පෙර පාඩම',
+    nextLesson: 'ඊළඟ පාඩම',
+    allLessons: 'සියලු පාඩම්',
+    lessonNavLabel: 'පාඩම් සංචාලනය',
+    open: 'විවෘතයි',
+    soonTitle: 'මෙම පාඩම සකසමින් පවතී',
+    soonBody: 'එය ඊළඟ update එකේ එනවා. දැනටමත් ඔබට පාඩම 5 (Variables) හෝ 3D pointers පෙරදසුන උත්සාහ කළ හැක.',
+    soonTryVariables: 'පාඩම 5: Variables වෙත යන්න',
+  },
+  courses: {
+    title: 'C++ පාඨමාලාව',
+    sub: 'ඔබේ පළමු program සිට STL දක්වා මට්ටම් 10ක්. සෑම මට්ටමක්ම boss battle එකකින් අවසන් වේ.',
+    levelTitle: (n: number, name: string) => `මට්ටම ${n} · ${name}`,
+    lessonCount: (n: number) => `පාඩම් ${n}`,
+    comingSoon: 'ඉක්මනින්',
+    preview3d: 'පෙරදසුන: 3D තුළ Pointers',
+    start: 'අරඹන්න',
+    review: 'නැවත බලන්න',
   },
   // TODO: native speaker review (Sinhala game UI text below)
   game: {
