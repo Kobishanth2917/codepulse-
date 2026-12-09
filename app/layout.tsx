@@ -26,6 +26,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${grotesk.variable} ${mono.variable} ${tamil.variable} ${sinhala.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Which commit this build came from (view the page source and search for cp-build). */}
+        <meta name="cp-build" content={process.env.NEXT_PUBLIC_BUILD_COMMIT} />
       </head>
       <body>
         <Providers>

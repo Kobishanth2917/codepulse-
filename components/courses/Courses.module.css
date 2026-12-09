@@ -36,8 +36,17 @@ a.lesson:hover { border-color: var(--primary); }
 .boss { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 2px dashed var(--border); color: var(--muted); font-size: 15px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.levelCard { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
-.levelCardStar { border: 2px solid var(--pink); }
+/* Coming-soon levels: flat and dashed (no 3D edge, no hover), so they don't look like buttons. */
+.levelCard {
+  padding: 20px; display: flex; flex-direction: column; gap: 6px; cursor: default;
+  border: 2px dashed var(--border); border-radius: 18px; background: var(--surface-2); color: var(--ink);
+}
+.soonNote { margin: 0; font-size: 14px; color: var(--muted); }
+.soonPill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  background: var(--lav-bg); color: var(--lav-text); font-size: 13px; font-weight: 700;
+}
+.levelCardStar { border: 2px dashed var(--pink); }
 .cardNum { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
 .cardName { margin: 0; font-size: 18px; font-weight: 700; }
 .cardFoot { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

@@ -65,18 +65,19 @@ export default function CoursesView() {
         <BossNote className={styles.boss} />
       </section>
 
-      {/* Levels 2–10 */}
+      {/* Levels 2–10: no lessons yet. Flat "Coming soon" cards, not links (only Level 6's 3D preview is a link). */}
       <ul className={styles.grid}>
         {levels.slice(1).map(([name, count], i) => {
           const n = i + 2;
           const star = n === 6;
           return (
-            <li key={name} className={`card3d ${styles.levelCard} ${star ? styles.levelCardStar : ''}`}>
+            <li key={name} className={`${styles.levelCard} ${star ? styles.levelCardStar : ''}`}>
               <p className={styles.cardNum}>{t.level(n, count)}</p>
               <h2 className={styles.cardName}>{name}</h2>
               {star && <p style={{ margin: 0, fontSize: 13, color: 'var(--pink-text)', fontWeight: 600 }}>{t.signature}</p>}
+              <p className={styles.soonNote}>{c.soonNote}</p>
               <div className={styles.cardFoot}>
-                <span className="pill pill-lav">{c.comingSoon}</span>
+                <span className={styles.soonPill}><span aria-hidden="true">🛠️</span> {c.comingSoon}</span>
                 {star && <a href="/learn/cpp/pointers-3d/" className={styles.previewLink}>{c.preview3d} →</a>}
               </div>
             </li>

@@ -138,6 +138,7 @@ const en = {
     lessonCount: (n: number) => `${n} lessons`,
     comingSoon: 'Coming soon',
     preview3d: 'Preview: Pointers in 3D',
+    soonNote: 'Lessons for this level are being written.',
     start: 'Start',
     review: 'Review',
   },
@@ -405,6 +406,7 @@ const ta: Dict = {
     lessonCount: (n: number) => `${n} பாடங்கள்`,
     comingSoon: 'விரைவில்',
     preview3d: 'முன்னோட்டம்: 3D-இல் Pointers',
+    soonNote: 'இந்த நிலைக்கான பாடங்கள் எழுதப்படுகின்றன.', // TODO: native speaker review
     start: 'தொடங்கு',
     review: 'மீண்டும் பார்',
   },
@@ -668,6 +670,7 @@ const si: Dict = {
     lessonCount: (n: number) => `පාඩම් ${n}`,
     comingSoon: 'ඉක්මනින්',
     preview3d: 'පෙරදසුන: 3D තුළ Pointers',
+    soonNote: 'මෙම මට්ටමේ පාඩම් ලියමින් පවතී.', // TODO: native speaker review
     start: 'අරඹන්න',
     review: 'නැවත බලන්න',
   },
